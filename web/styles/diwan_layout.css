@@ -2118,3 +2118,37 @@ body {
 .modal_text_input {
     border-radius: 0.75em;
 }
+
+/* The scrollbar of the page is beside the frame that paints the canvas, on
+   systems where scrollbars take up space, so it continues the colors that the
+   canvas has at that edge. */
+@media (width >= $md_min) {
+    html::-webkit-scrollbar {
+        width: 10px;
+    }
+
+    html::-webkit-scrollbar-track {
+        background: linear-gradient(
+            light-dark(hsl(208deg 42% 40%), hsl(208deg 36% 30%)),
+            light-dark(hsl(166deg 48% 38%), hsl(168deg 42% 26%))
+        );
+    }
+
+    html::-webkit-scrollbar-thumb {
+        border: 2px solid transparent;
+        border-radius: 5px;
+        background: hsl(0deg 0% 100% / 45%) padding-box;
+
+        &:hover {
+            background-color: hsl(0deg 0% 100% / 70%);
+        }
+    }
+
+    @supports not selector(::-webkit-scrollbar) {
+        html {
+            scrollbar-width: thin;
+            scrollbar-color: hsl(0deg 0% 100% / 60%)
+                light-dark(hsl(190deg 45% 39%), hsl(190deg 38% 28%));
+        }
+    }
+}
