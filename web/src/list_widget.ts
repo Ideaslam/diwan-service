@@ -447,7 +447,7 @@ export function create<Key, Item = Key>(
                     if ($list_item.length > 0) {
                         const $link_elem = $list_item.find("a").expectOne();
                         $list_item.addClass("checked");
-                        $link_elem.prepend($("<i>").addClass(["fa", "fa-check"]));
+                        $link_elem.prepend($("<i>").addClass(["zulip-icon", "zulip-icon-check"]));
                     }
                 }
             }

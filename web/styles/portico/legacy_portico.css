@@ -15,9 +15,7 @@
 body {
     margin: 0;
     background-color: hsl(0deg 0% 98%);
-    font-family:
-        "Urbanist Variable", "IBM Plex Sans Arabic", "Source Sans 3 VF",
-        sans-serif;
+    font-family: "Inter Variable", "Readex Pro", "Source Sans 3 VF", sans-serif;
     line-height: 150%;
     height: 100%;
     font-weight: 300;
@@ -605,7 +603,7 @@ input.text-error {
             line-height: 1.6;
         }
 
-        .realm-name i.fa {
+        .realm-name i.zulip-icon {
             position: relative;
             top: -2px;
             font-size: 0.6em;
@@ -614,7 +612,7 @@ input.text-error {
             transition: opacity 0.2s ease;
         }
 
-        &:hover .realm-name i.fa {
+        &:hover .realm-name i.zulip-icon {
             opacity: 1;
         }
 
@@ -1035,9 +1033,7 @@ input#terminal:checked ~ #tab-terminal {
     padding: 20px 10px 50px;
     height: 100%;
     background-color: hsl(163deg 42% 85%);
-    font-family:
-        "Urbanist Variable", "IBM Plex Sans Arabic", "Source Sans 3 VF",
-        sans-serif;
+    font-family: "Inter Variable", "Readex Pro", "Source Sans 3 VF", sans-serif;
 }
 
 .error_page img {

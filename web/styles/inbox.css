@@ -565,7 +565,6 @@
             font-weight: var(--font-weight-sidebar-heading);
             line-height: 112.5%;
             letter-spacing: var(--letter-spacing-sidebar-heading);
-            text-transform: uppercase;
             outline: none;
             /* 16px at 16px / 1em */
             font-size: 1em;

@@ -10,7 +10,6 @@ import * as blueslip from "./blueslip.ts";
 import {buddy_list} from "./buddy_list.ts";
 import * as channel from "./channel.ts";
 import * as compose_ui from "./compose_ui.ts";
-import * as conversation_list from "./conversation_list.ts";
 import {$t} from "./i18n.ts";
 import * as keydown_util from "./keydown_util.ts";
 import * as left_sidebar_navigation_area from "./left_sidebar_navigation_area.ts";
@@ -35,15 +34,15 @@ import * as ui_util from "./ui_util.ts";
 import {user_settings} from "./user_settings.ts";
 import * as util from "./util.ts";
 
-const LEFT_SIDEBAR_NAVIGATION_AREA_TITLE = $t({defaultMessage: "VIEWS"});
+const LEFT_SIDEBAR_NAVIGATION_AREA_TITLE = $t({defaultMessage: "Views"});
 
 export let left_sidebar_cursor: ListCursor<JQuery>;
 
-// Toggling a sidebar changes the message feed's width, causing rows to
-// reflow and shift vertically. Preserve the selected row's viewport
-// offset across the layout change to keep the user's reading position
-// stable.
-function toggle_sidebar_preserving_selected_row_offset(classname: string): void {
+// Toggling or resizing a sidebar changes the message feed's width,
+// causing rows to reflow and shift vertically. Preserve the selected
+// row's viewport offset across the layout change to keep the user's
+// reading position stable.
+export function run_preserving_selected_row_offset(change_layout: () => void): void {
     let saved_selected_row_offset: number | undefined;
     if (message_lists.current !== undefined) {
         const $selected_row = message_lists.current.selected_row();
@@ -51,11 +50,17 @@ function toggle_sidebar_preserving_selected_row_offset(classname: string): void 
             saved_selected_row_offset = $selected_row.get_offset_to_window().top;
         }
     }
-    $("body").toggleClass(classname);
+    change_layout();
     if (saved_selected_row_offset !== undefined) {
         assert(message_lists.current !== undefined);
         message_lists.current.view.set_message_offset(saved_selected_row_offset);
     }
+}
+
+function toggle_sidebar_preserving_selected_row_offset(classname: string): void {
+    run_preserving_selected_row_offset(() => {
+        $("body").toggleClass(classname);
+    });
 }
 
 function save_sidebar_toggle_status(): void {
@@ -107,10 +112,25 @@ export function hide_userlist_sidebar(): void {
     update_sidebar_aria_expanded();
 }
 
+export function is_right_sidebar_visible(): boolean {
+    return $(".app-main .column-right").css("display") !== "none";
+}
+
+// Closes the right sidebar without changing whether it is open the next
+// time the app loads.
+export function close_right_sidebar(): void {
+    if (ui_util.matches_viewport_state("gte_xl_min")) {
+        $("body").addClass("hide-right-sidebar");
+        update_sidebar_aria_expanded();
+        return;
+    }
+    hide_userlist_sidebar();
+}
+
 export function show_userlist_sidebar(): void {
     const $streamlist_sidebar = $(".app-main .column-left");
     const $userlist_sidebar = $(".app-main .column-right");
-    if ($userlist_sidebar.css("display") !== "none") {
+    if (is_right_sidebar_visible()) {
         // Return early if the right sidebar is already visible.
         return;
     }
@@ -221,6 +241,16 @@ export function initialize(): void {
     $("#userlist-toggle-button").on("click", (e) => {
         e.preventDefault();
         e.stopPropagation();
+
+        const $right_sidebar = $("#right-sidebar");
+        if ($right_sidebar.hasClass("showing-profile")) {
+            // The list of users takes the place of the profile.
+            $right_sidebar.removeClass("showing-profile");
+            if (is_right_sidebar_visible()) {
+                save_sidebar_toggle_status();
+                return;
+            }
+        }
 
         if (ui_util.matches_viewport_state("gte_xl_min")) {
             toggle_sidebar_preserving_selected_row_offset("hide-right-sidebar");
@@ -370,7 +400,7 @@ export function update_expanded_views_for_search(search_term: string): void {
         $view.toggleClass("hidden-by-filters", !show_view);
         any_view_visible ||= show_view;
     }
-    // Hide "VIEWS" header if all views are hidden.
+    // Hide "Views" header if all views are hidden.
     $("#left-sidebar-navigation-area").toggleClass("hidden-by-filters", !any_view_visible);
 }
 
@@ -968,8 +998,6 @@ export function initiate_search(): void {
     const $filter = $(".left-sidebar-search-input").expectOne();
 
     show_left_sidebar();
-    // The filter is part of the tab that lists channels.
-    conversation_list.show_tab("channels");
     $filter.trigger("focus");
 
     left_sidebar_cursor.reset();

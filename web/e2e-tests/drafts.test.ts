@@ -16,12 +16,10 @@ async function get_drafts_count(page: Page): Promise<number> {
     return await page.$$eval("#drafts_table .overlay-message-row", (drafts) => drafts.length);
 }
 
-const other_views_button = ".left-sidebar-navigation-menu-icon";
-const drafts_button = ".views-popover-menu-drafts a";
+const drafts_button = ".top_left_drafts";
 const drafts_overlay = "#draft_overlay";
 
 async function open_drafts(page: Page): Promise<void> {
-    await page.click(other_views_button);
     await page.waitForSelector(drafts_button, {visible: true});
     await page.click(drafts_button);
 }
@@ -93,7 +91,7 @@ async function test_restore_private_message_draft_by_opening_composebox(page: Pa
 }
 
 async function open_compose_markdown_preview(page: Page): Promise<void> {
-    const new_conversation_button = ".new-conversation-rail-button";
+    const new_conversation_button = ".new-conversation-button";
     await page.waitForSelector(new_conversation_button, {visible: true});
     await page.click(new_conversation_button);
 

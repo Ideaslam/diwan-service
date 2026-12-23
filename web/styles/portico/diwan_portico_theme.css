@@ -1,34 +1,25 @@
 /* Look of the Diwan brand on login, registration and error pages, applied
    over the other portico styles. */
 :root {
-    --color-link: hsl(155deg 59% 28%);
-    --color-link-hover: hsl(155deg 59% 20%);
-    --color-link-portico-auth: hsl(155deg 59% 28%);
-    --color-link-portico-auth-hover: hsl(155deg 59% 20%);
-    --color-link-underline: hsl(155deg 59% 28% / 30%);
-    --color-link-underline-hover: hsl(155deg 59% 20%);
-    --color-action-button: hsl(154deg 21% 6%);
-    --color-action-button-hover: hsl(154deg 14% 20%);
-    --color-action-button-active: hsl(154deg 14% 14%);
-    --color-action-button-subtle-hover: hsl(150deg 22% 95%);
-    --color-action-button-subtle-active: hsl(150deg 20% 91%);
-    --color-background-modal-confirm-button: hsl(154deg 21% 6%);
-    --color-background-modal-confirm-button-hover: hsl(154deg 14% 20%);
-    --color-background-modal-confirm-button-active: hsl(154deg 14% 14%);
+    --color-link: hsl(268deg 50% 42%);
+    --color-link-hover: hsl(268deg 50% 32%);
+    --color-link-portico-auth: hsl(268deg 50% 42%);
+    --color-link-portico-auth-hover: hsl(268deg 50% 32%);
+    --color-link-underline: hsl(268deg 50% 42% / 30%);
+    --color-link-underline-hover: hsl(268deg 50% 32%);
+    --color-action-button: hsl(228deg 12% 9%);
+    --color-action-button-hover: hsl(228deg 9% 20%);
+    --color-action-button-active: hsl(228deg 9% 15%);
+    --color-action-button-subtle-hover: hsl(220deg 18% 96%);
+    --color-action-button-subtle-active: hsl(225deg 12% 91%);
+    --color-background-modal-confirm-button: hsl(228deg 12% 9%);
+    --color-background-modal-confirm-button-hover: hsl(228deg 9% 20%);
+    --color-background-modal-confirm-button-active: hsl(228deg 9% 15%);
 }
 
 .portico-container:not(.help) {
     min-height: 100vh;
-    background:
-        url("../../../static/images/najdi-pattern.svg") repeat-x left bottom /
-            168px 72px,
-        linear-gradient(
-            135deg,
-            hsl(145deg 37% 90%),
-            hsl(148deg 33% 95%) 45%,
-            hsl(32deg 68% 95%)
-        );
-    background-attachment: fixed;
+    background-color: hsl(220deg 20% 97.5%);
 
     .portico-header {
         background-color: transparent;
@@ -37,28 +28,86 @@
 
     .white-box {
         border: none;
-        border-radius: 20px;
-        box-shadow: 0 12px 40px hsl(154deg 21% 6% / 7%);
+        border-radius: 14px;
+        box-shadow: 0 12px 40px hsl(252deg 40% 12% / 28%);
+    }
+}
+
+/* Pages with their content in a white box have the canvas of the app around
+   it, so the text outside the box is white. */
+.portico-container:not(.help):has(.white-box, .errorbox) {
+    background:
+        url("../../../static/images/najdi-pattern.svg") repeat-x left bottom /
+            168px 72px,
+        repeating-linear-gradient(
+            hsl(0deg 0% 100% / 7%) 0 1px,
+            transparent 1px 8px
+        ),
+        linear-gradient(
+            115deg,
+            hsl(276deg 52% 38%),
+            hsl(252deg 42% 42%) 48%,
+            hsl(166deg 48% 38%)
+        );
+    background-attachment: fixed;
+
+    .brand-logo path:not(.brand-logo-accent) {
+        fill: hsl(0deg 0% 100%);
+    }
+
+    .top-links a,
+    .portico-header-dropdown-pill,
+    .header-main .logo .portico-header-text,
+    .header-main .logo .portico-header-text a,
+    .lead .get-started,
+    .get-started,
+    .registration-lead-section .registration-lead-title,
+    .registration-lead-section .registration-lead-subtitle,
+    .registration-lead-section .registration-lead-subtitle-link,
+    .bottom-text,
+    .bottom-text a {
+        color: hsl(0deg 0% 100%);
+    }
+
+    .bottom-text a,
+    .registration-lead-section .registration-lead-subtitle-link {
+        text-decoration: underline;
+    }
+
+    .portico-header-dropdown-pill {
+        border-color: hsl(0deg 0% 100% / 40%);
+    }
+
+    .white-box .get-started,
+    .white-box .bottom-text {
+        color: hsl(228deg 12% 9%);
+    }
+
+    .white-box a:not([class]),
+    .white-box .help_link_widget {
+        color: var(--color-link);
     }
 }
 
 .new-style {
-    .get-started {
-        color: hsl(154deg 21% 6%);
-        font-weight: 500;
+    .get-started,
+    .lead .get-started,
+    .info-box .organization-name {
+        color: hsl(228deg 12% 9%);
+        font-weight: 600;
     }
 
     & button {
-        border-radius: 24px;
+        border-radius: 10px;
         font-weight: 500;
 
         &:active,
         &.anonymous-access-button:active {
-            clip-path: inset(0 round 24px);
+            clip-path: inset(0 round 10px);
         }
 
         &:focus-visible {
-            outline-color: hsl(150deg 40% 60%);
+            outline-color: hsl(268deg 55% 52%);
         }
     }
 
@@ -69,6 +118,39 @@
     .input-box input[type="url"],
     .input-box textarea,
     .input-box select {
-        border-radius: 12px;
+        border-radius: 8px;
     }
+}
+
+.portico-page .registration-lead-section .registration-lead-title {
+    color: hsl(228deg 12% 9%);
+    font-weight: 600;
+}
+
+.portico-container .error_page {
+    background-color: transparent;
+
+    .errorbox {
+        border: none;
+        border-radius: 14px;
+        box-shadow: 0 12px 40px hsl(252deg 40% 12% / 28%);
+    }
+
+    .lead {
+        color: hsl(228deg 12% 9%);
+        font-size: 28px;
+        font-weight: 600;
+    }
+
+    .errorcontent a {
+        color: var(--color-link);
+    }
+}
+
+/* Labels such as the Arabic ones are wider than the English ones, so leave
+   them the room on the right, and let two lines fit when that isn't enough. */
+.new-style button.login-social-button {
+    padding-block: 0;
+    padding-right: 8px;
+    line-height: 1.2;
 }

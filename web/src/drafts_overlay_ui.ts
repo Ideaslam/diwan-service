@@ -431,7 +431,7 @@ function setup_bulk_actions_handlers(): void {
 
     $(".delete-selected-drafts-button").on("click", () => {
         const $selected_rows = $(".drafts-list")
-            .find(".draft-selection-checkbox.fa-check-square")
+            .find(".draft-selection-checkbox.zulip-icon-checkbox-checked")
             .closest(".overlay-message-row");
         remove_drafts($selected_rows);
         update_bulk_delete_ui();
@@ -518,15 +518,15 @@ export function open_overlay(): void {
 }
 
 export function is_checkbox_icon_checked($checkbox: JQuery): boolean {
-    return $checkbox.hasClass("fa-check-square");
+    return $checkbox.hasClass("zulip-icon-checkbox-checked");
 }
 
 export function toggle_checkbox_icon_state($checkbox: JQuery, checked: boolean): void {
     $checkbox.parent().attr("aria-checked", checked.toString());
     if (checked) {
-        $checkbox.removeClass("fa-square-o").addClass("fa-check-square");
+        $checkbox.removeClass("zulip-icon-checkbox").addClass("zulip-icon-checkbox-checked");
     } else {
-        $checkbox.removeClass("fa-check-square").addClass("fa-square-o");
+        $checkbox.removeClass("zulip-icon-checkbox-checked").addClass("zulip-icon-checkbox");
     }
 }
 

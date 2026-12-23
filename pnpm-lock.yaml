@@ -196,13 +196,13 @@ importers:
       '@date-fns/tz':
         specifier: ^1.4.1
         version: 1.5.0
+      '@fontsource-variable/inter':
+        specifier: ^5.3.2
+        version: 5.3.2
       '@fontsource-variable/open-sans':
         specifier: ^5.0.9
         version: 5.3.0
-      '@fontsource-variable/urbanist':
-        specifier: ^5.3.1
-        version: 5.3.1
-      '@fontsource/ibm-plex-sans-arabic':
+      '@fontsource/readex-pro':
         specifier: ^5.3.1
         version: 5.3.1
       '@formatjs/intl':
@@ -2117,14 +2117,14 @@ packages:
   '@expressive-code/plugin-text-markers@0.44.3':
     resolution: {integrity: sha512-4Ae2xRSDV5kdWPsi40xWbOtoihbzM0zLVjQKkDAnD5KzFXl+6/kd+VhuWOlTRVaJ5cqGk++vCbAaf0MR1XbZlw==}
 
+  '@fontsource-variable/inter@5.3.2':
+    resolution: {integrity: sha512-uCZvVMkXSHx/ZIfx4ahVFFH1iyI+Lm2utPI5X12NXXfoAjWBm50tC6N9clm5vBrAl0Fm0sa5Vrnr1qYGcEs67A==}
+
   '@fontsource-variable/open-sans@5.3.0':
     resolution: {integrity: sha512-VOfhZfLIOBVa6K/dTEu7scqQXYdGa4jBX8quFpQ0S6574B+W2EOBJf9PkqyVtMEI7WWIWNEbpvPc3vY1mN2mmQ==}
 
-  '@fontsource-variable/urbanist@5.3.1':
-    resolution: {integrity: sha512-AFSOQIHZRTNhKOG1u8ci9E3aQW1kYQ7k7VaCU7zL4nLYL1wEB+LG6SYFpRFjmaBJjWS9pNNSzUrcUttRPG6MBA==}
-
-  '@fontsource/ibm-plex-sans-arabic@5.3.1':
-    resolution: {integrity: sha512-MGCFBnmbHH3AAsJCVVQE6MteuXGHhTub4RiRkgWog/Gqso7U1tGVQfH7Y6QgxKaF5am/b3i4g1wMvA/OpKuafw==}
+  '@fontsource/readex-pro@5.3.1':
+    resolution: {integrity: sha512-uZZ7CV8z6CEWTXjVvNrhZ1PADbvXdZ3ZlPZxD3YZkEKvEMGVuw+IAW+tW5tH9eGWrYm6Tch0KUK3Ac6JeagEiQ==}
 
   '@formatjs/cli-native-darwin-arm64@1.1.29':
     resolution: {integrity: sha512-kh+l/SZGTpDEH/aLjwbH9CqHaSW7htGiwljZ4vOobhtQbJXriQRRHzA/LAgJ+798QMflP6HjR74hK0BJPucqAw==}
@@ -11909,11 +11909,11 @@ snapshots:
     dependencies:
       '@expressive-code/core': 0.44.3
 
+  '@fontsource-variable/inter@5.3.2': {}
+
   '@fontsource-variable/open-sans@5.3.0': {}
 
-  '@fontsource-variable/urbanist@5.3.1': {}
-
-  '@fontsource/ibm-plex-sans-arabic@5.3.1': {}
+  '@fontsource/readex-pro@5.3.1': {}
 
   '@formatjs/cli-native-darwin-arm64@1.1.29':
     optional: true

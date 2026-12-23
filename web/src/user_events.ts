@@ -21,6 +21,7 @@ import * as narrow_title from "./narrow_title.ts";
 import * as navbar_alerts from "./navbar_alerts.ts";
 import * as people from "./people.ts";
 import * as pm_list from "./pm_list.ts";
+import * as profile_panel from "./profile_panel.ts";
 import * as reactions from "./reactions.ts";
 import * as recent_view_ui from "./recent_view_ui.ts";
 import * as rendered_markdown from "./rendered_markdown.ts";
@@ -201,11 +202,13 @@ export const update_person = function update(event: UserUpdate): void {
         "avatar_url" in event
     ) {
         recent_view_ui.rerender_conversations_with_users(new Set([event.user_id]));
+        profile_panel.update();
     }
 
     if ("custom_profile_field" in event) {
         people.set_custom_profile_field_data(event.user_id, event.custom_profile_field);
         user_profile.update_user_custom_profile_fields(user);
+        profile_panel.update();
         if (event.user_id === people.my_current_user_id()) {
             navbar_alerts.maybe_toggle_empty_required_profile_fields_banner();
 

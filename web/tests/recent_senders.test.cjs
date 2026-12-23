@@ -244,6 +244,8 @@ test("process_stream_message", () => {
         new_topic: topic3,
     });
 
+    assert.equal(rs.get_channel_recent_senders(stream3).toString(), "3,2,1");
+    assert.deepEqual(rs.get_channel_recent_senders(9999), []);
     assert.equal(rs.get_topic_recent_senders(stream3, topic3).toString(), "3,2");
     assert.equal(rs.get_topic_recent_senders(stream3, topic2).toString(), "3");
 

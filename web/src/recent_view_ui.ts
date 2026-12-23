@@ -17,7 +17,6 @@ import * as buddy_data from "./buddy_data.ts";
 import * as channel_folders from "./channel_folders.ts";
 import * as compose_actions from "./compose_actions.ts";
 import * as compose_closed_ui from "./compose_closed_ui.ts";
-import * as conversation_list from "./conversation_list.ts";
 import * as dialog_widget from "./dialog_widget.ts";
 import * as dropdown_widget from "./dropdown_widget.ts";
 import type {DropdownWidget} from "./dropdown_widget.ts";
@@ -657,7 +656,6 @@ export function process_messages(
 
     // Only rerender if conversation data actually changed.
     if (conversation_data_updated) {
-        conversation_list.schedule_update();
         if (!rows_order_changed) {
             // If rows order didn't change, we can just rerender the affected rows.
             bulk_inplace_rerender(updated_rows);
@@ -1278,7 +1276,6 @@ export function bulk_inplace_rerender(row_keys: Set<string>): void {
 }
 
 export let inplace_rerender = (topic_key: string): boolean => {
-    conversation_list.schedule_update();
     if (!recent_view_util.is_visible() || !recent_view_data.conversations.has(topic_key)) {
         return false;
     }
@@ -1799,7 +1796,6 @@ export function update_participants_column_class(): void {
 }
 
 export function complete_rerender(coming_from_other_views = false): void {
-    conversation_list.schedule_update();
     if (!recent_view_util.is_visible()) {
         return;
     }

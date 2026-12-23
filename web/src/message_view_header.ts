@@ -2,6 +2,7 @@ import {$} from "jquery";
 import assert from "minimalistic-assert";
 import type * as tippy from "tippy.js";
 
+import render_header_people from "../templates/header_people.hbs";
 import render_message_view_header from "../templates/message_view_header.hbs";
 import render_user_names_with_loading_state from "../templates/user_names_with_loading_state.hbs";
 
@@ -10,10 +11,13 @@ import {Filter} from "./filter.ts";
 import * as hash_util from "./hash_util.ts";
 import {$t} from "./i18n.ts";
 import * as inbox_util from "./inbox_util.ts";
+import * as muted_users from "./muted_users.ts";
 import * as narrow_state from "./narrow_state.ts";
 import {page_params} from "./page_params.ts";
+import * as peer_data from "./peer_data.ts";
 import * as people from "./people.ts";
 import * as popover_menus from "./popover_menus.ts";
+import * as recent_senders from "./recent_senders.ts";
 import * as recent_view_util from "./recent_view_util.ts";
 import * as rendered_markdown from "./rendered_markdown.ts";
 import * as search from "./search.ts";
@@ -37,9 +41,9 @@ type MessageViewHeaderContext = {
     is_admin?: boolean;
     stream?: StreamSubscription;
     stream_settings_link?: string;
-    avatar_urls?: string[];
-    is_group?: boolean;
-    has_status?: boolean;
+    is_one_on_one?: boolean;
+    profile_user_id?: number;
+    avatar_url?: string;
     topic_display_name?: string;
     is_empty_string_topic?: boolean;
     has_conversation_links?: boolean;
@@ -112,19 +116,18 @@ function get_dm_recipient_ids(filter: Filter): number[] {
     return filter.terms_with_operator("dm")[0]?.operand ?? [];
 }
 
-function get_picture_context(
+// The other person, in a conversation of two.
+function get_person_context(
     filter: Filter,
-): Pick<MessageViewHeaderContext, "avatar_urls" | "is_group" | "has_status"> {
+): Pick<MessageViewHeaderContext, "is_one_on_one" | "profile_user_id" | "avatar_url"> {
     const user_ids = get_dm_recipient_ids(filter);
-    if (user_ids.length === 0 || !people.is_valid_user_ids(user_ids)) {
+    if (user_ids.length !== 1 || !people.is_valid_user_ids(user_ids)) {
         return {};
     }
     return {
-        avatar_urls: user_ids
-            .slice(0, 2)
-            .map((user_id) => people.small_avatar_url_for_user_id(user_id)),
-        is_group: user_ids.length > 1,
-        has_status: true,
+        is_one_on_one: true,
+        profile_user_id: user_ids[0]!,
+        avatar_url: people.small_avatar_url_for_user_id(user_ids[0]!),
     };
 }
 
@@ -141,23 +144,65 @@ function get_topic_context(
     };
 }
 
-export function update_status(): void {
+const MAX_HEADER_AVATARS = 3;
+
+function get_people_in_view(filter: Filter): {user_ids: number[]; count: number} | undefined {
+    const dm_user_ids = get_dm_recipient_ids(filter);
+    if (dm_user_ids.length > 1 && people.is_valid_user_ids(dm_user_ids)) {
+        // The recipients do not include the current user.
+        return {user_ids: dm_user_ids, count: dm_user_ids.length + 1};
+    }
+
+    const channel_term = filter.terms_with_operator("channel")[0];
+    if (channel_term === undefined) {
+        return undefined;
+    }
+    const sub = stream_data.get_sub_by_id_string(channel_term.operand);
+    if (sub === undefined) {
+        return undefined;
+    }
+    const topic = filter.terms_with_operator("topic")[0]?.operand;
+    return {
+        user_ids:
+            topic === undefined
+                ? recent_senders.get_channel_recent_senders(sub.stream_id)
+                : recent_senders.get_topic_recent_senders(sub.stream_id, topic),
+        count: peer_data.get_subscriber_count(sub.stream_id),
+    };
+}
+
+function update_people(): void {
+    const $people = $("#userlist-toggle-button .header-people");
+    const filter = narrow_state.filter();
+    const people_in_view = filter && get_people_in_view(filter);
+    if (people_in_view === undefined) {
+        $people.empty();
+        return;
+    }
+    const avatar_urls = people_in_view.user_ids
+        .filter((user_id) => !muted_users.is_user_muted(user_id))
+        .slice(0, MAX_HEADER_AVATARS)
+        .map((user_id) => people.small_avatar_url_for_user_id(user_id));
+    $people.html(render_header_people({avatar_urls, count: people_in_view.count}));
+}
+
+// Updates the parts of the header that change while a view is open: who
+// is in it, and whether the other person is online.
+export function update_people_and_status(): void {
+    update_people();
+    update_status();
+}
+
+function update_status(): void {
     const $status = $("#message_view_header .chat-header-status");
     const filter = narrow_state.filter();
     if ($status.length === 0 || filter === undefined) {
         return;
     }
-    const user_ids = get_dm_recipient_ids(filter);
-    if (user_ids.length !== 1) {
-        $status.text(
-            $t(
-                {defaultMessage: "{count, plural, one {# person} other {# people}}"},
-                {count: user_ids.length + 1},
-            ),
-        );
+    const user_id = get_dm_recipient_ids(filter)[0];
+    if (user_id === undefined) {
         return;
     }
-    const user_id = user_ids[0]!;
     const person = people.maybe_get_user_by_id(user_id, true);
     if (person === undefined) {
         return;
@@ -241,7 +286,7 @@ function get_message_view_header_context(filter: Filter | undefined): MessageVie
             description,
             link,
         }),
-        ...get_picture_context(filter),
+        ...get_person_context(filter),
         ...get_topic_context(filter),
         has_conversation_links: conversation_links.length > 0,
         conversation_links,
@@ -309,7 +354,7 @@ function append_and_display_title_area(context: MessageViewHeaderContext): void 
         // Update syntax like stream names, emojis, mentions, timestamps.
         rendered_markdown.update_elements($content);
     }
-    update_status();
+    update_people_and_status();
 }
 
 function build_message_view_header(filter: Filter | undefined): void {
@@ -317,6 +362,7 @@ function build_message_view_header(filter: Filter | undefined): void {
     // message_view_header on a template where it's never used
     if (filter && !filter.is_common_narrow()) {
         search.open_search_bar_and_close_narrow_description();
+        update_people();
     } else {
         const context = get_message_view_header_context(filter);
         append_and_display_title_area(context);

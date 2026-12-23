@@ -1,88 +1,85 @@
-/* The Diwan layout: a rail of round buttons, a panel with the list of
-   conversations, and a panel with the chat itself, on a soft canvas.
+/* The Diwan layout: one rounded window on a colored canvas, made of a
+   dark rail, a sidebar, the chat, and a panel for users or a profile.
 
    The page still scrolls as a whole, with the message feed passing below
-   the fixed chat header and compose box. Those two paint the canvas in
-   the gaps around the chat panel, which gives it its rounded corners. */
-
-/* Registered, so that a color is settled on the message row, before the
-   bubble inside it switches to dark colors for its content. */
-@property --diwan-bubble-received {
-    syntax: "<color>";
-    inherits: true;
-    initial-value: hsl(0deg 0% 0%);
-}
-
-@property --diwan-code-background {
-    syntax: "<color>";
-    inherits: true;
-    initial-value: hsl(0deg 0% 100%);
-}
-
-@property --diwan-code-text {
-    syntax: "<color>";
-    inherits: true;
-    initial-value: hsl(0deg 0% 0%);
-}
-
-@property --diwan-bubble-sent {
-    syntax: "<color>";
-    inherits: true;
-    initial-value: hsl(0deg 0% 100%);
-}
+   the fixed chat header and compose box. A frame above all of them paints
+   the canvas again around the window, which gives it its rounded corners. */
 
 :root {
-    --diwan-gap: 1.25em; /* 20px at 16px/1em */
-    --diwan-panel-gap: 0.375em; /* 6px at 16px/1em */
-    --diwan-panel-radius: 1.5em; /* 24px at 16px/1em */
-    --diwan-rail-width: 6em; /* 96px at 16px/1em */
-    --diwan-rail-button-size: 2.625em; /* 42px at 16px/1em */
-    --diwan-search-height: 3em; /* 48px at 16px/1em */
-    --diwan-frame-top: calc(
-        var(--navbar-alerts-wrapper-height) + var(--diwan-gap)
+    --diwan-frame: 0.5em; /* 8px at 16px/1em */
+    --diwan-window-radius: 0.875em; /* 14px at 16px/1em */
+    --diwan-rail-width: 3.5em; /* 56px at 16px/1em */
+    --diwan-rail-button-size: 2.25em; /* 36px at 16px/1em */
+    --diwan-bar-height: 3.5em; /* 56px at 16px/1em */
+    --diwan-control-radius: 0.5em; /* 8px at 16px/1em */
+    --diwan-window-top: calc(
+        var(--navbar-alerts-wrapper-height) + var(--diwan-frame)
     );
-    --color-diwan-panel: light-dark(hsl(0deg 0% 100%), hsl(158deg 10% 12%));
-    --color-diwan-feed: light-dark(hsl(156deg 26% 95%), hsl(158deg 12% 9%));
-    --color-diwan-canvas: light-dark(hsl(36deg 60% 96%), hsl(158deg 14% 6%));
+    /* The sizes are set by panel_resize.ts, which has the same limits. */
+    --left-sidebar-width: clamp(
+        13em,
+        var(--diwan-left-panel-size, 17em),
+        max(13em, 30vw)
+    );
+    --right-sidebar-width: clamp(
+        16em,
+        var(--diwan-right-panel-size, 19em),
+        max(16em, 30vw)
+    );
+    --right-sidebar-max-width: 30em;
+    --left-sidebar-right-margin: 0.5em;
+    --left-sidebar-header-icon-toggle-width: 1.5em;
+    --left-sidebar-toggle-width-offset: 0.5em;
+    --left-sidebar-icon-column-width: 1.25em;
+    --left-sidebar-icon-content-gap: 0.5em;
+    --line-height-sidebar-row-prominent: 1.875em; /* 30px at 16px/1em */
+    --line-height-sidebar-row: 1.75em; /* 28px at 16px/1em */
+    --color-diwan-panel: light-dark(hsl(0deg 0% 100%), hsl(228deg 7% 12%));
+    --color-diwan-sidebar: light-dark(
+        hsl(220deg 20% 97.5%),
+        hsl(228deg 8% 9.5%)
+    );
+    --color-diwan-soft: light-dark(hsl(220deg 18% 96%), hsl(228deg 7% 17%));
+    --color-diwan-border: light-dark(hsl(225deg 12% 91%), hsl(228deg 7% 19%));
+    --color-diwan-ink: light-dark(hsl(228deg 12% 9%), hsl(228deg 8% 93%));
+    --color-diwan-on-ink: light-dark(hsl(0deg 0% 100%), hsl(228deg 12% 9%));
+    --color-diwan-icon: light-dark(hsl(228deg 6% 40%), hsl(228deg 6% 70%));
+    --color-diwan-text-quiet: light-dark(
+        hsl(228deg 5% 42%),
+        hsl(228deg 6% 64%)
+    );
+    --color-diwan-input-border: light-dark(
+        hsl(228deg 10% 30%),
+        hsl(228deg 6% 42%)
+    );
+    --color-diwan-online: light-dark(hsl(150deg 62% 34%), hsl(150deg 55% 52%));
+    --color-diwan-soft-shadow: light-dark(
+        hsl(228deg 20% 20% / 12%),
+        hsl(0deg 0% 0% / 45%)
+    );
+    /* Everything in the rail sits on dark colors in both themes. */
+    --color-diwan-rail-button: hsl(0deg 0% 100% / 12%);
+    --color-diwan-rail-button-hover: hsl(0deg 0% 100% / 24%);
+    --color-diwan-rail-icon: hsl(0deg 0% 100% / 88%);
     --color-background-modal: var(--color-diwan-panel);
     --color-background-modal-bar: var(--color-diwan-panel);
-    --color-border-modal-bar: light-dark(
-        hsl(156deg 20% 90%),
-        hsl(158deg 8% 18%)
-    );
-    --color-diwan-rail-button: light-dark(
-        hsl(0deg 0% 100% / 75%),
-        hsl(158deg 10% 15%)
-    );
-    --color-diwan-rail-icon: light-dark(hsl(156deg 6% 42%), hsl(150deg 8% 72%));
-    --color-diwan-ink: light-dark(hsl(154deg 21% 6%), hsl(150deg 20% 93%));
-    --color-diwan-on-ink: light-dark(hsl(0deg 0% 100%), hsl(154deg 21% 6%));
-    --color-diwan-text-quiet: light-dark(
-        hsl(156deg 5% 38%),
-        hsl(150deg 6% 62%)
-    );
-    --color-diwan-online: light-dark(hsl(125deg 62% 32%), hsl(130deg 55% 58%));
-    --color-diwan-soft-shadow: light-dark(
-        hsl(155deg 30% 20% / 7%),
-        hsl(0deg 0% 0% / 35%)
-    );
+    --color-border-modal-bar: var(--color-diwan-border);
     --gradient-diwan-canvas:
-        radial-gradient(
-            55% 70% at 4% 45%,
-            light-dark(hsl(146deg 38% 88%), hsl(156deg 30% 12%)),
-            transparent
+        repeating-linear-gradient(
+            hsl(0deg 0% 100% / 7%) 0 1px,
+            transparent 1px 8px
         ),
-        radial-gradient(
-            45% 60% at 72% 0%,
-            light-dark(hsl(150deg 36% 90%), hsl(156deg 26% 11%)),
-            transparent
-        ),
-        radial-gradient(
-            50% 60% at 100% 100%,
-            light-dark(hsl(140deg 34% 89%), hsl(156deg 28% 10%)),
-            transparent
-        ),
-        linear-gradient(var(--color-diwan-canvas), var(--color-diwan-canvas));
+        linear-gradient(
+            115deg,
+            light-dark(hsl(276deg 52% 38%), hsl(276deg 44% 30%)),
+            light-dark(hsl(252deg 42% 42%), hsl(252deg 36% 32%)) 48%,
+            light-dark(hsl(166deg 48% 38%), hsl(168deg 42% 26%))
+        );
+    --gradient-diwan-rail: linear-gradient(
+        hsl(262deg 34% 14%),
+        hsl(246deg 30% 11%) 55%,
+        hsl(178deg 34% 12%)
+    );
     --gradient-compose-scroll-backward: linear-gradient(
         90deg,
         var(--color-diwan-panel) 50%,
@@ -105,62 +102,60 @@
     --gradient-compose-scroll-forward-active: var(
         --gradient-compose-scroll-forward
     );
-    --header-height: 3.75em; /* 60px at 16px/1em */
+    --header-height: var(--diwan-bar-height);
     --header-padding-bottom: 0.625em; /* 10px at 16px/1em */
+    --search-box-height: 2.25em; /* 36px at 16px/1em */
 
     @media (width >= $md_min) {
-        --header-height: 6.25em; /* 100px at 16px/1em */
+        --header-height: calc(var(--diwan-frame) + var(--diwan-bar-height));
+        --search-box-width: 11em;
     }
 
     @media (width >= $md_min) and (height < $short_navbar_cutoff_height) {
-        --diwan-gap: 0.625em; /* 10px at 16px/1em */
+        --diwan-frame: 0.25em; /* 4px at 16px/1em */
+        --diwan-bar-height: 2.75em; /* 44px at 16px/1em */
         --diwan-rail-button-size: 2em; /* 32px at 16px/1em */
-        --diwan-search-height: 2.25em; /* 36px at 16px/1em */
-        --header-height: 4em; /* 64px at 16px/1em */
+        --search-box-height: 2em; /* 32px at 16px/1em */
     }
 }
 
 body {
-    /* The space beside the chat panel, for the rail and other panels. */
+    /* The space beside the chat, for the rail and the panels. */
     --diwan-chat-start: calc(
-        var(--diwan-rail-width) + var(--left-sidebar-width) +
-            var(--diwan-panel-gap)
+        var(--diwan-frame) + var(--diwan-rail-width) + var(--left-sidebar-width)
     );
-    --diwan-chat-end: calc(
-        var(--diwan-gap) + var(--right-sidebar-width) + var(--diwan-panel-gap)
-    );
+    --diwan-chat-end: calc(var(--diwan-frame) + var(--right-sidebar-width));
 
     &::before {
         content: "";
         position: fixed;
-        top: 0;
-        left: 0;
+        inset: 0;
         z-index: -1;
-        width: 100vw;
-        height: 100vh;
         background: var(--gradient-diwan-canvas);
     }
 
     &.hide-left-sidebar {
-        --diwan-chat-start: var(--diwan-rail-width);
+        --diwan-chat-start: calc(var(--diwan-frame) + var(--diwan-rail-width));
     }
 
     &.hide-right-sidebar {
-        --diwan-chat-end: var(--diwan-gap);
+        --diwan-chat-end: var(--diwan-frame);
+    }
+
+    &.resizing-panel {
+        cursor: col-resize;
+        user-select: none;
     }
 }
 
 .column-middle,
-#main_div {
+#main_div,
+#top-of-feed-gutter {
     background-color: transparent;
 }
 
 .app-main .column-middle {
-    background-color: var(--color-diwan-feed);
-}
-
-#top-of-feed-gutter {
-    background-color: transparent;
+    background-color: var(--color-diwan-panel);
 }
 
 /* The chat header */
@@ -170,12 +165,19 @@ body {
     pointer-events: none;
 
     .banner-wrapper,
+    #top_navbar .navbar-item,
     #top_navbar .header-button,
     #top_navbar .brand,
+    #top_navbar .history-buttons,
     #top_navbar .spectator_login_buttons,
     #navbar-middle {
         pointer-events: auto;
     }
+}
+
+#navbar_alerts_wrapper {
+    position: relative;
+    z-index: 2;
 }
 
 .header,
@@ -185,42 +187,16 @@ body {
     box-shadow: none;
 }
 
-#navbar-middle > .column-middle-inner {
-    height: 100%;
-    box-sizing: border-box;
-}
-
 #navbar-middle {
-    height: var(--header-height);
+    height: var(--diwan-bar-height);
+    box-sizing: border-box;
+    border-bottom: 1px solid var(--color-diwan-border);
     background-color: var(--color-diwan-panel);
 
-    /* The feed below starts with rounded corners. */
-    &::before,
-    &::after {
-        content: "";
-        position: absolute;
-        top: 100%;
-        width: var(--diwan-panel-radius);
-        height: var(--diwan-panel-radius);
-        pointer-events: none;
-    }
-
-    &::before {
-        left: 0;
-        background: radial-gradient(
-            circle at 100% 100%,
-            transparent calc(var(--diwan-panel-radius) - 0.5px),
-            var(--color-diwan-panel) var(--diwan-panel-radius)
-        );
-    }
-
-    &::after {
-        right: 0;
-        background: radial-gradient(
-            circle at 0% 100%,
-            transparent calc(var(--diwan-panel-radius) - 0.5px),
-            var(--color-diwan-panel) var(--diwan-panel-radius)
-        );
+    > .column-middle-inner,
+    .top-navbar-container {
+        height: 100%;
+        box-sizing: border-box;
     }
 }
 
@@ -229,105 +205,94 @@ body {
     height: 100%;
     box-sizing: border-box;
     align-items: center;
-    gap: 0.875em; /* 14px at 16px/1em */
-    padding-inline: 0.75em;
-    line-height: 1.25;
+    gap: 0.75em; /* 12px at 16px/1em */
+    line-height: 1.4;
 
-    .chat-header-picture {
+    .chat-header-title {
         display: flex;
-        flex: 0 0 auto;
+        flex: 0 1 auto;
         align-items: center;
-        justify-content: center;
-        width: 3em; /* 48px at 16px/1em */
-        height: 3em;
-        border-radius: 50%;
-        background-color: var(--color-diwan-feed);
-        overflow: hidden;
-    }
-
-    @media (height < $short_navbar_cutoff_height) {
-        .chat-header-picture {
-            width: 2.25em;
-            height: 2.25em;
-        }
-    }
-
-    .chat-header-picture-group {
-        border-radius: 1em;
-
-        .chat-header-avatar {
-            width: 50%;
-        }
-    }
-
-    .chat-header-avatar {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-
-    .chat-header-icon {
-        font-size: 1.375em; /* 22px at 16px/1em */
-    }
-
-    .chat-header-text {
-        flex: 1 1 0;
+        gap: 0.25em;
         min-width: 0;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.125em;
+        font-size: 1.0625em; /* 17px at 16px/1em */
     }
 
     .message-header-channel-button,
-    .navbar_title,
-    .chat-header-topic {
-        max-width: 100%;
+    .chat-header-profile-button,
+    .navbar_title {
+        display: flex;
+        flex: 0 1 auto;
+        align-items: center;
+        gap: 0.5em;
+        min-width: 0;
         box-sizing: border-box;
-        padding: 0;
+        padding: 0.25em 0.625em;
+        border: none;
+        border-radius: var(--diwan-control-radius);
+        font: inherit;
+        color: var(--color-diwan-ink);
+        background: none;
         white-space: nowrap;
         overflow: hidden;
-        text-overflow: ellipsis;
+        text-decoration: none;
+    }
+
+    .message-header-channel-button,
+    .chat-header-profile-button {
+        cursor: pointer;
+
+        &:hover,
+        &:focus-visible,
+        &[aria-expanded="true"] {
+            background-color: var(--color-diwan-soft);
+        }
+    }
+
+    .navbar-icon {
+        flex: 0 0 auto;
+        margin: 0;
+        font-size: 1.0625em;
+    }
+
+    .chat-header-avatar {
+        flex: 0 0 auto;
+        width: 1.75em;
+        height: 1.75em;
+        border-radius: 50%;
+        object-fit: cover;
     }
 
     .message-header-navbar-title,
     .chat-header-topic {
+        font-size: inherit;
+        font-weight: var(--font-weight-diwan-title);
         text-align: left;
-        font-size: 1.25em; /* 20px at 16px/1em */
-        font-weight: 500;
-        line-height: 1.3;
     }
 
-    /* The picture already shows the icon, except for the channel of a
-       topic, where this line is the second one. */
-    .chat-header-text .navbar-icon {
-        display: none;
+    .chat-header-chevron,
+    .chat-header-separator {
+        flex: 0 0 auto;
+        font-size: 0.875em;
+        color: var(--color-diwan-text-quiet);
     }
 
-    .chat-header-has-topic {
-        .navbar-icon {
-            display: block;
-            margin: 0 0.25em 0 0;
-            font-size: 0.8125em;
-        }
+    .chat-header-topic {
+        /* The topic is what tells two views of a channel apart. */
+        flex: 0 0.5 auto;
+        min-width: 3em;
+        padding-inline: 0.375em;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
 
-        .message-header-navbar-title {
-            font-size: 0.875em; /* 14px at 16px/1em */
-            color: var(--color-diwan-text-quiet);
-        }
-
-        .message-header-channel-button:hover .message-header-navbar-title {
-            color: var(--color-diwan-ink);
-            text-decoration: underline;
-        }
+    .chat-header-spacer {
+        flex: 1 1 0;
     }
 
     .narrow_description {
-        flex: none;
-        max-width: 100%;
-        box-sizing: border-box;
         padding: 0 0 0.1em;
-        font-size: 0.875em;
+        font-size: 0.875em; /* 14px at 16px/1em */
         color: var(--color-diwan-text-quiet);
 
         &.view-description-extended {
@@ -336,31 +301,12 @@ body {
     }
 
     .chat-header-status {
+        flex: 1 1 0;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
         font-size: 0.8125em; /* 13px at 16px/1em */
         color: var(--color-diwan-text-quiet);
-
-        &[data-presence]::before {
-            content: "";
-            display: inline-block;
-            width: 0.5em;
-            height: 0.5em;
-            margin-inline-end: 0.375em;
-            border-radius: 50%;
-            vertical-align: 0.0625em;
-            background-color: var(--color-diwan-text-quiet);
-        }
-
-        &[data-presence="user-circle-active"] {
-            color: var(--color-diwan-ink);
-
-            &::before {
-                background-color: var(--color-diwan-online);
-            }
-        }
-
-        &[data-presence="user-circle-idle"]::before {
-            background-color: hsl(38deg 90% 53%);
-        }
     }
 
     .chat-header-links {
@@ -373,10 +319,10 @@ body {
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 2.25em; /* 36px at 16px/1em */
-        height: 2.25em;
-        border-radius: 50%;
-        color: var(--color-diwan-rail-icon);
+        width: 2em; /* 32px at 16px/1em */
+        height: 2em;
+        border-radius: var(--diwan-control-radius);
+        color: var(--color-diwan-icon);
         text-decoration: none;
 
         .zulip-icon {
@@ -386,352 +332,179 @@ body {
         &:hover,
         &:focus-visible {
             color: var(--color-diwan-ink);
-            background-color: var(--color-diwan-feed);
+            background-color: var(--color-diwan-soft);
         }
     }
 }
 
-.top-navbar-container {
-    height: 100%;
-}
-
-/* The list of conversations */
-
-#left-sidebar-tabs {
-    display: flex;
-    gap: 1.125em; /* 18px at 16px/1em */
-    padding: 1em 1.25em 0.75em;
-}
-
-.left-sidebar-tab {
-    padding: 0;
-    border: none;
-    background: none;
-    font-family: inherit;
-    font-size: 1.25em; /* 20px at 16px/1em */
-    font-weight: 500;
-    line-height: 1.3;
-    color: var(--color-diwan-text-quiet);
-    border-radius: 4px;
-
-    &[aria-selected="true"] {
-        color: var(--color-diwan-ink);
-    }
-
-    &:hover {
-        color: var(--color-diwan-ink);
-    }
-}
-
-#left-sidebar:not(.showing-channels-tab) {
-    #left-sidebar-search,
-    #left-sidebar-topic-search-hint,
-    #left-sidebar-empty-list-message,
-    .direct-messages-container,
-    .direct-message-section-bottom-divider-container,
-    #streams_list {
-        display: none;
-    }
-}
-
-#left-sidebar.showing-channels-tab #conversation-list {
-    display: none;
-}
-
-#conversation-list {
+#searchbox .navbar-search {
+    top: calc((var(--diwan-bar-height) - var(--search-box-height)) / 2);
     margin: 0;
-    padding: 0 0 0.75em;
-    list-style: none;
+    border-radius: var(--diwan-control-radius);
+    box-shadow: none;
 }
 
-.conversation-list-empty {
-    padding: 2em 1.25em;
-    color: var(--color-diwan-text-quiet);
-}
-
-.conversation-row {
-    display: grid;
-    grid-template:
-        "picture title time" auto
-        "picture preview unread" auto / auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 0.125em 0.75em;
-    padding: 0.75em 1.25em;
-    color: var(--color-text-default);
-    text-decoration: none;
-
-    &:hover,
-    &:focus {
-        color: var(--color-text-default);
-        text-decoration: none;
-        background-color: color-mix(
-            in srgb,
-            var(--color-diwan-feed) 60%,
-            transparent
-        );
-    }
-
-    &.active-conversation {
-        background-color: var(--color-diwan-feed);
-    }
-
-    &:focus-visible {
-        outline: 2px solid var(--color-outline-focus);
-        outline-offset: -2px;
+/* The box keeps its place in the bar of short windows too. */
+@media (height < $short_navbar_cutoff_height) {
+    #searchbox #searchbox_form:not(.expanded),
+    #searchbox #searchbox_form.expanded {
+        height: auto;
+        margin: 0;
     }
 }
 
-.conversation-picture {
-    grid-area: picture;
-    position: relative;
-    display: block;
-    width: 2.75em; /* 44px at 16px/1em */
-    height: 2.75em;
+#top_navbar .header-button .zulip-icon,
+#top_navbar .left-sidebar-toggle-button .zulip-icon {
+    color: inherit;
+    opacity: 1;
 }
 
-.conversation-avatar {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    object-fit: cover;
-}
-
-.conversation-picture-group .conversation-avatar {
-    position: absolute;
-    width: 68%;
-    height: 68%;
-    border: 2px solid var(--color-diwan-panel);
-    box-sizing: border-box;
-
-    &:first-child {
-        top: 0;
-        left: 0;
+.chat-header-status,
+.profile-panel-presence {
+    &[data-presence]:not(:empty)::before {
+        content: "";
+        display: inline-block;
+        width: 0.5em;
+        height: 0.5em;
+        margin-inline-end: 0.375em;
+        border-radius: 50%;
+        vertical-align: 0.0625em;
+        background-color: var(--color-diwan-text-quiet);
     }
 
-    &:nth-child(2) {
-        right: 0;
-        bottom: 0;
+    &[data-presence="user-circle-active"]:not(:empty)::before {
+        background-color: var(--color-diwan-online);
+    }
+
+    &[data-presence="user-circle-idle"]:not(:empty)::before {
+        background-color: hsl(38deg 90% 53%);
     }
 }
 
-.conversation-presence {
-    position: absolute;
-    right: -0.0625em;
-    bottom: -0.0625em;
-    font-size: 0.75em; /* 12px at 16px/1em */
-    line-height: 1;
-    border-radius: 50%;
-    background-color: var(--color-diwan-panel);
-    padding: 2px;
-
-    &.user-circle-offline,
-    &.user-circle-deactivated {
-        display: none;
-    }
-}
-
-.conversation-channel-badge {
-    position: absolute;
-    right: -0.25em;
-    bottom: -0.25em;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.125em; /* 18px at 16px/1em */
-    height: 1.125em;
-    border: 2px solid var(--color-diwan-panel);
-    border-radius: 50%;
-    /* Channel colors are light to medium in both themes. */
-    color: hsl(154deg 21% 6%);
-
-    .zulip-icon {
-        font-size: 0.625em;
-    }
-}
-
-.conversation-title-line {
-    grid-area: title;
-    display: flex;
-    align-items: baseline;
-    gap: 0.375em;
-    min-width: 0;
-    line-height: 1.35;
-    white-space: nowrap;
-}
-
-.conversation-title {
-    flex: 0 1 auto;
-    min-width: 0;
-    overflow: clip visible;
-    text-overflow: ellipsis;
-    text-align: left;
-    font-weight: 500;
-}
-
-.conversation-channel-name {
-    /* The title is the part to keep when there is little room. */
-    flex: 0 100 auto;
-    min-width: 0;
-    overflow: clip visible;
-    text-overflow: ellipsis;
-    font-size: 0.8125em; /* 13px at 16px/1em */
-    color: var(--color-diwan-text-quiet);
-}
-
-.conversation-time {
-    grid-area: time;
-    justify-self: end;
-    font-size: 0.75em; /* 12px at 16px/1em */
-    color: var(--color-diwan-text-quiet);
-}
-
-.conversation-preview {
-    grid-area: preview;
-    font-size: 0.875em; /* 14px at 16px/1em */
-    line-height: 1.4;
-    color: var(--color-diwan-text-quiet);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    /* Keep the line on the same side for every language. */
-    text-align: left;
-}
-
-.conversation-row:not(.has-unreads) .conversation-preview {
-    grid-column: 2 / 4;
-}
-
-.has-unreads {
-    .conversation-title {
-        font-weight: 600;
-    }
-
-    .conversation-preview {
-        color: var(--color-text-default);
-    }
-}
-
-.conversation-row .conversation-typing {
-    color: var(--color-diwan-online);
-}
-
-.conversation-unread-count {
-    grid-area: unread;
-    justify-self: end;
-    min-width: 1.6em;
-    box-sizing: border-box;
-    padding: 0 0.4em;
-    border-radius: 1em;
-    font-size: 0.75em; /* 12px at 16px/1em */
-    font-weight: 600;
-    line-height: 1.6em;
-    text-align: center;
-    color: var(--color-unread-counter-prominent);
-    background-color: var(--color-background-unread-counter-prominent);
-}
-
-/* The rail and the panels, wherever there is room for them */
-
-.new-conversation-rail-button {
+.header-people,
+.realm-menu-name,
+#top_navbar .realm-menu-chevron,
+.history-buttons {
     display: none;
 }
+
+/* The rail, the frame and the panels, wherever there is room for them */
 
 @container header-container (width >= $cq_md_min) {
-    #navbar-middle {
-        margin-inline: var(--diwan-chat-start) var(--diwan-chat-end);
-        /* The canvas shows above the header and around its corners. It
-           is shifted to line up with the canvas behind the page. */
-        background-color: transparent;
-        background-image: var(--gradient-diwan-canvas);
-        background-position: calc(-1 * var(--diwan-chat-start))
-            calc(-1 * var(--navbar-alerts-wrapper-height));
+    #header-container::before {
+        /* The frame starts outside the page, so that its own rounded
+           corners are out of view and only the window's are seen. */
+        --diwan-bleed: calc(2 * var(--diwan-window-radius));
+        --diwan-border: calc(var(--diwan-bleed) + var(--diwan-frame));
+        --diwan-border-top: calc(var(--diwan-bleed) + var(--diwan-window-top));
+
+        content: "";
+        position: fixed;
+        inset: calc(-1 * var(--diwan-bleed));
+        z-index: 1;
+        box-sizing: border-box;
+        border: 0 solid transparent;
+        border-width: var(--diwan-border-top) var(--diwan-border)
+            var(--diwan-border);
+        border-radius: calc(var(--diwan-border) + var(--diwan-window-radius)) /
+            calc(var(--diwan-border-top) + var(--diwan-window-radius))
+            calc(var(--diwan-border-top) + var(--diwan-window-radius))
+            calc(var(--diwan-border) + var(--diwan-window-radius))
+            calc(var(--diwan-border) + var(--diwan-window-radius));
+        background: var(--gradient-diwan-canvas);
+        background-origin: border-box;
+        background-clip: border-box;
+        /* Line up with the canvas behind the page. */
+        background-position: var(--diwan-bleed) var(--diwan-bleed);
         background-size: 100vw 100vh;
+        /* Keep the border, and cut out the window. */
+        mask:
+            linear-gradient(hsl(0deg 0% 0%) 0 0) padding-box exclude,
+            linear-gradient(hsl(0deg 0% 0%) 0 0);
+        pointer-events: none;
     }
 
-    #navbar-middle > .column-middle-inner {
-        padding-top: var(--diwan-gap);
+    .header {
+        padding-top: var(--diwan-frame);
+        box-sizing: border-box;
+    }
+
+    #navbar-middle {
+        margin-inline: var(--diwan-chat-start) var(--diwan-chat-end);
     }
 
     .top-navbar-container {
         margin: 0;
-        padding-inline: 0.75em 3.5em;
-        box-sizing: border-box;
-        background-color: var(--color-diwan-panel);
-        border-radius: var(--diwan-panel-radius) var(--diwan-panel-radius) 0 0;
+        padding-inline: 0.5em
+            calc(var(--search-box-width) + var(--diwan-people-width) + 1.5em);
     }
 
-    /* Children of these two columns sit in the rail instead. */
+    #top_navbar {
+        --diwan-people-width: 2.25em;
+
+        &:has(.header-people-count) {
+            --diwan-people-width: 6.75em;
+        }
+
+        &:has(.header-people-avatar):not(
+                :has(.header-people-avatar + .header-people-avatar)
+            ) {
+            --diwan-people-width: 4.75em;
+        }
+    }
+
+    /* Children of these two columns sit in the rail or a panel instead. */
     #top_navbar .column-left,
     #top_navbar .column-right {
         display: contents;
     }
 
-    #top_navbar .brand {
-        position: fixed;
-        top: var(--diwan-frame-top);
-        left: 0;
-        width: var(--diwan-rail-width);
-        justify-content: center;
-    }
-
-    #top_navbar .nav-logo {
-        max-width: calc(var(--diwan-rail-width) - 1.5em);
-        max-height: 2.75em; /* 44px at 16px/1em */
-        border-radius: 0.75em;
-    }
-
-    #top_navbar .default-realm-logo {
-        width: 2.75em;
-        height: 2.75em;
-        content: url("../../static/images/logo/zulip-icon-square.svg");
-    }
-
+    #top_navbar .brand,
     #top_navbar .column-left .left-sidebar-toggle-button,
     #top_navbar #help-menu,
-    #top_navbar #gear-menu,
-    #top_navbar #personal-menu {
+    #top_navbar #personal-menu,
+    .hide-left-sidebar #top_navbar #gear-menu {
         /* Counted from the bottom of the rail. */
         --rail-position: 0;
 
         position: fixed;
         left: calc(
-            (var(--diwan-rail-width) - var(--diwan-rail-button-size)) / 2
+            var(--diwan-frame) +
+                (var(--diwan-rail-width) - var(--diwan-rail-button-size)) / 2
         );
         bottom: calc(
-            var(--diwan-gap) + var(--rail-position) *
-                (var(--diwan-rail-button-size) + 0.375em)
+            var(--diwan-frame) + 0.625em + var(--rail-position) *
+                (var(--diwan-rail-button-size) + 0.5em)
         );
         width: var(--diwan-rail-button-size);
         height: var(--diwan-rail-button-size);
         margin: 0;
     }
 
-    #top_navbar #gear-menu {
-        --rail-position: 1;
+    #top_navbar .brand {
+        top: calc(var(--diwan-window-top) + 0.625em);
+        bottom: auto;
+        justify-content: center;
     }
 
     #top_navbar #help-menu {
+        --rail-position: 1;
+    }
+
+    #top_navbar .column-left .left-sidebar-toggle-button {
         --rail-position: 2;
     }
 
-    #top_navbar .column-left .left-sidebar-toggle-button {
-        --rail-position: 3;
+    #top_navbar .nav-logo {
+        max-width: 100%;
+        max-height: 100%;
+        border-radius: 0.625em;
     }
 
-    #top_navbar .navbar-item .header-button,
-    #top_navbar .column-left .left-sidebar-toggle-button {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 50%;
-        color: var(--color-diwan-rail-icon);
-        background-color: var(--color-diwan-rail-button);
-
-        &:hover,
-        &:focus-visible {
-            color: var(--color-diwan-ink);
-            background-color: var(--color-diwan-panel);
-        }
+    #top_navbar .default-realm-logo {
+        width: 100%;
+        height: 100%;
+        content: url("../../static/images/logo/zulip-icon-square.svg");
     }
 
     #top_navbar .navbar-item .header-button {
@@ -739,107 +512,398 @@ body {
         height: 100%;
     }
 
+    #top_navbar .navbar-item .header-button,
+    #top_navbar .column-left .left-sidebar-toggle-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0.625em;
+        color: var(--color-diwan-rail-icon);
+        background-color: var(--color-diwan-rail-button);
+
+        &:hover,
+        &:focus-visible {
+            color: hsl(0deg 0% 100%);
+            background-color: var(--color-diwan-rail-button-hover);
+        }
+    }
+
     #top_navbar .column-right #personal-menu .header-button-avatar,
     #top_navbar .header-button-avatar-image {
         width: 100%;
         height: 100%;
-        border-radius: 50%;
+        border-radius: 0.625em;
     }
 
+    /* The top of the sidebar: the organization, and where you were. */
+    body:not(.hide-left-sidebar) #top_navbar #gear-menu {
+        position: fixed;
+        top: calc(
+            var(--diwan-window-top) + (var(--diwan-bar-height) - 2.25em) / 2
+        );
+        left: calc(var(--diwan-frame) + var(--diwan-rail-width) + 0.5em);
+        width: max-content;
+        max-width: calc(var(--left-sidebar-width) - 5.5em);
+        height: 2.25em;
+        margin: 0;
+
+        .header-button {
+            justify-content: flex-start;
+            gap: 0.375em;
+            box-sizing: border-box;
+            padding-inline: 0.5em;
+            border-radius: var(--diwan-control-radius);
+            color: var(--color-diwan-ink);
+            background: none;
+
+            &:hover,
+            &:focus-visible {
+                background-color: var(--color-diwan-border);
+            }
+        }
+
+        .zulip-icon-gear {
+            display: none;
+        }
+
+        .realm-menu-name {
+            display: block;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: 1.0625em; /* 17px at 16px/1em */
+            font-weight: var(--font-weight-diwan-title);
+        }
+
+        .realm-menu-chevron {
+            display: block;
+            flex: 0 0 auto;
+            font-size: 0.875em;
+            color: var(--color-diwan-text-quiet);
+        }
+    }
+
+    .hide-left-sidebar #top_navbar #gear-menu {
+        --rail-position: 3;
+    }
+
+    body:not(.hide-left-sidebar) #top_navbar .history-buttons {
+        position: fixed;
+        top: calc(
+            var(--diwan-window-top) + (var(--diwan-bar-height) - 2em) / 2
+        );
+        left: calc(
+            var(--diwan-frame) + var(--diwan-rail-width) +
+                var(--left-sidebar-width) - 4.625em
+        );
+        display: flex;
+    }
+
+    .history-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 2em; /* 32px at 16px/1em */
+        height: 2em;
+        padding: 0;
+        border: none;
+        border-radius: var(--diwan-control-radius);
+        font-size: inherit;
+        color: var(--color-diwan-icon);
+        background: none;
+
+        .zulip-icon {
+            font-size: 1.125em;
+        }
+
+        &:hover {
+            color: var(--color-diwan-ink);
+            background-color: var(--color-diwan-border);
+        }
+    }
+
+    /* Who is in the conversation */
     #top_navbar #userlist-toggle {
         position: absolute;
-        top: calc(
-            var(--diwan-gap) +
-                (var(--header-height) - var(--diwan-gap) - 2.25em) / 2
-        );
-        right: calc(var(--diwan-chat-end) + 1em);
-        width: 2.25em;
+        top: calc((var(--diwan-bar-height) - 2.25em) / 2);
+        right: calc(var(--diwan-chat-end) + 0.75em);
+        width: var(--diwan-people-width);
         height: 2.25em;
 
         .header-button {
             width: 100%;
             height: 100%;
-            border-radius: 50%;
-            color: var(--color-diwan-rail-icon);
+            justify-content: flex-end;
+            gap: 0.375em;
+            box-sizing: border-box;
+            padding-inline: 0.5em;
+            border-radius: var(--diwan-control-radius);
+            color: var(--color-diwan-icon);
+            background: none;
 
             &:hover,
-            &:focus-visible {
+            &:focus-visible,
+            &[aria-expanded="true"] {
                 color: var(--color-diwan-ink);
-                background-color: var(--color-diwan-feed);
+                background-color: var(--color-diwan-soft);
             }
+        }
+
+        .header-people {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-people:has(.header-people-avatar) ~ .zulip-icon-user-list {
+            display: none;
         }
     }
 
-    /* Search sits above the list of conversations, and widens over the
-       chat header while in use. */
-    #searchbox {
-        --search-box-height: var(--diwan-search-height);
-        --search-box-width: 100%;
-        --search-left-padding: 2.75em;
+    .header-people-avatar {
+        width: 1.625em; /* 26px at 16px/1em */
+        height: 1.625em;
+        box-sizing: border-box;
+        border: 2px solid var(--color-diwan-panel);
+        border-radius: 50%;
+        object-fit: cover;
 
-        width: auto;
-        height: auto;
-        line-height: normal;
+        + .header-people-avatar {
+            margin-inline-start: -0.5em;
+        }
     }
 
-    #searchbox .navbar-search,
-    #searchbox .navbar-search:not(.expanded) {
-        position: fixed;
-        top: var(--diwan-frame-top);
-        left: var(--diwan-rail-width);
-        right: auto;
-        width: var(--left-sidebar-width);
-        margin: 0;
-        border-radius: calc(var(--diwan-search-height) / 2);
-        background-color: var(--color-diwan-panel);
-        box-shadow: none;
+    .header-people-count {
+        margin-inline-start: 0.375em;
+        font-size: 0.875em;
+        font-weight: var(--font-weight-diwan-label);
+        color: var(--color-diwan-text-quiet);
     }
 
-    #searchbox #searchbox_form:not(.expanded) {
-        height: var(--diwan-search-height);
-        margin: 0;
+    #searchbox .navbar-search:not(.expanded),
+    #searchbox .navbar-search.expanded {
+        right: calc(var(--diwan-people-width) + 1em);
     }
 
     #searchbox .navbar-search.expanded {
-        z-index: 5;
-        width: min(
-            calc(var(--left-sidebar-width) + 26em),
-            calc(100vw - var(--diwan-rail-width) - var(--diwan-gap))
-        );
-        box-shadow: 0 0.5em 2em var(--color-search-shadow-wide);
-    }
-
-    .hide-left-sidebar #searchbox .navbar-search:not(.expanded) {
-        /* Without the list, search moves into the chat header. */
-        left: auto;
-        right: calc(var(--diwan-gap) + 4em);
-        top: calc(var(--diwan-frame-top) + 0.9em);
-        width: 11em;
-        background-color: var(--color-diwan-feed);
-    }
-
-    .hide-left-sidebar .chat-header-links {
-        margin-right: 11.5em;
-    }
-
-    #searchbox .search_icon {
-        padding-inline-start: 0.875em;
-        opacity: 0.8;
-    }
-
-    #top_navbar .spectator_login_buttons .login_button {
-        padding-inline: 1em;
-        border-radius: 2em;
-        color: var(--color-diwan-on-ink);
-        background-color: var(--color-diwan-ink);
+        left: 0.5em;
+        width: auto;
     }
 
     #top_navbar .spectator_login_buttons {
         position: absolute;
-        right: calc(var(--diwan-chat-end) + 1em);
-        top: calc(var(--diwan-gap) + 1.25em);
+        right: calc(var(--diwan-chat-end) + 0.75em);
+        top: 0.75em;
         margin: 0;
+
+        .login_button {
+            padding-inline: 1em;
+            border-radius: var(--diwan-control-radius);
+            color: var(--color-diwan-on-ink);
+            background-color: var(--color-diwan-ink);
+        }
     }
+
+    .spectator-view #top_navbar {
+        --diwan-people-width: 6em;
+    }
+}
+
+/* The sidebar */
+
+#left-sidebar {
+    --color-background: var(--color-diwan-sidebar);
+
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    background-color: var(--color-diwan-sidebar);
+
+    #left-sidebar-search,
+    #left-sidebar-navigation-area,
+    #left_sidebar_scroll_container {
+        margin-inline-start: 0.5em;
+    }
+
+    #left-sidebar-search {
+        padding-inline-start: 0;
+        padding-bottom: 0.5em;
+    }
+
+    #left_sidebar_scroll_container {
+        flex: 1 1 0;
+        min-height: 0;
+        /* stylelint-disable-next-line declaration-no-important -- The
+           height set inline does not know about the button below. */
+        max-height: none !important;
+    }
+
+    .top_left_row,
+    .bottom_left_row,
+    .left-sidebar-section-header,
+    .stream-list-subsection-header {
+        border-radius: var(--diwan-control-radius);
+
+        &:hover {
+            box-shadow: none;
+        }
+    }
+
+    .left-sidebar-title {
+        font-size: 0.875em; /* 14px at 16px/1em */
+    }
+
+    .top-left-active-filter,
+    .active-sub-filter,
+    .active-filter > .bottom_left_row {
+        font-weight: var(--font-weight-diwan-label);
+    }
+
+    .direct-message-section-bottom-divider {
+        border-color: transparent;
+    }
+}
+
+#left-sidebar-navigation-area .top_left_row .filter-icon i {
+    font-size: 1.125em; /* 18px at 16px/1em */
+}
+
+/* The other person's picture, with their presence on its corner. */
+.conversation-partner-picture {
+    position: relative;
+    display: block;
+    width: 1.375em; /* 22px at 16px/1em */
+    height: 1.375em;
+
+    .conversation-partner-avatar {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .user-circle {
+        position: absolute;
+        right: -0.375em;
+        bottom: -0.375em;
+        border: 0.1875em solid var(--color-diwan-sidebar);
+        width: 1em;
+        height: 1em;
+        font-size: 0.5625em; /* 9px at 16px/1em */
+        line-height: 1;
+        border-radius: 50%;
+        background-color: var(--color-diwan-sidebar);
+    }
+
+    .user-circle-offline,
+    .user-circle-deactivated {
+        display: none;
+    }
+}
+
+/* The ring around the presence blends into the row. */
+.dm-list-item:hover .conversation-partner-picture .user-circle {
+    border-color: var(--color-background-hover-narrow-filter);
+    background-color: var(--color-background-hover-narrow-filter);
+}
+
+.dm-list-item.active-sub-filter .conversation-partner-picture .user-circle {
+    border-color: var(--color-background-active-narrow-filter);
+    background-color: var(--color-background-active-narrow-filter);
+}
+
+.dm-box .conversation-partner-picture:not(.user-circle) {
+    place-self: center;
+}
+
+/* One line for each conversation, however many people are in it. */
+.dm-box .conversation-partners-list {
+    display: block;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.new-conversation-area {
+    flex: 0 0 auto;
+    padding: 0.5em 0.625em 0.625em;
+}
+
+.new-conversation-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    width: 100%;
+    height: 2.5em; /* 40px at 16px/1em */
+    padding: 0 0.75em;
+    border: none;
+    border-radius: 0.625em;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: var(--font-weight-diwan-label);
+    color: var(--color-diwan-on-ink);
+    background-color: var(--color-diwan-ink);
+
+    &:hover {
+        background-color: color-mix(
+            in srgb,
+            var(--color-diwan-ink) 85%,
+            var(--color-diwan-on-ink)
+        );
+    }
+
+    &:focus-visible {
+        outline-offset: 2px;
+    }
+}
+
+.new-conversation-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Drag handles on the edges of the panels */
+
+.panel-resize-handle {
+    display: none;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 5;
+    width: 0.5em;
+    cursor: col-resize;
+    touch-action: none;
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        left: calc(50% - 1px);
+        width: 2px;
+        background-color: transparent;
+        transition: background-color 0.15s ease;
+    }
+
+    &:hover::after,
+    &:active::after,
+    &:focus-visible::after {
+        background-color: var(--color-outline-focus);
+    }
+
+    &:focus-visible {
+        outline: none;
+    }
+}
+
+#left-panel-resize-handle {
+    right: -0.25em;
+}
+
+#right-panel-resize-handle {
+    left: -0.25em;
 }
 
 @container app (width >= $cq_md_min) {
@@ -848,308 +912,241 @@ body {
         margin-inline: var(--diwan-chat-start) var(--diwan-chat-end);
     }
 
-    /* The rail is part of the left sidebar, but stays when that closes. */
-    .hide-left-sidebar .app-main .column-left {
+    .app-main::before {
+        content: "";
+        position: fixed;
+        top: var(--diwan-window-top);
+        bottom: var(--diwan-frame);
+        left: var(--diwan-frame);
+        width: var(--diwan-rail-width);
+        background: var(--gradient-diwan-rail);
+    }
+
+    #left-panel-resize-handle {
         display: block;
-
-        #left-sidebar > :not(#left-sidebar-navigation-area) {
-            display: none;
-        }
-
-        .left-sidebar {
-            width: 0;
-        }
     }
 
     .app-main .column-left .left-sidebar {
-        top: calc(
-            var(--diwan-frame-top) + var(--diwan-search-height) +
-                var(--diwan-panel-gap)
-        );
-        bottom: var(--diwan-gap);
-        left: var(--diwan-rail-width);
-        box-sizing: border-box;
-        display: flex;
-        flex-direction: column;
+        top: var(--diwan-window-top);
+        bottom: var(--diwan-frame);
+        left: calc(var(--diwan-frame) + var(--diwan-rail-width));
         width: var(--left-sidebar-width);
-        padding: 0;
-        border-radius: var(--diwan-panel-radius);
-        background-color: var(--color-diwan-panel);
+        padding: var(--diwan-bar-height) 0 0;
+        border-inline-end: 1px solid var(--color-diwan-border);
     }
 
-    #left-sidebar #left_sidebar_scroll_container {
-        flex: 1 1 0;
-        min-height: 0;
-        /* stylelint-disable-next-line declaration-no-important -- The
-           height set inline is for the drawer on narrow screens. */
-        max-height: none !important;
-    }
+    /* The views stay in the rail when the sidebar closes. */
+    .hide-left-sidebar .app-main .column-left {
+        display: block;
 
-    #left-sidebar.showing-channels-tab {
-        --color-background: var(--color-diwan-panel);
+        .left-sidebar {
+            width: 0;
+            padding: 0;
+            border: none;
+        }
 
-        #left-sidebar-search,
-        #left_sidebar_scroll_container {
-            margin-left: 0.5em;
+        #left-sidebar
+            > :not(#left-sidebar-navigation-area, .new-conversation-area) {
+            display: none;
         }
     }
 
-    /* The rail keeps all of its views while the panel is open. */
-    #left-sidebar.zoom-in #left-sidebar-navigation-area {
-        .top_left_row:not(
+    .hide-left-sidebar {
+        #left-sidebar #left-sidebar-navigation-area {
+            position: fixed;
+            top: calc(
+                var(--diwan-window-top) + var(--diwan-rail-button-size) + 1.25em
+            );
+            bottom: calc(
+                var(--diwan-frame) + 0.625em + 5 *
+                    (var(--diwan-rail-button-size) + 0.5em)
+            );
+            left: var(--diwan-frame);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5em;
+            width: var(--diwan-rail-width);
+            margin: 0;
+
+            #left-sidebar-navigation-list {
+                order: 1;
+                display: flex;
+                flex-direction: column;
+                gap: 0.5em;
+                margin: 0;
+            }
+
+            #views-label-container {
+                order: 2;
+                display: block;
+                margin: 0;
+                background: none;
+                box-shadow: none;
+
+                > :not(.left-sidebar-navigation-menu-icon) {
+                    display: none;
+                }
+            }
+
+            /* These are listed in the menu at the end. */
             .top_left_my_reactions,
             .top_left_drafts,
             .top_left_scheduled_messages,
-            .top_left_reminders
-        ) {
-            display: flex;
-        }
-    }
-
-    /* The views, as the middle part of the rail. */
-    #left-sidebar #left-sidebar-navigation-area {
-        position: fixed;
-        top: calc(var(--diwan-frame-top) + 3.75em);
-        bottom: calc(
-            var(--diwan-gap) + 4 * (var(--diwan-rail-button-size) + 0.375em)
-        );
-        left: 0;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 0.375em;
-        width: var(--diwan-rail-width);
-        margin: 0;
-        padding: 0;
-
-        #views-label-container {
-            order: 3;
-            display: block;
-            margin: 0;
-            background: none;
-            box-shadow: none;
-
-            > :not(.left-sidebar-navigation-menu-icon) {
+            .top_left_reminders {
                 display: none;
             }
         }
 
-        .new-conversation-rail-button {
-            order: 2;
+        .new-conversation-area {
+            position: fixed;
+            left: calc(
+                var(--diwan-frame) +
+                    (var(--diwan-rail-width) - var(--diwan-rail-button-size)) /
+                    2
+            );
+            bottom: calc(
+                var(--diwan-frame) + 0.625em + 4 *
+                    (var(--diwan-rail-button-size) + 0.5em)
+            );
+            padding: 0;
         }
 
-        #left-sidebar-navigation-list {
-            order: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 0.375em;
-            margin: 0;
-        }
-
-        /* These are listed in the menu at the end. */
-        .top_left_my_reactions,
-        .top_left_drafts,
-        .top_left_scheduled_messages,
-        .top_left_reminders {
+        .new-conversation-label {
             display: none;
         }
-    }
 
-    #left-sidebar-navigation-area .top_left_row,
-    #left-sidebar-navigation-area .new-conversation-rail-button,
-    #left-sidebar-navigation-area
-        #views-label-container
-        .left-sidebar-navigation-menu-icon {
-        position: relative;
-        flex: 0 0 auto;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-sizing: border-box;
-        width: var(--diwan-rail-button-size);
-        height: var(--diwan-rail-button-size);
-        margin: 0;
-        padding: 0;
-        border: none;
-        border-radius: 50%;
-        font-size: inherit;
-        color: var(--color-diwan-rail-icon);
-        background-color: var(--color-diwan-rail-button);
-        box-shadow: none;
-
-        &:is(:hover, :focus-within):not(.top-left-active-filter) {
-            color: var(--color-diwan-ink);
-            background-color: var(--color-diwan-panel);
-        }
-
-        > .zulip-icon {
-            font-size: 1.125em; /* 18px at 16px/1em */
-        }
-    }
-
-    #left-sidebar-navigation-area .top_left_row {
-        .left-sidebar-navigation-label-container {
-            position: absolute;
-            inset: 0;
+        #left-sidebar-navigation-area .top_left_row,
+        #left-sidebar-navigation-area .left-sidebar-navigation-menu-icon,
+        .new-conversation-button {
+            position: relative;
+            flex: 0 0 auto;
             display: flex;
             align-items: center;
             justify-content: center;
+            box-sizing: border-box;
+            width: var(--diwan-rail-button-size);
+            height: var(--diwan-rail-button-size);
             margin: 0;
             padding: 0;
-            border-radius: 50%;
+            border-radius: 0.625em;
+            color: var(--color-diwan-rail-icon);
+            background-color: var(--color-diwan-rail-button);
+
+            &:hover,
+            &:focus-within {
+                color: hsl(0deg 0% 100%);
+                background-color: var(--color-diwan-rail-button-hover);
+            }
+
+            > .zulip-icon {
+                font-size: 1.125em; /* 18px at 16px/1em */
+            }
         }
 
-        .left-sidebar-navigation-label,
-        .masked_unread_count {
-            display: none;
-        }
+        #left-sidebar-navigation-area .top_left_row {
+            .left-sidebar-navigation-label-container {
+                position: absolute;
+                inset: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0;
+                padding: 0;
+                color: inherit;
+            }
 
-        .filter-icon {
-            display: flex;
-            width: auto;
-            height: auto;
-            margin: 0;
-            padding: 0;
-        }
+            .left-sidebar-navigation-label,
+            .masked_unread_count {
+                display: none;
+            }
 
-        .filter-icon i {
-            font-size: 1.125em; /* 18px at 16px/1em */
-            color: inherit;
-        }
+            .filter-icon {
+                display: flex;
+                width: auto;
+                height: auto;
+                margin: 0;
+                padding: 0;
+            }
 
-        &.top-left-active-filter .filter-icon i {
-            color: var(--color-diwan-on-ink);
-            opacity: 1;
-        }
+            .filter-icon i {
+                color: inherit;
+            }
 
-        .unread_count:not(.hide, :empty) {
-            position: absolute;
-            top: -0.25em;
-            right: -0.375em;
-            margin: 0;
-            padding: 0 0.4em;
-            border-radius: 1em;
-            font-weight: 600;
-            color: var(--color-unread-counter-prominent);
-            background-color: var(--color-background-unread-counter-prominent);
-            box-shadow: none;
-        }
+            .unread_count:not(.hide, :empty) {
+                position: absolute;
+                top: -0.25em;
+                right: -0.375em;
+                margin: 0;
+                color: var(--color-unread-counter-prominent);
+                background-color: var(
+                    --color-background-unread-counter-prominent
+                );
+            }
 
-        /* The number of starred messages is not something to act on. */
-        &.top_left_starred_messages .unread_count {
-            display: none;
-        }
+            /* The number of starred messages is not something to act on. */
+            &.top_left_starred_messages .unread_count {
+                display: none;
+            }
 
-        .sidebar-menu-icon {
-            position: absolute;
-            right: -1.125em;
-            margin: 0;
-            opacity: 0;
-        }
+            .sidebar-menu-icon {
+                display: none;
+            }
 
-        &:hover .sidebar-menu-icon,
-        .sidebar-menu-icon:focus,
-        .sidebar-menu-icon[aria-expanded="true"] {
-            opacity: 1;
-        }
-
-        &.top-left-active-filter {
-            color: var(--color-diwan-on-ink);
-            background-color: var(--color-diwan-ink);
+            &.top-left-active-filter {
+                color: hsl(228deg 12% 9%);
+                background-color: hsl(0deg 0% 100% / 92%);
+            }
         }
     }
 
-    /* The list of users, as a third panel. */
+    /* The list of users, or a profile */
     .app-main .column-right .right-sidebar {
-        top: var(--diwan-frame-top);
-        right: var(--diwan-gap);
-        bottom: var(--diwan-gap);
+        top: var(--diwan-window-top);
+        right: var(--diwan-frame);
+        bottom: var(--diwan-frame);
         height: auto;
-        padding: 1em 0 0 0.75em;
+        padding: 0;
         border: none;
-        border-radius: var(--diwan-panel-radius);
+        border-inline-start: 1px solid var(--color-diwan-border);
         background-color: var(--color-diwan-panel);
-        overflow: hidden;
-
-        &,
-        .right-sidebar-items,
-        #user-list {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .right-sidebar-items,
-        #user-list,
-        #buddy_list_wrapper {
-            flex: 1 1 0;
-            min-height: 0;
-        }
-
-        #userlist-header {
-            background-color: transparent;
-        }
-
-        #buddy_list_wrapper {
-            /* stylelint-disable-next-line declaration-no-important -- The
-               height set inline is for the drawer on narrow screens. */
-            max-height: none !important;
-        }
     }
 
     .app-main .column-right.expanded .right-sidebar {
-        box-shadow: 0 0.5em 2em var(--color-search-shadow-wide);
+        box-shadow: 0 0 2em var(--color-diwan-soft-shadow);
     }
 
     #compose #compose-content {
-        padding-bottom: var(--diwan-gap);
-        background-color: transparent;
-        background-image: var(--gradient-diwan-canvas);
-        background-position: calc(-1 * var(--diwan-chat-start)) 100%;
-        background-size: 100vw 100vh;
+        padding-bottom: var(--diwan-frame);
     }
 
-    #compose #compose-content::before {
-        bottom: var(--diwan-gap);
-        border-radius: 0 0 var(--diwan-panel-radius) var(--diwan-panel-radius);
-    }
-
-    /* These two actions are the "+" button in the rail. */
+    /* The sidebar has a button for these two actions. */
     #legacy-closed-compose-box #new_conversation_button,
     #legacy-closed-compose-box .new_direct_message_button_container {
         display: none;
     }
 }
 
+@container app (width >= $cq_xl_min) {
+    #right-panel-resize-handle {
+        display: block;
+    }
+}
+
 @container header-container (width < $cq_xl_min) {
     .header {
-        --diwan-chat-end: var(--diwan-gap);
+        --diwan-chat-end: var(--diwan-frame);
     }
 }
 
 @container app (width < $cq_xl_min) {
     .app-main,
     #compose {
-        --diwan-chat-end: var(--diwan-gap);
+        --diwan-chat-end: var(--diwan-frame);
     }
 }
 
-/* Actions show up beside the label, which then stays centered. */
-@container app (width >= $cq_md_min) {
-    .focused-message-list:not(.is-conversation-view) .message_header {
-        .recipient_bar_controls:not(.topic-edit-mode) {
-            position: absolute;
-            inset-inline-start: calc(100% + 0.375em);
-            height: 100%;
-            padding-inline: 0.375em;
-            border-radius: 1em;
-            background-color: var(--color-diwan-panel);
-            box-shadow: 0 0.125em 0.75em var(--color-diwan-soft-shadow);
-        }
-    }
-}
-
-/* Narrow screens: one panel at a time, with the list as a drawer. */
+/* Narrow screens: one panel at a time, with the sidebar as a drawer. */
 @container app (width < $cq_md_min) {
     .app-main .column-middle,
     #compose-content {
@@ -1159,70 +1156,264 @@ body {
     .app-main .column-left.expanded .left-sidebar,
     .app-main .column-right.expanded .right-sidebar {
         padding-top: calc(var(--navbar-fixed-height) + 0.5em);
+    }
 
-        --color-background: var(--color-diwan-panel);
-
+    .app-main .column-right.expanded .right-sidebar {
         background-color: var(--color-diwan-panel);
     }
 }
 
 @container header-container (width < $cq_md_min) {
-    #navbar-middle {
-        margin-right: calc(4 * 2.75em);
-    }
-
-    #navbar-middle::after {
-        /* Reach the corner of the page, past the buttons. */
-        right: calc(-4 * 2.75em);
+    #navbar-fixed-container {
+        pointer-events: auto;
     }
 
     .header {
         background-color: var(--color-diwan-panel);
     }
 
-    #navbar-fixed-container {
-        pointer-events: auto;
+    #navbar-middle {
+        margin-right: calc(4 * 2.75em);
+        border-bottom: none;
+    }
+
+    #header-container {
+        box-shadow: 0 1px 0 0 var(--color-diwan-border);
     }
 
     #message_view_header {
-        padding-inline: 0;
-        gap: 0.5em;
+        gap: 0.25em;
 
-        .chat-header-picture {
-            width: 2.25em;
-            height: 2.25em;
-        }
-
-        .chat-header-links {
+        .chat-header-links,
+        .chat-header-chevron {
             display: none;
         }
 
-        .message-header-navbar-title,
-        .chat-header-topic {
-            font-size: 1.0625em;
+        .message-header-channel-button,
+        .chat-header-profile-button,
+        .navbar_title {
+            padding-inline: 0.25em;
         }
     }
 
     #top_navbar .column-right .header-button {
         width: 2.75em;
     }
+}
 
-    #searchbox .navbar-search:not(.expanded) {
-        top: 0.75em;
+/* The list of users */
+
+#right-sidebar {
+    display: flex;
+    flex-direction: column;
+
+    .right-sidebar-items,
+    #user-list {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .right-sidebar-items,
+    #user-list,
+    #buddy_list_wrapper {
+        flex: 1 1 0;
+        min-height: 0;
+    }
+
+    .right-sidebar-items {
+        padding: 0.875em 0 0 0.75em;
+    }
+
+    #userlist-header {
+        margin-bottom: 0.625em;
+    }
+
+    #buddy_list_wrapper {
+        /* stylelint-disable-next-line declaration-no-important -- The
+           height set inline does not know about the frame. */
+        max-height: none !important;
+    }
+
+    #profile-panel {
+        display: none;
+    }
+
+    &.showing-profile {
+        .right-sidebar-items {
+            display: none;
+        }
+
+        #profile-panel {
+            display: flex;
+        }
     }
 }
 
-/* Messages, as bubbles */
+/* The profile of one person */
+
+#profile-panel {
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.profile-panel-header {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.5em;
+    height: var(--diwan-bar-height);
+    box-sizing: border-box;
+    padding-inline: 0.75em;
+    border-bottom: 1px solid var(--color-diwan-border);
+}
+
+.profile-panel-title {
+    flex: 1 1 auto;
+    margin: 0;
+    font-size: 1.0625em; /* 17px at 16px/1em */
+    font-weight: var(--font-weight-diwan-title);
+    line-height: 1.4;
+}
+
+.profile-panel-icon-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2em; /* 32px at 16px/1em */
+    height: 2em;
+    padding: 0;
+    border: none;
+    border-radius: var(--diwan-control-radius);
+    font-size: inherit;
+    color: var(--color-diwan-icon);
+    background: none;
+
+    &:hover {
+        color: var(--color-diwan-ink);
+        background-color: var(--color-diwan-soft);
+    }
+}
+
+.profile-panel-body {
+    flex: 1 1 0;
+    min-height: 0;
+    padding: 1.5em 1.25em;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    &:focus {
+        outline: none;
+    }
+}
+
+.profile-panel-summary {
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.profile-panel-avatar {
+    width: 8.5em; /* 136px at 16px/1em */
+    height: 8.5em;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-panel-name {
+    margin-top: 0.75em;
+    font-size: 1.25em; /* 20px at 16px/1em */
+    font-weight: var(--font-weight-diwan-title);
+    line-height: 1.3;
+}
+
+.profile-panel-role,
+.profile-panel-status {
+    margin-top: 0.125em;
+    color: var(--color-diwan-text-quiet);
+}
+
+.profile-panel-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75em;
+    margin: 1.5em 0 0;
+    list-style: none;
+
+    li {
+        display: grid;
+        grid-template-columns: 1.25em minmax(0, 1fr);
+        gap: 0.75em;
+        align-items: center;
+        overflow-wrap: anywhere;
+    }
+
+    .zulip-icon {
+        font-size: 1.125em;
+        color: var(--color-diwan-icon);
+    }
+}
+
+.profile-panel-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75em;
+    margin: 1.25em 0 0;
+    padding-top: 1.25em;
+    border-top: 1px solid var(--color-diwan-border);
+    overflow-wrap: anywhere;
+
+    dt {
+        font-size: 0.8125em; /* 13px at 16px/1em */
+        font-weight: var(--font-weight-diwan-label);
+        color: var(--color-diwan-text-quiet);
+    }
+
+    dd {
+        margin: 0;
+    }
+}
+
+.profile-panel-footer {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 0.5em;
+    padding: 0.625em 0.75em;
+    border-top: 1px solid var(--color-diwan-border);
+}
+
+.profile-panel-action {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    min-width: 0;
+    box-sizing: border-box;
+    height: 2.5em; /* 40px at 16px/1em */
+    padding: 0 0.5em;
+    border: 1px solid var(--color-diwan-border);
+    border-radius: 0.625em;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: var(--font-weight-diwan-label);
+    white-space: nowrap;
+    color: var(--color-diwan-ink);
+    background: none;
+
+    &:hover,
+    &:focus {
+        color: var(--color-diwan-ink);
+        text-decoration: none;
+        background-color: var(--color-diwan-soft);
+    }
+}
+
+/* Messages */
 
 .message-feed {
-    --diwan-bubble-max-width: 36em;
-    --diwan-bubble-received: light-dark(hsl(154deg 21% 6%), hsl(158deg 9% 19%));
-    --diwan-bubble-sent: light-dark(hsl(0deg 0% 100%), hsl(155deg 38% 21%));
-    --diwan-code-background: light-dark(
-        hsl(156deg 26% 95%),
-        hsl(158deg 10% 13%)
-    );
-    --diwan-code-text: light-dark(hsl(154deg 21% 6%), hsl(150deg 20% 93%));
+    --message-box-avatar-width: 2.25em; /* 36px at 16px/1em */
+    --message-box-avatar-height: var(--message-box-avatar-width);
+    --message-box-avatar-column-width: 3em; /* 48px at 16px/1em */
 
     .message_row,
     .message_row.private-message,
@@ -1233,7 +1424,7 @@ body {
     }
 
     .recipient_row {
-        margin-bottom: 1.5em;
+        margin-bottom: 1em;
     }
 
     .recipient_row .message_row:last-of-type {
@@ -1245,7 +1436,12 @@ body {
     }
 
     .messagebox-content {
+        position: relative;
         padding-left: 0;
+    }
+
+    .inline_profile_picture {
+        border-radius: 50%;
     }
 
     /* The selected message is marked on the bubble. */
@@ -1259,22 +1455,14 @@ body {
 
     .direct_mention .message_content,
     .group_mention .message_content {
-        box-shadow: inset 0 0 0 2px hsl(38deg 90% 53%);
+        background-color: light-dark(hsl(268deg 70% 97%), hsl(268deg 18% 20%));
     }
 
-    .message_content pre {
-        border-radius: 0.75em;
-        color: var(--diwan-code-text);
-        background-color: var(--diwan-code-background);
-    }
-
-    .message_content .codehilite {
-        border-radius: 0.75em;
-    }
-
+    .message_content pre,
+    .message_content .codehilite,
     .message_content .message_inline_image,
     .message_content .message-thumbnail-gallery img {
-        border-radius: 0.75em;
+        border-radius: var(--diwan-control-radius);
     }
 
     .unread_marker {
@@ -1289,110 +1477,89 @@ body {
     .content_edit_mode {
         margin-block: 0.5em;
         padding: 0.75em;
-        border-radius: 1.25em;
-        background-color: var(--color-diwan-panel);
+        border: 1px solid var(--color-diwan-border);
+        border-radius: 0.75em;
     }
 
-    /* Bars that name the conversation, as small floating labels. */
+    .edit-content-container {
+        border-radius: var(--diwan-control-radius);
+        overflow: hidden;
+    }
+
+    .is-me-message .message-time,
+    .content_edit_mode .message-time {
+        font-size: 0.75em; /* 12px at 16px/1em */
+        letter-spacing: 0;
+        color: var(--color-diwan-text-quiet);
+    }
+
+    /* Actions float over the corner of the message. */
+    .message_controls {
+        position: absolute;
+        top: -0.875em;
+        right: 0;
+        z-index: 2;
+        padding: 0.125em;
+        border: 1px solid transparent;
+        border-radius: var(--diwan-control-radius);
+    }
+
+    .messagebox:hover .message_controls,
+    .message_controls:focus-within {
+        border-color: var(--color-diwan-border);
+        background-color: var(--color-diwan-panel);
+        box-shadow: 0 0.125em 0.5em var(--color-diwan-soft-shadow);
+    }
+
+    /* Bars that name the conversation */
     .message_header,
     .message_header.message_header_stream,
     .message_header.sticky_header {
-        background-color: transparent;
-        box-shadow: none;
-        display: flex;
-        justify-content: center;
         padding-bottom: 0.375em;
-        overflow: visible;
-        /* Messages beside the label stay clickable. */
-        pointer-events: none;
+        background-color: var(--color-diwan-panel);
+        box-shadow: none;
     }
 
     .message_header .message-header-contents {
-        pointer-events: auto;
-        position: relative;
-        max-width: min(100%, 44em);
+        height: 2.125em;
         margin-inline: 1em;
-        height: 2em;
         border: none;
-        border-radius: 1em;
-        box-shadow: 0 0.125em 0.75em var(--color-diwan-soft-shadow);
-    }
-
-    .message_header .recipient_row_date_unchanged {
-        display: none;
-    }
-
-    .message_header_private_message .stream_label {
-        padding-inline-end: 0.75em;
+        border-radius: var(--diwan-control-radius);
     }
 
     .message_header_private_message .message-header-contents {
-        grid-template-columns: minmax(0, auto) 0 0 0 auto auto;
-        background-color: var(--color-diwan-panel);
+        background-color: var(--color-diwan-soft);
     }
 
     .recipient_row_date {
         font-size: 0.75em;
-        font-weight: 500;
+        font-weight: var(--font-weight-diwan-label);
         letter-spacing: 0;
         text-transform: none;
         color: var(--color-diwan-text-quiet);
     }
 
     .message_feed_divider .date-divider-content {
-        justify-content: center;
         font-size: 0.75em;
-        font-weight: 500;
+        font-weight: var(--font-weight-diwan-label);
         letter-spacing: 0;
         text-transform: none;
         color: var(--color-diwan-text-quiet);
-
-        &::before,
-        &::after {
-            display: none;
-        }
     }
-
-    .message_feed_divider:not(:has(.stream-status)) {
-        grid-template: "right_divider_content" auto / 1fr;
-
-        &::before {
-            display: none;
-        }
-    }
-}
-
-body:not(.fluid_layout_width) .message-feed .recipient_row {
-    /* Keep both sides of a conversation within reach on wide screens. */
-    max-width: 64em;
-    margin-inline: auto;
 }
 
 .message-feed .messagebox-content:not(.content_edit_mode, .is-me-message) {
-    grid-template:
-        none / 2.75em fit-content(var(--diwan-bubble-max-width))
-        auto minmax(0, 1fr);
-    grid-template-areas:
-        ".      sender    sender   sender"
-        "edited message   controls beside"
-        ".      more      .        ."
-        ".      reactions reactions reactions"
-        ".      reminders reminders reminders"
-        ".      time      time     time";
     align-items: start;
 
-    .message_sender {
-        display: none;
-    }
-
     .message_content {
-        /* Everything inside a dark bubble uses its dark theme colors. */
-        color-scheme: dark;
+        width: fit-content;
         min-width: 1.25em;
+        max-width: min(100%, 56em);
+        box-sizing: border-box;
         margin: 0.125em 0;
-        padding: 0.625em 1em;
-        border-radius: 1.25em;
-        background-color: var(--diwan-bubble-received);
+        padding: 0.5em 0.75em;
+        border-radius: 0.75em;
+        background-color: var(--color-diwan-soft);
     }
 
     .message_content > :last-child,
@@ -1407,178 +1574,106 @@ body:not(.fluid_layout_width) .message-feed .recipient_row {
     .data-container::after {
         background: linear-gradient(
             0deg,
-            var(--diwan-bubble-received),
+            var(--color-diwan-soft),
             transparent 100%
         );
     }
 
-    .message_controls {
-        align-self: center;
-        padding-inline: 0.375em;
-        font-size: 0.9375em;
-    }
-
     .message-time {
-        grid-area: time;
-        justify-self: start;
-        padding: 0.125em 1em 0.5em;
+        padding: 0;
         font-size: 0.75em; /* 12px at 16px/1em */
-        line-height: 1.4;
+        font-weight: var(--font-weight-diwan-text);
+        letter-spacing: 0;
+        white-space: nowrap;
         color: var(--color-diwan-text-quiet);
         opacity: 1;
-        text-align: start;
     }
 
     .message_reactions {
-        padding: 0.25em 0.75em 0;
-    }
-
-    .message-reminders {
-        padding-inline: 1em;
+        padding: 0.125em 0 0.25em;
     }
 }
 
+/* The first message of a run: picture, name and time. */
 .message-feed
     .messagebox-includes-sender
     .messagebox-content:not(.content_edit_mode, .is-me-message) {
-    padding-top: 0.75em;
-
-    .message-avatar {
-        /* The picture overlaps the corner of the first bubble. */
-        grid-row: 1 / 3;
-        grid-column: 1;
-        align-self: start;
-        z-index: 1;
-        margin-top: 0.875em;
-        margin-inline-end: -0.5em;
-    }
+    grid-template:
+        none / var(--message-box-avatar-column-width)
+        minmax(0, auto) max-content minmax(0, 1fr);
+    grid-template-areas:
+        "avatar sender    time      edited"
+        "avatar message   message   message"
+        ".      more      more      more"
+        ".      reactions reactions reactions"
+        ".      reminders reminders reminders";
+    padding-top: 0.625em;
 
     .inline_profile_picture {
-        margin-top: 0;
-        width: 2.5em; /* 40px at 16px/1em */
-        height: 2.5em;
-        box-sizing: border-box;
-        border: 2px solid var(--color-diwan-feed);
-        border-radius: 50%;
+        margin-top: 0.125em;
     }
 
     .message_sender {
-        display: flex;
-        padding-inline: 1em;
         line-height: 1.5;
-        font-size: 0.875em;
 
         .sender_name {
-            font-weight: 500;
-            color: var(--color-diwan-text-quiet);
+            font-weight: var(--font-weight-diwan-name);
+            color: var(--color-diwan-ink);
         }
-    }
-}
-
-/* The chat header names the other person. */
-.message-feed
-    .is-one-on-one-conversation
-    .messagebox-content:not(.content_edit_mode, .is-me-message) {
-    .message_sender {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-    }
-
-    .message-avatar {
-        margin-top: -0.375em;
-    }
-}
-
-/* A run of messages by one person shows the time once, at its end; the
-   others show it next to the bubble. */
-.message-feed
-    .message_row:has(+ .message_row:not(.messagebox-includes-sender)) {
-    .messagebox-content:not(.content_edit_mode, .is-me-message) .message-time {
-        grid-area: beside;
-        align-self: center;
-        padding: 0 0.25em;
-        opacity: 0;
-        transition: opacity 0.2s ease;
-    }
-
-    &:hover .message-time,
-    .message-time:focus-visible {
-        opacity: 1;
-    }
-}
-
-/* Your own messages sit on the other side, in light bubbles. */
-.message-feed
-    .sent-by-me
-    .messagebox-content:not(.content_edit_mode, .is-me-message) {
-    grid-template-columns:
-        minmax(0, 1fr) auto fit-content(var(--diwan-bubble-max-width))
-        0;
-    grid-template-areas:
-        "sender sender   sender    ."
-        "beside controls message   edited"
-        ".      .        more      ."
-        "reactions reactions reactions ."
-        "reminders reminders reminders ."
-        "time   time     time      .";
-
-    .message-avatar {
-        display: none;
-    }
-
-    /* The side shows that these are your messages; the name is still
-       there for screen readers and for copying. */
-    .message_sender .sender_name {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-        white-space: nowrap;
-    }
-
-    .message_sender {
-        justify-content: flex-end;
-    }
-
-    .message_content {
-        color-scheme: inherit;
-        background-color: var(--diwan-bubble-sent);
-    }
-
-    .data-container::after {
-        background: linear-gradient(
-            0deg,
-            var(--diwan-bubble-sent),
-            transparent 100%
-        );
     }
 
     .message-time {
-        justify-self: end;
-    }
-
-    .message_reactions {
-        justify-content: flex-end;
-    }
-
-    .message_edit_notice {
-        /* Inside the row of the bubble there is no room on this side. */
-        grid-area: beside;
-        justify-self: end;
-    }
-
-    .slow-send-spinner {
-        grid-area: beside;
-        justify-self: end;
+        padding-inline-start: 0.5em;
+        line-height: 2;
     }
 }
 
-/* The chat header names the conversation in view, so its label only
-   keeps the date and the actions. */
+/* The messages after it show their time in the margin. */
+.message-feed
+    .message_row:not(.messagebox-includes-sender)
+    .messagebox-content:not(.content_edit_mode, .is-me-message) {
+    grid-template:
+        none / var(--message-box-avatar-column-width)
+        minmax(0, auto) auto minmax(0, 1fr);
+    grid-template-areas:
+        "time   message   edited    ."
+        ".      more      more      more"
+        ".      reactions reactions reactions"
+        ".      reminders reminders reminders";
+
+    .message_sender {
+        display: none;
+    }
+
+    .message-time {
+        place-self: center end;
+        padding-inline-end: 0.625em;
+        font-size: 0.625em; /* 10px at 16px/1em */
+        opacity: 0;
+    }
+
+    .message-time:focus-visible {
+        opacity: 1;
+    }
+
+    .message_edit_notice,
+    .slow-send-spinner {
+        grid-area: edited;
+        align-self: center;
+        margin-inline-start: 0.5em;
+    }
+}
+
+.message-feed
+    .message_row:not(.messagebox-includes-sender)
+    .messagebox:hover
+    .messagebox-content
+    .message-time {
+    opacity: 1;
+}
+
+/* The chat header names the conversation in view, so its bar only keeps
+   the date and the actions. */
 .message-feed .conversation-named-in-header {
     .stream_label,
     .stream_topic_separator,
@@ -1587,12 +1682,24 @@ body:not(.fluid_layout_width) .message-feed .recipient_row {
         display: none;
     }
 
+    .message_header {
+        display: flex;
+        justify-content: center;
+        background-color: transparent;
+        /* Messages beside the date stay clickable. */
+        pointer-events: none;
+    }
+
     .message_header .message-header-contents {
         width: fit-content;
+        height: 1.875em;
+        padding-inline: 0.25em;
+        border: 1px solid var(--color-diwan-border);
+        border-radius: 1em;
         /* stylelint-disable-next-line declaration-no-important -- The
            channel's color is set inline, for the bars of other views. */
         background: var(--color-diwan-panel) !important;
-        padding-inline: 0.25em;
+        pointer-events: auto;
     }
 }
 
@@ -1600,31 +1707,22 @@ body:not(.fluid_layout_width) .message-feed .recipient_row {
 
 #compose-content {
     position: relative;
-    isolation: isolate;
     padding: 0;
     border: none;
     border-radius: 0;
-    background: var(--color-diwan-feed);
-
-    &::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        background-color: var(--color-diwan-feed);
-    }
+    background-color: var(--color-diwan-panel);
 }
 
 #closed-compose-controls {
-    padding: 0.5em 1.25em 1.25em;
+    padding: 0.5em 1em 0.75em;
 }
 
 #legacy-closed-compose-box {
     align-items: center;
     column-gap: 0;
-    padding: 0.25em;
-    border-radius: 2em;
-    background-color: var(--color-diwan-panel);
+    padding: 0.3125em;
+    border: 1px solid var(--color-diwan-input-border);
+    border-radius: 0.75em;
 
     .reply_button_container,
     .reply_button_container:hover,
@@ -1634,8 +1732,8 @@ body:not(.fluid_layout_width) .message-feed .recipient_row {
     }
 
     .reply_button_container #left_bar_compose_reply_button_big {
-        height: 2.75em; /* 44px at 16px/1em */
-        padding-inline: 1.125em;
+        height: 2.25em; /* 36px at 16px/1em */
+        padding-inline: 0.625em;
         color: var(--color-diwan-text-quiet);
     }
 
@@ -1650,11 +1748,11 @@ body:not(.fluid_layout_width) .message-feed .recipient_row {
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    width: 2.75em; /* 44px at 16px/1em */
-    height: 2.75em;
+    width: 2.25em; /* 36px at 16px/1em */
+    height: 2.25em;
     padding: 0;
     border: none;
-    border-radius: 50%;
+    border-radius: 0.5625em;
     color: var(--color-diwan-on-ink);
     background-color: var(--color-diwan-ink);
 
@@ -1671,32 +1769,90 @@ body:not(.fluid_layout_width) .message-feed .recipient_row {
     }
 
     .zulip-icon {
-        font-size: 1.25em; /* 20px at 16px/1em */
+        font-size: 1.125em; /* 18px at 16px/1em */
     }
 }
 
 #compose .message_comp {
-    margin: 0.5em 1.25em 1.25em;
-    padding: 0.75em;
+    --diwan-send-area-width: 4.5em;
+
     position: relative;
-    border-radius: var(--diwan-panel-radius);
-    background-color: var(--color-diwan-panel);
+    padding: 0.625em 1em 0.75em;
+    border-top: 1px solid var(--color-diwan-border);
+
+    #compose_banners {
+        margin-right: 0;
+    }
+
+    #compose_top {
+        margin-right: 7.5em;
+        padding-bottom: 0.375em;
+    }
+
+    #compose_close {
+        top: 0.625em;
+        right: 0.875em;
+        border-radius: var(--diwan-control-radius);
+    }
+
+    #compose-drafts-button {
+        position: absolute;
+        top: 0.1875em;
+        right: 2.5em;
+        height: 1.75em;
+        padding-block: 0;
+        color: var(--color-diwan-text-quiet);
+    }
+
+    /* The buttons for formatting sit above the text, and the send
+       button is inside its corner. */
+    #send_message_form .messagebox {
+        grid-template:
+            auto minmax(0, 1fr) / minmax(0, 1fr)
+            var(--diwan-send-area-width);
+        grid-template-areas:
+            "message-formatting-controls-container message-formatting-controls-container"
+            "message-content-container message-send-controls-container";
+        gap: 0.375em 0;
+    }
 
     #message-content-container {
-        border-color: transparent;
+        grid-column: 1 / 3;
+        min-height: 4.25em;
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-color: var(--color-diwan-input-border);
+        border-radius: 0.75em;
+        overflow: hidden;
     }
 
     #compose-textarea,
     #preview_message_area {
-        background-color: transparent;
+        padding-block: 0.625em;
+        padding-inline: 0.875em var(--diwan-send-area-width);
     }
 
+    #compose-textarea,
+    #preview_message_area,
     #message-formatting-controls-container {
         background-color: transparent;
     }
 
+    #message-formatting-controls-container {
+        margin: 0;
+    }
+
     #message-send-controls-container {
+        z-index: 2;
         align-items: flex-end;
+        justify-content: flex-end;
+        margin: 0;
+        padding: 0 0.3125em 0.3125em 0;
+        pointer-events: none;
+
+        > * {
+            pointer-events: auto;
+        }
     }
 
     .message-send-controls {
@@ -1708,20 +1864,10 @@ body:not(.fluid_layout_width) .message-feed .recipient_row {
         margin-top: 0;
     }
 
-    #compose-drafts-button {
-        margin-inline-end: 1.5em;
-        color: var(--color-diwan-text-quiet);
-    }
-
     .pill,
     .pill-container .pill {
-        border-radius: 1em;
+        border-radius: var(--diwan-control-radius);
         overflow: hidden;
-    }
-
-    #compose_close {
-        top: 0.375em;
-        right: 0.5em;
     }
 }
 
@@ -1730,79 +1876,71 @@ body:not(.fluid_layout_width) .message-feed .recipient_row {
         padding: 0.375em 0.625em 0.625em;
     }
 
-    #compose {
-        --compose-send-controls-width: 2.75em;
-    }
-
     #legacy-closed-compose-box #left_bar_compose_mobile_button_big {
         display: grid;
         place-items: center;
-        width: 2.25em;
-        height: 2.25em;
-        margin-inline: 0.25em;
+        width: 1.875em;
+        height: 1.875em;
+        margin-inline-start: 0.25em;
         padding: 0;
         border: none;
-        border-radius: 50%;
+        border-radius: 0.5em;
         color: var(--color-diwan-ink);
-        background-color: var(--color-diwan-feed);
+        background-color: var(--color-diwan-soft);
     }
 
     #compose .message_comp {
-        margin: 0.375em 0.5em 0.5em;
+        padding-inline: 0.625em;
     }
 
     .message-feed .messagebox {
         padding-inline: 0.5em;
     }
-}
 
-/* Inbox and recent conversations, as cards on the chat panel */
-
-#inbox-view,
-#recent_view {
-    --color-background: var(--color-diwan-feed);
-    --color-background-inbox: var(--color-diwan-feed);
-    --width-inbox-search: 60em;
-
-    .input-element,
-    .dropdown-widget-button {
-        border-radius: 1.5em;
+    .message-feed .message_header .message-header-contents {
+        margin-inline: 0.5em;
     }
 }
 
+/* Inbox and recent conversations */
+
+#inbox-view,
+#recent_view {
+    --color-background: var(--color-diwan-panel);
+    --color-background-inbox: var(--color-diwan-panel);
+    --width-inbox-search: 60em;
+}
+
 #inbox-view {
-    --color-border-inbox-folder-component: transparent;
+    --color-border-inbox-folder-component: var(--color-diwan-border);
+    --color-background-inbox-no-unreads-illustration: var(--color-diwan-icon);
+
+    .inbox-empty-title {
+        font-weight: var(--font-weight-diwan-title);
+        color: var(--color-diwan-ink);
+    }
 
     .inbox-folder-components {
-        border-radius: 1.25em;
+        border-radius: 0.75em;
     }
 
     /* The topics of one channel are directly in the list. */
     #inbox-list:has(> .inbox-row:not(.hidden_by_filters)) {
-        padding-block: 0.5em;
-        border-radius: 1.25em;
-        background-color: var(--color-diwan-panel);
+        padding-block: 0.375em;
+        border: 1px solid var(--color-diwan-border);
+        border-radius: 0.75em;
     }
 }
 
 #recent_view {
-    --color-border-recent-view-table: transparent;
+    --color-border-recent-view-table: var(--color-diwan-border);
     --color-background-recent-view-table-thead-th: var(--color-diwan-panel);
     --color-background-recent-view-row: var(--color-diwan-panel);
 
-    padding-inline: 1.25em;
-
-    .table_fix_head {
-        border-radius: 1.25em 1.25em 0 0;
-    }
-
-    .recent_view_container #recent_view_table .table_fix_head {
-        margin-top: 0.375em;
-    }
+    padding-inline: 1em;
 
     #recent-view-table-headers th {
-        padding-block: 0.5em 0.3em;
-        font-weight: 500;
+        font-weight: var(--font-weight-diwan-label);
         letter-spacing: 0;
         text-transform: none;
         color: var(--color-diwan-text-quiet);
@@ -1810,12 +1948,6 @@ body:not(.fluid_layout_width) .message-feed .recipient_row {
 
     .recent-view-header-wrapper {
         font-size: 0.8125em; /* 13px at 16px/1em */
-    }
-
-    #recent-view-content-table {
-        overflow: hidden;
-        border-radius: 0 0 1.25em 1.25em;
-        background-color: var(--color-diwan-panel);
     }
 }
 
@@ -1827,26 +1959,21 @@ body:not(.fluid_layout_width) .message-feed .recipient_row {
 }
 
 #left-sidebar.zoom-in {
-    #left-sidebar-tabs {
-        visibility: hidden;
-    }
-
     #left-sidebar-modal {
-        inset: 0;
+        inset: var(--diwan-bar-height) 0 0;
         display: flex;
         flex-direction: column;
         width: auto;
         overflow: hidden;
-        border-radius: var(--diwan-panel-radius);
-        background-color: var(--color-diwan-panel);
+        background-color: var(--color-diwan-sidebar);
     }
 
     .left-sidebar-modal-close-area {
         flex: 0 0 auto;
         height: auto;
         margin: 0;
-        padding: 1em 1.25em 0.5em 1em;
-        font-weight: 500;
+        padding: 0.25em 1em 0.5em 0.75em;
+        font-weight: var(--font-weight-diwan-title);
         letter-spacing: 0;
     }
 
@@ -1866,7 +1993,6 @@ body:not(.fluid_layout_width) .message-feed .recipient_row {
     @media (width < $md_min) {
         #left-sidebar-modal {
             top: var(--navbar-fixed-height);
-            border-radius: 0;
         }
     }
 }
@@ -1880,7 +2006,7 @@ body:not(.fluid_layout_width) .message-feed .recipient_row {
     .add-task,
     .add-desc {
         padding-inline: 0.75em;
-        border-radius: 1em;
+        border-radius: var(--diwan-control-radius);
     }
 }
 
@@ -1895,7 +2021,7 @@ body:not(.fluid_layout_width) .message-feed .recipient_row {
 #left-sidebar-search .input-element,
 #left-sidebar-modal .input-element,
 #userlist-header .input-element {
-    border-radius: 1.5em;
+    border-radius: var(--diwan-control-radius);
 }
 
 .tippy-box:is(
@@ -1905,7 +2031,7 @@ body:not(.fluid_layout_width) .message-feed .recipient_row {
 ),
 .popover-menu,
 .typeahead.dropdown-menu {
-    border-radius: 1em;
+    border-radius: var(--diwan-control-radius);
     overflow: hidden;
 }
 
@@ -1914,7 +2040,7 @@ body:not(.fluid_layout_width) .message-feed .recipient_row {
 #settings_page,
 #subscription_overlay .overlay-container,
 #groups_overlay .overlay-container {
-    border-radius: var(--diwan-panel-radius);
+    border-radius: var(--diwan-window-radius);
     overflow: hidden;
 }
 
@@ -1923,10 +2049,17 @@ body:not(.fluid_layout_width) .message-feed .recipient_row {
 .message_edit_save,
 .message_edit_cancel,
 .message_edit_close {
-    border-radius: 2em;
+    border-radius: var(--diwan-control-radius);
 }
 
 /* Settings, with the same rounded rows as the rest of the app */
+
+#settings_page .settings-section-title,
+#settings_page h3,
+#subscription_overlay h3,
+#groups_overlay h3 {
+    font-weight: var(--font-weight-diwan-title);
+}
 
 #settings_page {
     .sidebar .sidebar-list {
@@ -1936,24 +2069,24 @@ body:not(.fluid_layout_width) .message-feed .recipient_row {
     .sidebar .sidebar-item {
         margin-bottom: 0.125em;
         border: none;
-        border-radius: 1em;
+        border-radius: var(--diwan-control-radius);
 
         &:hover {
             background-color: color-mix(
                 in srgb,
-                var(--color-diwan-feed) 60%,
+                var(--color-diwan-soft) 60%,
                 transparent
             );
         }
 
         &.active {
-            font-weight: 500;
-            background-color: var(--color-diwan-feed);
+            font-weight: var(--font-weight-diwan-name);
+            background-color: var(--color-diwan-soft);
         }
 
         .sidebar-item-icon {
             font-size: 1.2em;
-            color: var(--color-diwan-rail-icon);
+            color: var(--color-diwan-icon);
         }
 
         &.active .sidebar-item-icon {
@@ -1961,18 +2094,20 @@ body:not(.fluid_layout_width) .message-feed .recipient_row {
         }
 
         &:focus-visible {
-            border-radius: 1em;
+            border-radius: var(--diwan-control-radius);
         }
     }
 }
 
 .tab-switcher .ind-tab {
     &.first {
-        border-radius: 1em 0 0 1em;
+        border-radius: var(--diwan-control-radius) 0 0
+            var(--diwan-control-radius);
     }
 
     &.last {
-        border-radius: 0 1em 1em 0;
+        border-radius: 0 var(--diwan-control-radius) var(--diwan-control-radius)
+            0;
     }
 }
 

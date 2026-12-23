@@ -375,7 +375,9 @@
     display: inline;
 }
 
-.two-pane-settings-container .two-pane-settings-header .fa-chevron-left {
+.two-pane-settings-container
+    .two-pane-settings-header
+    .zulip-icon-chevron-left {
     position: relative;
     transform: translate(-50px, 0);
     opacity: 0;
@@ -393,10 +395,10 @@
 
 .two-pane-settings-container
     .two-pane-settings-header.slide-left
-    .fa-chevron-left,
+    .zulip-icon-chevron-left,
 #settings_overlay_container
     .settings-header.mobile.slide-left
-    .fa-chevron-left {
+    .zulip-icon-chevron-left {
     transform: translate(0, 0);
     opacity: 1;
 }
@@ -664,7 +666,7 @@
         display: flex;
         padding: 0 10px;
 
-        .fa {
+        .zulip-icon {
             font-size: 1em;
         }
     }
@@ -674,7 +676,6 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        text-transform: uppercase;
         font-weight: 700;
         background-color: var(--color-background-modal-bar);
         border-bottom: 1px solid var(--color-border-modal-bar);
@@ -910,7 +911,7 @@
 
 .stream-title {
     font-size: 1.3em;
-    font-weight: 400;
+    font-weight: var(--font-weight-diwan-title);
 }
 
 .user-group-creation-body,
@@ -1697,7 +1698,7 @@
         the left sidebar and settings content for the current screen width or not. */
         --column-count: 1;
 
-        .two-pane-settings-header .fa-chevron-left {
+        .two-pane-settings-header .zulip-icon-chevron-left {
             visibility: visible;
         }
 

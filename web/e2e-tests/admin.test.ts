@@ -238,8 +238,8 @@ async function test_authentication_methods(page: Page): Promise<void> {
     await page.click(save_button);
 
     // Leave the page and return.
-    const settings_dropdown = "#settings-dropdown";
-    await page.click(settings_dropdown);
+    await page.click("#settings_page .content-wrapper .exit");
+    await page.waitForSelector("#settings_overlay_container", {hidden: true});
 
     await common.manage_organization(page);
     await page.click("li[data-section='auth-methods']");

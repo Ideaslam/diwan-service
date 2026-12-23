@@ -936,8 +936,8 @@
         hsl(240deg 25% 35%)
     );
     --color-background-navigation-item-hover: light-dark(
-        hsl(155deg 60% 27% / 10%),
-        hsl(155deg 45% 60% / 20%)
+        hsl(228deg 12% 20% / 8%),
+        hsl(228deg 12% 80% / 14%)
     );
     --color-background-sidebar-action-heading-hover: var(
         --color-background-navigation-item-hover
@@ -964,8 +964,8 @@
         hsl(240deg 19% 24%)
     );
     --color-left-sidebar-outer-box-shadow-hover: light-dark(
-        hsl(155deg 60% 27% / 10%),
-        hsl(155deg 45% 60% / 20%)
+        hsl(228deg 12% 20% / 8%),
+        hsl(228deg 12% 80% / 14%)
     );
     --color-unread-marker: hsl(217deg 64% 59%);
     --color-masked-unread-marker: light-dark(
@@ -995,8 +995,8 @@
         hsl(240deg 100% 90%)
     );
     --background-color-modal-selectable-icon-hover: light-dark(
-        hsl(155deg 60% 27% / 10%),
-        hsl(155deg 45% 60% / 20%)
+        hsl(228deg 12% 20% / 8%),
+        hsl(228deg 12% 80% / 14%)
     );
     --background-color-readonly-modal-input: light-dark(
         hsl(240deg 7% 93%),
@@ -1215,8 +1215,8 @@
         hsl(0deg 0% 0%),
         hsl(0deg 0% 100%)
     );
-    --color-diwan-button: hsl(155deg 60% 27%);
-    --color-diwan-button-hover: hsl(155deg 62% 22%);
+    --color-diwan-button: hsl(268deg 45% 42%);
+    --color-diwan-button-hover: hsl(268deg 47% 35%);
     --color-background-animated-button-hover: var(--color-diwan-button);
     --color-text-danger: light-dark(hsl(359deg 93% 39%), hsl(7deg 100% 74%));
     --color-invalid-input-border: light-dark(

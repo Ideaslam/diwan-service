@@ -1,48 +1,49 @@
-<div class="chat-header-picture{{#if is_group}} chat-header-picture-group{{/if}}" aria-hidden="true">
-    {{#if has_status}}
-        {{#each avatar_urls}}
-            <img class="chat-header-avatar no-drag" src="{{this}}" alt="" />
-        {{/each}}
-    {{else if zulip_icon}}
-        <i class="chat-header-icon navbar-icon zulip-icon zulip-icon-{{zulip_icon}}"></i>
-    {{/if}}
-</div>
-<div class="chat-header-text{{#if topic_display_name}} chat-header-has-topic{{/if}}">
-    {{#if topic_display_name}}
-        <span class="chat-header-topic{{#if is_empty_string_topic}} empty-topic-display{{/if}}" dir="auto">{{topic_display_name}}</span>
-    {{/if}}
+<div class="chat-header-title">
     {{#if stream_settings_link}}
         <a class="message-header-channel-button tippy-zulip-delayed-tooltip" role="button" tabindex="0" aria-haspopup="true" data-stream-id="{{stream.stream_id}}" data-tippy-content="{{t 'Channel actions' }}" data-tippy-placement="bottom">
             {{> navbar_icon_and_title . }}
+            <i class="zulip-icon zulip-icon-chevron-down chat-header-chevron" aria-hidden="true"></i>
         </a>
-        {{#unless topic_display_name}}
-            <span class="narrow_description rendered_markdown single-line-rendered-markdown">
-                {{#if rendered_narrow_description}}
-                    {{rendered_markdown rendered_narrow_description}}
-                {{else if is_admin}}
-                    <a href="{{stream_settings_link}}">
-                        {{t "Add a description"}}
-                    </a>
-                {{/if}}
-            </span>
-        {{/unless}}
+    {{else if is_one_on_one}}
+        <button type="button" class="chat-header-profile-button no-auto-hide-right-sidebar-overlay tippy-zulip-delayed-tooltip" data-user-id="{{profile_user_id}}" data-tippy-content="{{t 'View profile' }}" data-tippy-placement="bottom">
+            <img class="chat-header-avatar no-drag" src="{{avatar_url}}" alt="" />
+            {{> navbar_icon_and_title title=title title_html=title_html }}
+            <i class="zulip-icon zulip-icon-chevron-down chat-header-chevron" aria-hidden="true"></i>
+        </button>
     {{else}}
         <span class="navbar_title">
             {{> navbar_icon_and_title . }}
         </span>
-        {{#if has_status}}
-            <span class="chat-header-status"></span>
-        {{else if description}}
-            <span class="narrow_description rendered_markdown single-line-rendered-markdown">{{description}}
-                {{#if link}}
-                    <a class="help_link_widget" href="{{link}}" target="_blank" rel="noopener noreferrer">
-                        <i class="zulip-icon zulip-icon-help" aria-hidden="true"></i>
-                    </a>
-                {{/if}}
-            </span>
-        {{/if}}
+    {{/if}}
+    {{#if topic_display_name}}
+        <i class="zulip-icon zulip-icon-chevron-right chat-header-separator" aria-hidden="true"></i>
+        <span class="chat-header-topic{{#if is_empty_string_topic}} empty-topic-display{{/if}}" dir="auto">{{topic_display_name}}</span>
     {{/if}}
 </div>
+{{#if is_one_on_one}}
+    <span class="chat-header-status"></span>
+{{else if topic_display_name}}
+    <span class="chat-header-spacer"></span>
+{{else if stream_settings_link}}
+    <span class="narrow_description rendered_markdown single-line-rendered-markdown">
+        {{#if rendered_narrow_description}}
+            {{rendered_markdown rendered_narrow_description}}
+        {{else if is_admin}}
+            <a href="{{stream_settings_link}}">
+                {{t "Add a description"}}
+            </a>
+        {{/if}}
+    </span>
+{{else}}
+    <span class="narrow_description rendered_markdown single-line-rendered-markdown">
+        {{~#if rendered_narrow_description}}{{rendered_markdown rendered_narrow_description}}{{else}}{{description}}{{/if}}
+        {{#if link}}
+            <a class="help_link_widget" href="{{link}}" target="_blank" rel="noopener noreferrer">
+                <i class="zulip-icon zulip-icon-help" aria-hidden="true"></i>
+            </a>
+        {{/if}}
+    </span>
+{{/if}}
 {{#if has_conversation_links}}
     <div class="chat-header-links">
         {{#each conversation_links}}

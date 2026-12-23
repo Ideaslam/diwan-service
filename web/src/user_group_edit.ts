@@ -2380,7 +2380,7 @@ export function initialize(): void {
 
     $("#groups_overlay_container").on("click", ".group-row", show_right_section);
 
-    $("#groups_overlay_container").on("click", ".fa-chevron-left", () => {
+    $("#groups_overlay_container").on("click", ".zulip-icon-chevron-left", () => {
         $(".right").removeClass("show");
         $("#groups_overlay_container .two-pane-settings-header").removeClass("slide-left");
         resize.resize_settings_overlay_subheader($("#groups_overlay_container"));

@@ -45,8 +45,8 @@ export function toggle_org_setting_collapse(): void {
             $(elem).removeClass("hide-org-settings");
         }
 
-        $("#toggle_collapse_chevron").removeClass("fa-angle-double-down");
-        $("#toggle_collapse_chevron").addClass("fa-angle-double-up");
+        $("#toggle_collapse_chevron").removeClass("zulip-icon-chevrons-down");
+        $("#toggle_collapse_chevron").addClass("zulip-icon-chevrons-up");
 
         $("#toggle_collapse").text(show_fewer_settings_text);
     } else {
@@ -54,8 +54,8 @@ export function toggle_org_setting_collapse(): void {
             $(elem).addClass("hide-org-settings");
         }
 
-        $("#toggle_collapse_chevron").removeClass("fa-angle-double-up");
-        $("#toggle_collapse_chevron").addClass("fa-angle-double-down");
+        $("#toggle_collapse_chevron").removeClass("zulip-icon-chevrons-up");
+        $("#toggle_collapse_chevron").addClass("zulip-icon-chevrons-down");
 
         $("#toggle_collapse").text(show_more_settings_text);
     }

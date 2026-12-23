@@ -9,6 +9,14 @@
             <a href="" class="brand no-style" aria-label="{{t 'Go to home view' }}">
                 <img id="realm-navbar-wide-logo" src="" alt="{{t 'Logo for {realm_name}' }}" class="nav-logo no-drag"/>
             </a>
+            <div class="history-buttons">
+                <button type="button" class="history-button history-back-button tippy-zulip-delayed-tooltip" data-tippy-content="{{t 'Go back' }}" data-tippy-placement="bottom" aria-label="{{t 'Go back' }}">
+                    <i class="zulip-icon zulip-icon-arrow-left" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="history-button history-forward-button tippy-zulip-delayed-tooltip" data-tippy-content="{{t 'Go forward' }}" data-tippy-placement="bottom" aria-label="{{t 'Go forward' }}">
+                    <i class="zulip-icon zulip-icon-arrow-right" aria-hidden="true"></i>
+                </button>
+            </div>
         </div>
         <div class="column-middle" id="navbar-middle">
             <div class="column-middle-inner">
@@ -51,6 +59,8 @@
             <div id="gear-menu" class="{{#if embedded}}hide-navbar-buttons-visibility{{/if}} navbar-item">
                 <a id="settings-dropdown" tabindex="0" role="button" class="header-button tippy-zulip-delayed-tooltip" data-tooltip-template-id="gear-menu-tooltip-template" aria-label="{{t 'Main menu' }}">
                     <i class="zulip-icon zulip-icon-gear" aria-hidden="true"></i>
+                    <span class="realm-menu-name">{{realm_name}}</span>
+                    <i class="zulip-icon zulip-icon-chevron-down realm-menu-chevron" aria-hidden="true"></i>
                 </a>
             </div>
             <div id="personal-menu" class="hidden-for-spectators navbar-item">
@@ -67,6 +77,7 @@
             </div>
             <div id="userlist-toggle" class="hidden-for-spectators">
                 <a id="userlist-toggle-button" role="button" class="header-button navbar-item" tabindex="0" aria-label="{{t 'Toggle user list' }}" aria-expanded="true">
+                    <span class="header-people"></span>
                     <i class="zulip-icon zulip-icon-user-list"></i>
                 </a>
             </div>

@@ -32,6 +32,10 @@ export let user_filter: UserSearch | undefined;
 // Function initialized from `ui_init` to avoid importing narrow.js and causing circular imports.
 let narrow_by_user_id: (user_id: number) => void;
 
+// Called when the presence or names of users, or the people taking part in
+// the conversation in view, may have changed.
+let on_users_updated: (() => void) | undefined;
+
 export function get_narrow_by_user_id_function_for_test_code(): (user_id: number) => void {
     return narrow_by_user_id;
 }
@@ -108,6 +112,8 @@ export function redraw_user(user_id: number): void {
 }
 
 function redraw_users(user_ids: number[]): void {
+    on_users_updated?.();
+
     if (realm.realm_presence_disabled) {
         return;
     }
@@ -132,6 +138,8 @@ export function handle_users_fetched(user_ids: number[]): void {
 }
 
 export function rerender_user_sidebar_participants(): void {
+    on_users_updated?.();
+
     if (!narrow_state.stream_id() || narrow_state.topic() === undefined) {
         return;
     }
@@ -272,8 +280,12 @@ function do_update_users_for_search(): void {
 
 const update_users_for_search = _.throttle(do_update_users_for_search, 50);
 
-export function initialize(opts: {narrow_by_user_id: (user_id: number) => void}): void {
+export function initialize(opts: {
+    narrow_by_user_id: (user_id: number) => void;
+    on_users_updated?: () => void;
+}): void {
     narrow_by_user_id = opts.narrow_by_user_id;
+    on_users_updated = opts.on_users_updated;
 
     set_cursor_and_filter();
 
@@ -315,6 +327,7 @@ export function update_presence_info(info: PresenceInfoFromEvent): void {
 }
 
 export function redraw(): void {
+    on_users_updated?.();
     build_user_sidebar();
     assert(user_cursor !== undefined);
     user_cursor.redraw();

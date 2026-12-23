@@ -35,7 +35,7 @@ Form is validated both client-side using jquery-validation (see signup.js) and s
                 {% if creating_new_realm %}
                 <legend>{{ _('Your organization') }}
                     {% if not form.realm_subdomain.errors %}
-                    <span class="edit-realm-details" role="button" tabindex="0"><i class="fa fa-pencil"></i></span>
+                    <span class="edit-realm-details" role="button" tabindex="0"><i class="zulip-icon zulip-icon-pencil"></i></span>
                     {% endif %}
                 </legend>
                 {% with %}
@@ -110,7 +110,7 @@ Form is validated both client-side using jquery-validation (see signup.js) and s
                         </select>
                     </div>
                     <label for="source_realm_id" class="inline-block">{{ _('Import settings from existing Zulip account') }}
-                        <a href="{{ root_domain_url }}/help/import-your-settings"><i class="fa fa-question-circle"></i></a>
+                        <a href="{{ root_domain_url }}/help/import-your-settings"><i class="zulip-icon zulip-icon-help"></i></a>
                     </label>
                 </div>
                 {% endif %}

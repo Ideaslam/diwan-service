@@ -1534,14 +1534,14 @@ export class Filter {
         switch (term_types[0]) {
             case "in-home":
             case "in-all":
-                icon = "home";
+                icon = "house";
                 break;
             case "channel": {
                 const sub = stream_data.get_sub_by_id_string(
                     this.terms_with_operator("channel")[0]!.operand,
                 );
                 if (!sub) {
-                    icon = "question-circle-o";
+                    icon = "help";
                     break;
                 }
                 if (sub.is_archived) {

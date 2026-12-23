@@ -1278,7 +1278,6 @@
     .stream-status,
     .date-divider-content {
         overflow: hidden;
-        text-transform: uppercase;
         font-size: calc(12em / 14);
         font-style: normal;
         font-weight: 600;

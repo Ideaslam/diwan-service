@@ -35,9 +35,8 @@ body {
         var(--legacy-body-line-height-unitless),
         var(--base-line-height-unitless)
     );
-    font-family:
-        "Urbanist Variable", "IBM Plex Sans Arabic", "Source Sans 3 VF",
-        sans-serif;
+    font-family: "Inter Variable", "Readex Pro", "Source Sans 3 VF", sans-serif;
+    font-weight: var(--font-weight-diwan-text);
     color: var(--color-text-default);
     background-color: var(--color-background);
 }
@@ -50,7 +49,7 @@ button {
     /* Preserve normal font-weight, though
        it appears UA stylesheets do not set
        the weight to other values. */
-    font-weight: normal;
+    font-weight: var(--font-weight-diwan-text);
     /* Likewise with zeroed margin. */
     margin: 0;
 
@@ -64,7 +63,7 @@ button {
 }
 
 blockquote p {
-    font-weight: normal;
+    font-weight: var(--font-weight-diwan-text);
 }
 
 /* These colors are typically overridden,

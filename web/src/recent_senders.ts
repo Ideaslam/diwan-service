@@ -224,26 +224,20 @@ export function compare_by_recency(
     return b_message_id - a_message_id;
 }
 
+function sort_by_recency(sender_dict: Map<number, IdTracker>): number[] {
+    return [...sender_dict]
+        .toSorted(([, tracker1], [, tracker2]) => tracker2.max_id() - tracker1.max_id())
+        .map(([user_id]) => user_id);
+}
+
 export function get_topic_recent_senders(stream_id: number, topic: string): number[] {
-    const topic_dict = topic_senders.get(stream_id);
-    if (topic_dict === undefined) {
-        return [];
-    }
+    const sender_dict = topic_senders.get(stream_id)?.get(topic);
+    return sender_dict === undefined ? [] : sort_by_recency(sender_dict);
+}
 
-    const sender_dict = topic_dict.get(topic);
-    if (sender_dict === undefined) {
-        return [];
-    }
-
-    function by_max_message_id(item1: [number, IdTracker], item2: [number, IdTracker]): number {
-        const list1 = item1[1];
-        const list2 = item2[1];
-        return list2.max_id() - list1.max_id();
-    }
-
-    const sorted_senders = [...sender_dict];
-    sorted_senders.sort(by_max_message_id);
-    return Array.from(sorted_senders, (item) => item[0]);
+export function get_channel_recent_senders(stream_id: number): number[] {
+    const sender_dict = stream_senders.get(stream_id);
+    return sender_dict === undefined ? [] : sort_by_recency(sender_dict);
 }
 
 export function process_private_message(opts: {

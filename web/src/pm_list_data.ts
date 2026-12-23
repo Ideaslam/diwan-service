@@ -49,6 +49,7 @@ export type DisplayObject = {
     url: string;
     status_emoji_info: UserStatusEmojiInfo | undefined;
     user_circle_class: string | undefined;
+    avatar_url: string | undefined;
     is_group: boolean;
     is_bot: boolean;
     has_unread_mention: boolean;
@@ -102,6 +103,7 @@ export function get_conversations(search_string = ""): DisplayObject[] {
         const has_loading_full_name = recipient_users.some((user) => user.is_full_name_loading);
 
         let user_circle_class: string | undefined;
+        let avatar_url: string | undefined;
         let status_emoji_info: UserStatusEmojiInfo | undefined;
         let is_bot = false;
         let is_current_user = false;
@@ -113,6 +115,7 @@ export function get_conversations(search_string = ""): DisplayObject[] {
                 includes_deactivated_user,
             );
             const recipient_user_obj = people.get_by_user_id(user_id);
+            avatar_url = people.small_avatar_url_for_person(recipient_user_obj);
 
             if (recipient_user_obj.is_bot) {
                 is_bot = true;
@@ -131,6 +134,7 @@ export function get_conversations(search_string = ""): DisplayObject[] {
             url: hash_util.pm_with_url(user_ids_string),
             status_emoji_info,
             user_circle_class,
+            avatar_url,
             is_group,
             is_bot,
             has_unread_mention,

@@ -357,7 +357,12 @@ export function initialize(): void {
         onShow(instance) {
             let content = $t({defaultMessage: "Select draft"});
             const $elem = $(instance.reference);
-            if ($($elem).parent().find(".draft-selection-checkbox").hasClass("fa-check-square")) {
+            if (
+                $($elem)
+                    .parent()
+                    .find(".draft-selection-checkbox")
+                    .hasClass("zulip-icon-checkbox-checked")
+            ) {
                 content = $t({defaultMessage: "Deselect draft"});
             }
             instance.setContent(content);

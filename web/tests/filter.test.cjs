@@ -2840,14 +2840,14 @@ test("navbar_helpers", ({override}) => {
         {
             terms: in_home,
             is_common_narrow: true,
-            icon: "home",
+            icon: "house",
             title: "translated: Combined feed",
             redirect_url_with_search: "#",
         },
         {
             terms: in_all,
             is_common_narrow: true,
-            icon: "home",
+            icon: "house",
             title: "translated: All messages including muted channels",
             redirect_url_with_search: "#",
         },
@@ -2914,7 +2914,7 @@ test("navbar_helpers", ({override}) => {
         {
             terms: invalid_channel_with_topic,
             is_common_narrow: true,
-            icon: "question-circle-o",
+            icon: "help",
             title: "translated: Unknown channel",
             redirect_url_with_search: "#",
         },
@@ -2956,7 +2956,7 @@ test("navbar_helpers", ({override}) => {
         {
             terms: invalid_channel,
             is_common_narrow: true,
-            icon: "question-circle-o",
+            icon: "help",
             title: "translated: Unknown channel",
             redirect_url_with_search: "#",
         },

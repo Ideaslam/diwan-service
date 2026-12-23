@@ -1,0 +1,85 @@
+<div class="profile-panel-header">
+    <button type="button" class="profile-panel-close profile-panel-icon-button tippy-zulip-delayed-tooltip" data-tippy-content="{{t 'Close profile' }}" data-tippy-placement="bottom" aria-label="{{t 'Close profile' }}">
+        <i class="zulip-icon zulip-icon-close" aria-hidden="true"></i>
+    </button>
+    <h2 class="profile-panel-title">{{t "Profile" }}</h2>
+    <button type="button" class="profile-panel-menu profile-panel-icon-button tippy-zulip-delayed-tooltip" data-user-id="{{user_id}}" data-tippy-content="{{t 'More actions' }}" data-tippy-placement="bottom" aria-label="{{t 'More actions' }}" aria-haspopup="true">
+        <i class="zulip-icon zulip-icon-more-vertical" aria-hidden="true"></i>
+    </button>
+</div>
+<div class="profile-panel-body scrolling_list" tabindex="-1">
+    <div class="profile-panel-summary">
+        <img class="profile-panel-avatar no-drag" src="{{avatar_url}}" alt="" />
+        <div class="profile-panel-name text-select">
+            {{full_name}}
+            {{#if is_bot}}
+                <i class="zulip-icon zulip-icon-bot" aria-label="{{t 'Bot' }}"></i>
+            {{/if}}
+        </div>
+        <div class="profile-panel-role">{{user_type}}</div>
+        {{#if (or status_text status_emoji_info)}}
+            <div class="profile-panel-status">
+                {{> status_emoji status_emoji_info}}
+                <span>{{status_text}}</span>
+            </div>
+        {{/if}}
+    </div>
+    <ul class="profile-panel-details">
+        {{#if email}}
+            <li>
+                <i class="zulip-icon zulip-icon-mail" aria-hidden="true"></i>
+                <a href="mailto:{{email}}" class="text-select">{{email}}</a>
+            </li>
+        {{/if}}
+        {{#if (and is_active user_time)}}
+            <li>
+                <i class="zulip-icon zulip-icon-clock" aria-hidden="true"></i>
+                <span>{{t "{user_time} local time" }}</span>
+            </li>
+        {{/if}}
+        <li>
+            <i class="zulip-icon zulip-icon-calendar-days" aria-hidden="true"></i>
+            <span>{{t "Joined {date_joined}" }}</span>
+        </li>
+        {{#if show_presence}}
+            <li>
+                <i class="zulip-icon zulip-icon-past-time" aria-hidden="true"></i>
+                <span class="profile-panel-presence" data-presence="{{user_circle_class}}">{{last_seen}}</span>
+            </li>
+        {{/if}}
+        {{#unless is_active}}
+            <li>
+                <i class="zulip-icon zulip-icon-user-x" aria-hidden="true"></i>
+                <span>{{t "This user has been deactivated" }}</span>
+            </li>
+        {{/unless}}
+    </ul>
+    {{#if has_profile_fields}}
+        <dl class="profile-panel-fields">
+            {{#each profile_fields}}
+                <div>
+                    <dt>{{name}}</dt>
+                    <dd class="text-select" dir="auto">
+                        {{#if link}}
+                            <a href="{{link}}" target="_blank" rel="noopener noreferrer">{{value}}</a>
+                        {{else if rendered_value}}
+                            <span class="rendered_markdown">{{rendered_markdown rendered_value}}</span>
+                        {{else}}
+                            {{value}}
+                        {{/if}}
+                    </dd>
+                </div>
+            {{/each}}
+        </dl>
+    {{/if}}
+</div>
+<div class="profile-panel-footer">
+    <a class="profile-panel-action" href="{{direct_message_url}}">
+        <i class="zulip-icon zulip-icon-send-dm" aria-hidden="true"></i>
+        <span>{{t "Message" }}</span>
+    </a>
+    <button type="button" class="profile-panel-full-profile profile-panel-action" data-user-id="{{user_id}}">
+        <i class="zulip-icon zulip-icon-account" aria-hidden="true"></i>
+        <span>{{t "Full profile" }}</span>
+    </button>
+</div>

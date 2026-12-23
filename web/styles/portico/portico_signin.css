@@ -417,8 +417,7 @@ html {
         padding: 13px 22px;
 
         font-family:
-            "Urbanist Variable", "IBM Plex Sans Arabic", "Source Sans 3 VF",
-            sans-serif;
+            "Inter Variable", "Readex Pro", "Source Sans 3 VF", sans-serif;
 
         font-size: 1.2rem;
         font-weight: 400;
@@ -555,8 +554,7 @@ html {
             margin: 25px 0 5px;
 
             font-family:
-                "Urbanist Variable", "IBM Plex Sans Arabic", "Source Sans 3 VF",
-                sans-serif;
+                "Inter Variable", "Readex Pro", "Source Sans 3 VF", sans-serif;
             font-size: 1.2rem;
             line-height: normal;
             height: auto;
@@ -1403,7 +1401,7 @@ button#register_auth_button_gitlab {
             background-color: hsl(202deg 56% 91%);
             cursor: pointer;
 
-            & i.fa {
+            & i.zulip-icon {
                 color: hsl(203deg 63% 76%);
             }
         }
@@ -1438,7 +1436,7 @@ button#register_auth_button_gitlab {
             border-radius: 3px;
         }
 
-        & i.fa {
+        & i.zulip-icon {
             color: hsl(0deg 0% 67%);
             text-align: center;
             line-height: 38px;

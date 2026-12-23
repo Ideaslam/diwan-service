@@ -1104,6 +1104,14 @@ export function initialize(): void {
 
     $("body").on("click", "#compose-content", handle_compose_click);
 
+    $("body").on("click", ".history-back-button", () => {
+        window.history.back();
+    });
+
+    $("body").on("click", ".history-forward-button", () => {
+        window.history.forward();
+    });
+
     $("body").on("click", "#compose_close", () => {
         compose_actions.cancel();
     });
@@ -1277,7 +1285,7 @@ export function initialize(): void {
         e.stopPropagation();
     });
 
-    $(".settings-header.mobile .fa-chevron-left").on("click", () => {
+    $(".settings-header.mobile .zulip-icon-chevron-left").on("click", () => {
         settings_panel_menu.mobile_deactivate_section();
     });
 

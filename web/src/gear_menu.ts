@@ -10,6 +10,7 @@ import * as popover_menus from "./popover_menus.ts";
 import * as popover_menus_data from "./popover_menus_data.ts";
 import * as popovers from "./popovers.ts";
 import * as settings_preferences from "./settings_preferences.ts";
+import {realm} from "./state_data.ts";
 import * as theme from "./theme.ts";
 import {parse_html} from "./ui_util.ts";
 import {user_settings} from "./user_settings.ts";
@@ -158,6 +159,10 @@ export function initialize(): void {
             popover_menus.popover_instances.gear_menu = null;
         },
     });
+}
+
+export function update_realm_name(): void {
+    $("#gear-menu .realm-menu-name").text(realm.realm_name);
 }
 
 export function toggle(): void {

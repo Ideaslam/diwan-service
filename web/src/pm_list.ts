@@ -3,7 +3,6 @@ import _ from "lodash";
 import * as z from "zod/mini";
 
 import * as blueslip from "./blueslip.ts";
-import * as conversation_list from "./conversation_list.ts";
 import type {Filter} from "./filter.ts";
 import {$t} from "./i18n.ts";
 import * as keydown_util from "./keydown_util.ts";
@@ -21,7 +20,7 @@ import type {FullUnreadCountsData} from "./unread.ts";
 import * as util from "./util.ts";
 import * as vdom from "./vdom.ts";
 
-export const LEFT_SIDEBAR_DIRECT_MESSAGES_TITLE = $t({defaultMessage: "DIRECT MESSAGES"});
+export const LEFT_SIDEBAR_DIRECT_MESSAGES_TITLE = $t({defaultMessage: "Direct messages"});
 
 let prior_dom: vdom.Tag<PMNode> | undefined;
 
@@ -159,7 +158,6 @@ function set_dom_to(new_dom: vdom.Tag<PMNode>, for_modal: boolean): void {
 }
 
 export function update_private_messages(): void {
-    conversation_list.schedule_update();
     if (
         zoomed &&
         !reported_zoomed_render_with_hidden_modal &&

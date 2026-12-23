@@ -588,13 +588,7 @@ export async function check_messages_sent(
     assert.deepStrictEqual(last_n_messages, messages);
 }
 
-export async function open_channels_tab(page: Page): Promise<void> {
-    await page.click('.left-sidebar-tab[data-tab="channels"]');
-    await page.waitForSelector("#stream_filters", {visible: true});
-}
-
 export async function open_streams_modal(page: Page): Promise<void> {
-    await open_channels_tab(page);
     const all_streams_selector = "#subscribe-to-more-streams";
     await page.waitForSelector(all_streams_selector, {visible: true});
     await page.click(all_streams_selector);

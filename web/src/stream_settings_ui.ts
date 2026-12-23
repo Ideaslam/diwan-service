@@ -965,7 +965,7 @@ function setup_page(callback: () => void): void {
             values: [
                 {
                     label_html: render_stream_sorter_toggle_label({
-                        icon_class: "fa fa-sort-alpha-asc",
+                        icon_class: "zulip-icon zulip-icon-sort-alphabetical",
                         tooltip: $t({defaultMessage: "Sort by name"}),
                     }),
                     key: "by-stream-name",
@@ -1385,7 +1385,7 @@ export function initialize(): void {
         show_right_section,
     );
 
-    $("#channels_overlay_container").on("click", ".fa-chevron-left", () => {
+    $("#channels_overlay_container").on("click", ".zulip-icon-chevron-left", () => {
         $(".right").removeClass("show");
         $("#channels_overlay_container .two-pane-settings-header").removeClass("slide-left");
         resize.resize_settings_overlay_subheader($("#channels_overlay_container"));

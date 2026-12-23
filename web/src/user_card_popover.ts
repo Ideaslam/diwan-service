@@ -11,7 +11,6 @@ import render_user_card_popover_for_unknown_user from "../templates/popovers/use
 
 import * as activity_ui from "./activity_ui.ts";
 import * as blueslip from "./blueslip.ts";
-import * as browser_history from "./browser_history.ts";
 import * as buddy_data from "./buddy_data.ts";
 import * as channel from "./channel.ts";
 import * as compose_actions from "./compose_actions.ts";
@@ -21,7 +20,6 @@ import * as compose_ui from "./compose_ui.ts";
 import * as confirm_dialog from "./confirm_dialog.ts";
 import {show_copied_confirmation} from "./copied_tooltip.ts";
 import * as dialog_widget from "./dialog_widget.ts";
-import {is_overlay_hash} from "./hash_parser.ts";
 import * as hash_util from "./hash_util.ts";
 import {$t, $t_html} from "./i18n.ts";
 import * as keydown_util from "./keydown_util.ts";
@@ -245,7 +243,10 @@ type UserCardPopoverData = {
     show_last_active_status: boolean;
 };
 
-export function fetch_presence_for_popover(user_id: number): void {
+export function fetch_presence_for_popover(
+    user_id: number,
+    on_presence_updated?: () => void,
+): void {
     if (page_params.is_spectator) {
         return;
     }
@@ -285,6 +286,7 @@ export function fetch_presence_for_popover(user_id: number): void {
                 // popover once we have their presence information, if
                 // we still have that user card still open.
                 $(selector_to_update).text(buddy_data.user_last_seen_time_status(user_id));
+                on_presence_updated?.();
             }
         },
         error() {
@@ -302,6 +304,7 @@ export function fetch_presence_for_popover(user_id: number): void {
                 last_active: new Date(user.date_joined).getTime() / 1000,
             });
             $(selector_to_update).text(buddy_data.user_last_seen_time_status(user_id));
+            on_presence_updated?.();
         },
     });
 }
@@ -836,19 +839,6 @@ function register_click_handlers(): void {
         user_deactivation_ui.confirm_reactivation(user_id, handle_confirm, true);
     });
 
-    $("body").on("click", ".user-card-popover-actions .view_full_user_profile", function (e) {
-        const user_id = elem_to_user_id($(this).parents("ul"));
-        const current_hash = window.location.hash;
-        // If any overlay is already open, we want the user profile to behave
-        // as a modal rather than an overlay.
-        if (is_overlay_hash(current_hash)) {
-            user_profile.show_user_profile(user_id);
-        } else {
-            browser_history.go_to_location(`user/${user_id}`);
-        }
-        e.stopPropagation();
-        e.preventDefault();
-    });
     $("body").on("click", ".user-card-popover-root .mention_user", function (e) {
         if (!compose_state.composing()) {
             compose_actions.start({

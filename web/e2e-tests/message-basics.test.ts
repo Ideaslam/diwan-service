@@ -280,7 +280,6 @@ async function expect_all_direct_messages(page: Page): Promise<void> {
 
 async function test_narrow_by_clicking_the_left_sidebar(page: Page): Promise<void> {
     console.log("Narrowing with left sidebar");
-    await common.open_channels_tab(page);
 
     await page.click((await get_stream_li(page, "Verona")) + " .stream-name");
     await expect_verona_stream_top_topic(page);

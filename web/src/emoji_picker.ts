@@ -201,31 +201,31 @@ const session_manager = new SessionManager();
 const EMOJI_CATEGORIES = [
     {
         name: "Frequently used",
-        icon: "fa-star-o",
+        icon: "star",
         translated: $t({defaultMessage: "Frequently used"}),
     },
     {
         name: "Smileys & Emotion",
-        icon: "fa-smile-o",
+        icon: "smile",
         translated: $t({defaultMessage: "Smileys & Emotion"}),
     },
     {
         name: "People & Body",
-        icon: "fa-thumbs-o-up",
+        icon: "thumbs-up",
         translated: $t({defaultMessage: "People & Body"}),
     },
     {
         name: "Animals & Nature",
-        icon: "fa-leaf",
+        icon: "leaf",
         translated: $t({defaultMessage: "Animals & Nature"}),
     },
-    {name: "Food & Drink", icon: "fa-cutlery", translated: $t({defaultMessage: "Food & Drink"})},
-    {name: "Activities", icon: "fa-soccer-ball-o", translated: $t({defaultMessage: "Activities"})},
-    {name: "Travel & Places", icon: "fa-car", translated: $t({defaultMessage: "Travel & Places"})},
-    {name: "Objects", icon: "fa-lightbulb-o", translated: $t({defaultMessage: "Objects"})},
-    {name: "Symbols", icon: "fa-hashtag", translated: $t({defaultMessage: "Symbols"})},
-    {name: "Flags", icon: "fa-flag", translated: $t({defaultMessage: "Flags"})},
-    {name: "Custom", icon: "fa-cog", translated: $t({defaultMessage: "Custom"})},
+    {name: "Food & Drink", icon: "food", translated: $t({defaultMessage: "Food & Drink"})},
+    {name: "Activities", icon: "sports", translated: $t({defaultMessage: "Activities"})},
+    {name: "Travel & Places", icon: "car", translated: $t({defaultMessage: "Travel & Places"})},
+    {name: "Objects", icon: "lightbulb", translated: $t({defaultMessage: "Objects"})},
+    {name: "Symbols", icon: "hashtag", translated: $t({defaultMessage: "Symbols"})},
+    {name: "Flags", icon: "flag", translated: $t({defaultMessage: "Flags"})},
+    {name: "Custom", icon: "gear", translated: $t({defaultMessage: "Custom"})},
 ];
 
 // Does not dictate the layout.

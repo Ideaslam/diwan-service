@@ -193,9 +193,8 @@
         font-size: var(--base-font-size-px);
     }
 
-    .fa-check-square-o,
-    .fa-square-o {
-        width: 0.7142em; /* Legacy 10px size at 14px/1em. */
+    .zulip-icon-checkbox-checked,
+    .zulip-icon-checkbox {
         padding-right: 0.3571em; /* Legacy 5px size at 14px/1em. */
         padding-left: 0.1428em; /* Legacy 2px size at 14px/1em. */
     }
@@ -596,7 +595,6 @@
         background-color: var(--color-background-recent-view-table-thead-th);
         overflow: hidden;
         color: var(--color-text-recent-view-table-thead-th);
-        text-transform: uppercase;
         font-weight: 600;
         line-height: 1.25em; /* 20px at 16px/1em */
         z-index: 1;

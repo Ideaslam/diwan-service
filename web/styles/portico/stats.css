@@ -1,7 +1,6 @@
 body {
     font-family:
-        "Urbanist Variable", "IBM Plex Sans Arabic", "Source Sans 3 VF",
-        sans-serif !important;
+        "Inter Variable", "Readex Pro", "Source Sans 3 VF", sans-serif !important;
     background-color: hsl(0deg 0% 98%);
 }
 
@@ -98,8 +97,7 @@ p {
 
 .button {
     font-family:
-        "Urbanist Variable", "IBM Plex Sans Arabic", "Source Sans 3 VF",
-        sans-serif !important;
+        "Inter Variable", "Readex Pro", "Source Sans 3 VF", sans-serif !important;
     border: none;
     border-radius: 4px;
     outline: none;

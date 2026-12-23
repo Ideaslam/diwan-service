@@ -40,7 +40,6 @@ import * as compose_tooltips from "./compose_tooltips.ts";
 import * as compose_validate from "./compose_validate.ts";
 import * as composebox_typeahead from "./composebox_typeahead.ts";
 import * as condense from "./condense.ts";
-import * as conversation_list from "./conversation_list.ts";
 import * as copy_messages from "./copy_messages.ts";
 import * as desktop_integration from "./desktop_integration.ts";
 import * as desktop_notifications from "./desktop_notifications.ts";
@@ -97,6 +96,7 @@ import * as navigation_views from "./navigation_views.ts";
 import * as onboarding_steps from "./onboarding_steps.ts";
 import * as overlays from "./overlays.ts";
 import {page_params} from "./page_params.ts";
+import * as panel_resize from "./panel_resize.ts";
 import * as people from "./people.ts";
 import * as personal_menu_popover from "./personal_menu_popover.ts";
 import * as playground_links_popover from "./playground_links_popover.ts";
@@ -107,6 +107,7 @@ import * as popover_menus from "./popover_menus.ts";
 import * as popovers from "./popovers.ts";
 import * as popup_banners from "./popup_banners.ts";
 import * as presence from "./presence.ts";
+import * as profile_panel from "./profile_panel.ts";
 import * as pygments_data from "./pygments_data.ts";
 import * as realm_logo from "./realm_logo.ts";
 import * as realm_playground from "./realm_playground.ts";
@@ -646,6 +647,11 @@ export async function initialize_everything(state_data) {
     spoilers.initialize();
     lightbox.initialize();
     sidebar_ui.initialize();
+    panel_resize.initialize();
+    profile_panel.initialize({
+        request_presence: user_card_popover.fetch_presence_for_popover,
+        toggle_user_menu: user_card_popover.toggle_user_card_popover,
+    });
     user_profile.initialize();
     stream_popover.initialize();
     color_picker_popover.initialize();
@@ -659,7 +665,6 @@ export async function initialize_everything(state_data) {
     overlays.initialize();
     invite.initialize();
     message_view_header.initialize();
-    conversation_list.initialize({on_update: message_view_header.update_status});
     server_events_state.initialize({
         ...state_data.server_events_state,
         assert_get_events_running: server_events.assert_get_events_running,
@@ -767,6 +772,10 @@ export async function initialize_everything(state_data) {
                 ],
                 {trigger: "sidebar"},
             );
+        },
+        on_users_updated() {
+            message_view_header.update_people_and_status();
+            profile_panel.update();
         },
     });
 

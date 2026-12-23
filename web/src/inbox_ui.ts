@@ -887,7 +887,7 @@ function sort_channel_folders(): void {
 
 function get_folder_name_from_id(folder_id: number): string {
     if (folder_id === PINNED_CHANNEL_FOLDER_ID) {
-        return $t({defaultMessage: "PINNED CHANNELS"});
+        return $t({defaultMessage: "Pinned channels"});
     }
 
     if (folder_id === OTHER_CHANNELS_FOLDER_ID) {
@@ -897,7 +897,7 @@ function get_folder_name_from_id(folder_id: number): string {
             // See `update_name_of_other_channels_folder`.
             return channel_folders_dict.get(OTHER_CHANNELS_FOLDER_ID)!.name;
         }
-        return $t({defaultMessage: "OTHER CHANNELS"});
+        return $t({defaultMessage: "Other channels"});
     }
 
     return channel_folders.get_channel_folder_by_id(folder_id).name;
@@ -944,9 +944,9 @@ function update_name_of_other_channels_folder({
     // `is_other_channels_only_visible_folder` changed.
     const other_channels_folder = channel_folders_dict.get(OTHER_CHANNELS_FOLDER_ID);
     if (other_channels_folder !== undefined) {
-        let updated_name = $t({defaultMessage: "OTHER CHANNELS"});
+        let updated_name = $t({defaultMessage: "Other channels"});
         if (is_other_channels_only_visible_folder()) {
-            updated_name = $t({defaultMessage: "CHANNELS"});
+            updated_name = $t({defaultMessage: "Channels"});
         }
 
         if (other_channels_folder.name === updated_name) {

@@ -63,649 +63,214 @@ Files: tools/check-thirdparty
 Copyright: 2020 Kandra Labs, Inc.
 License: GPL-2.0+
 
-Files: web/icons/arrow-left.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/arrow-left)
-License: ISC License
-
-Files: web/icons/arrow-right.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/arrow-right)
-License: ISC License
-
-Files: web/icons/arrow-left-circle.svg
-Copyright: 2013-2017 Cole Bemis (https://feathericons.com)
-License: Expat
-
-Files: web/icons/close.svg
-Copyright: 2013-2017 Cole Bemis (https://feathericons.com)
-License: Expat
-
-Files: web/icons/close-small.svg
-Copyright: 2013-2017 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/search.svg
-Copyright: 2015-present Ionic (http://ionic.io/)
-License: Expat
-
-Files: web/icons/users.svg
-Source: https://lucide.dev/icons/users
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/alarm-clock)
-License: ISC License
-Comment: Icon has been modified by Vlad Koborov
-
 Files: web/icons/account.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/alarm-clock.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/alarm-clock)
-License: ISC License
-
-Files: web/icons/all-messages.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/archive.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/archive)
-License: ISC License
-
-Files: web/icons/at-sign.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/attachment.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-
-Files: web/icons/bar-chart.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-
-Files: web/icons/bold.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/building.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-
-Files: web/icons/calendar-clock.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/calendar-clock)
-License: ISC License
-
-Files: web/icons/calendar-days.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/calendar-days)
-License: ISC License
-
-Files: web/icons/calendar.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/calendar)
-License: ISC License
-
-Files: web/icons/check-x.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/check)
-License: ISC License
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/check.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/check)
-License: ISC License
-
-Files: web/icons/chevron-down.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/chevron-down)
-License: ISC License
-
-Files: web/icons/chevron-left.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/chevron-left)
-License: ISC License
-
-Files: web/icons/chevron-right.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/chevron-right)
-License: ISC License
-
-Files: web/icons/circle-x.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/clock.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/chevron-right.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/chevron-right)
-License: ISC License
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/collapse-diagonal.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/collapse.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/chevrons-down-up)
-License: ISC License
-
-Files: web/icons/compose-edit.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/copy.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/corner-down-right.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-
-Files: web/icons/credit-card.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-
-Files: web/icons/download.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-
-Files: web/icons/drafts.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/edit.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/equal.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/equal)
-License: ISC License
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/expand-both-diagonals.svg
-Source: https://lucide.dev/icons/expand
-Copyright: 2013-2022 Cole Bemis
-License: ISC License
-
-Files: web/icons/expand.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/expand)
-License: ISC License
-
-Files: web/icons/external-link.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/external-link)
-License: ISC License
-
-Files: web/icons/internal-link.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/external-link)
-License: ISC License
-
-Files: web/icons/inbound-link.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/external-link)
-License: ISC License
-
-Files: web/icons/eye.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/eye)
-License: ISC License
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/f-globe.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-
-Files: web/icons/file-check.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/file-check)
-License: ISC License
-
-Files: web/icons/file-text.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-
-Files: web/icons/flag.svg
-Copyright: 2013-2023 Cole Bemis (https://lucide.dev/icons/flag)
-License: ISC License
-
-Files: web/icons/folder.svg
-Copyright: 2013-2023 Cole Bemis (https://lucide.dev/icons/folder)
-License: ISC License
-
-Files: web/icons/folder-chevron.svg
-Copyright: 2013-2023 Cole Bemis (https://lucide.dev/icons/folder-cog)
-License: ISC License
-Comment: Icon has been modified by Karl Stolley
-
-Files: web/icons/folder-cog.svg
-Copyright: 2013-2023 Cole Bemis (https://lucide.dev/icons/folder-cog)
-License: ISC License
-
-Files: web/icons/folder-search.svg
-Copyright: 2013-2023 Cole Bemis (https://lucide.dev/icons/folder-search)
-License: ISC License
-
-Files: web/icons/follow.svg
-Copyright: 2013-2023 Cole Bemis (https://lucide.dev/icons/rss)
-License: ISC License
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/forward-message.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/message-square-share)
-License: ISC License
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/gear.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-
-Files: web/icons/git-pull-request.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-
-Files: web/icons/globe.svg
-Source: https://github.com/ionic-team/ionicons/blob/v5.5.2/src/svg/earth.svg, modified to increase the width of the globe outline.
-Copyright: 2015-present Ionic (http://ionic.io/)
-License: Expat
-
-Files: web/icons/grip-vertical.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/grip-vertical)
-License: ISC License
-
-Files: web/icons/handshake.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/handshake)
-License: ISC License
-
-Files: web/icons/hash.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-
-Files: web/icons/heart.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-
-Files: web/icons/hide.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/eye-off)
-License: ISC License
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/house.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/house)
-License: ISC License
-
-Files: web/icons/inbox.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/inbox)
-License: ISC License
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/info.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-
-Files: web/icons/inherit.svg
-Copyright: 2013-2023 Cole Bemis (https://lucide.dev/icons/bell)
-License: ISC License
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/italic.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-
-Files: web/icons/life-buoy.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/life-buoy)
-License: ISC License
-
-Files: web/icons/lightbulb.svg
-Source: https://lucide.dev/icons/lightbulb
-Copyright: 2013-2022 Cole Bemis
-License: ISC License
-
-Files: web/icons/link-alt.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/link)
-License: ISC License
-
-Files: web/icons/link-2.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/link)
-License: ISC License
-
-Files: web/icons/log-in-navbar.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Karl Stolley
-
-Files: web/icons/log-in.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/log-out.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/mac-command.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/command)
-License: ISC License
-
-Files: web/icons/mark-as-unread.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/message-square-dot)
-License: ISC License
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/maximize-diagonal.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/maximize-2)
-License: ISC License
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/message-square-text.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/message-square-text)
-License: ISC License
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/message-square.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/minus.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/minus)
-License: ISC License
-
-Files: web/icons/mobile-arrow-left-right.svg
-Copyright: 2013-2023 Cole Bemis (https://lucide.dev/icons/arrow-left-right)
-License: ISC License
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/mobile-camera.svg
-Copyright: 2013-2023 Cole Bemis (https://lucide.dev/icons/camera)
-License: ISC License
-
-Files: web/icons/mobile-image.svg
-Copyright: 2013-2023 Cole Bemis (https://lucide.dev/icons/image)
-License: ISC License
-
-Files: web/icons/mobile-menu.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-
-Files: web/icons/monitor.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-
-Files: web/icons/moon.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-
-Files: web/icons/more-vertical.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/more-vertical-spread.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/move-alt.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/mute.svg
-Copyright: 2013-2023 Cole Bemis (https://lucide.dev/icons/bell-off)
-License: ISC License
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/past-time.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/pencil.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/pencil)
-License: ISC License
-
-Files: web/icons/pipette.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/pipette)
-License: ISC License
-
-Files: web/icons/play-circle.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/plus.svg
-Source: https://lucide.dev/icons/plus
-Copyright: 2013-2022 Cole Bemis
-License: ISC License
-
-Files: web/icons/poll.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/preview.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/eye)
-License: ISC License
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/quote-and-reply.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/message-square-reply)
-License: ISC License
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/readreceipts.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/check-check)
-License: ISC License
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/recent.svg
-Source: https://lucide.dev/icons/clock-10
-Copyright: 2013-2022 Cole Bemis
-License: ISC License
-
-Files: web/icons/rename.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/pen-line)
-License: ISC License
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/reply.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/corner-up-left)
-License: ISC License
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/reset.svg
-Source: https://lucide.dev/icons/rotate-ccw
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/rotate-ccw)
-License: ISC License
-Comment: Icon has been modified by Daniel K
-
-Files: web/icons/rocket.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/rocket)
-License: ISC License
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/send-dm.svg
+ web/icons/alarm-clock.svg
+ web/icons/alert-triangle.svg
+ web/icons/all-messages.svg
+ web/icons/archive.svg
+ web/icons/arrow-down.svg
+ web/icons/arrow-down-left.svg
+ web/icons/arrow-left.svg
+ web/icons/arrow-left-circle.svg
+ web/icons/arrow-right.svg
+ web/icons/arrow-up-right.svg
+ web/icons/at-sign.svg
+ web/icons/attachment.svg
+ web/icons/bar-chart.svg
+ web/icons/bold.svg
+ web/icons/book.svg
+ web/icons/bot.svg
+ web/icons/browse-channels.svg
+ web/icons/building.svg
+ web/icons/calendar.svg
+ web/icons/calendar-clock.svg
+ web/icons/calendar-days.svg
+ web/icons/car.svg
+ web/icons/check.svg
+ web/icons/check-x.svg
+ web/icons/checkbox.svg
+ web/icons/checkbox-checked.svg
+ web/icons/chevron-down.svg
+ web/icons/chevron-left.svg
+ web/icons/chevron-right.svg
+ web/icons/chevrons-down.svg
+ web/icons/chevrons-up.svg
+ web/icons/circle-x.svg
+ web/icons/clock.svg
+ web/icons/close.svg
+ web/icons/close-small.svg
+ web/icons/code.svg
+ web/icons/collapse.svg
+ web/icons/collapse-diagonal.svg
+ web/icons/compose-edit.svg
+ web/icons/compose-scroll-left.svg
+ web/icons/compose-scroll-right.svg
+ web/icons/copy.svg
+ web/icons/corner-down-right.svg
+ web/icons/credit-card.svg
+ web/icons/database.svg
+ web/icons/dm-groups-3.svg
+ web/icons/download.svg
+ web/icons/drafts.svg
+ web/icons/edit.svg
+ web/icons/equal.svg
+ web/icons/exclamation-circle.svg
+ web/icons/expand.svg
+ web/icons/expand-both-diagonals.svg
+ web/icons/expand-diagonal.svg
+ web/icons/external-link.svg
+ web/icons/eye.svg
+ web/icons/f-globe.svg
+ web/icons/file-check.svg
+ web/icons/file-text.svg
+ web/icons/flag.svg
+ web/icons/folder.svg
+ web/icons/folder-chevron.svg
+ web/icons/folder-cog.svg
+ web/icons/folder-search.svg
+ web/icons/follow.svg
+ web/icons/food.svg
+ web/icons/forward-message.svg
+ web/icons/gear.svg
+ web/icons/gif.svg
+ web/icons/git-pull-request.svg
+ web/icons/globe.svg
+ web/icons/grip-vertical.svg
+ web/icons/handshake.svg
+ web/icons/hash.svg
+ web/icons/hashtag.svg
+ web/icons/heading-triangle-right.svg
+ web/icons/heart.svg
+ web/icons/help.svg
+ web/icons/help-bigger.svg
+ web/icons/hide.svg
+ web/icons/house.svg
+ web/icons/id-card.svg
+ web/icons/inbound-link.svg
+ web/icons/inbox.svg
+ web/icons/info.svg
+ web/icons/inherit.svg
+ web/icons/internal-link.svg
+ web/icons/italic.svg
+ web/icons/key.svg
+ web/icons/keyboard.svg
+ web/icons/leaf.svg
+ web/icons/life-buoy.svg
+ web/icons/lightbulb.svg
+ web/icons/line-height-big.svg
+ web/icons/link.svg
+ web/icons/link-2.svg
+ web/icons/link-alt.svg
+ web/icons/loader-circle.svg
+ web/icons/lock.svg
+ web/icons/log-in.svg
+ web/icons/log-in-navbar.svg
+ web/icons/log-out.svg
+ web/icons/mac-command.svg
+ web/icons/magic-wand.svg
+ web/icons/mail.svg
+ web/icons/manage-search.svg
+ web/icons/mark-as-read.svg
+ web/icons/mark-as-unread.svg
+ web/icons/math.svg
+ web/icons/maximize-diagonal.svg
+ web/icons/message-square.svg
+ web/icons/message-square-text.svg
+ web/icons/minus.svg
+ web/icons/mobile-arrow-left-right.svg
+ web/icons/mobile-camera.svg
+ web/icons/mobile-image.svg
+ web/icons/mobile-menu.svg
+ web/icons/monitor.svg
+ web/icons/moon.svg
+ web/icons/more-vertical.svg
+ web/icons/more-vertical-spread.svg
+ web/icons/move-alt.svg
+ web/icons/mute.svg
+ web/icons/ordered-list.svg
+ web/icons/panel-left.svg
+ web/icons/panel-left-dashed.svg
+ web/icons/past-time.svg
+ web/icons/pencil.svg
+ web/icons/pin.svg
+ web/icons/pipette.svg
+ web/icons/play-circle.svg
+ web/icons/plus.svg
+ web/icons/poll.svg
+ web/icons/preview.svg
+ web/icons/question.svg
+ web/icons/quote.svg
+ web/icons/quote-and-reply.svg
+ web/icons/quote-message.svg
+ web/icons/readreceipts.svg
+ web/icons/recent.svg
+ web/icons/refresh-cw.svg
+ web/icons/rename.svg
+ web/icons/reply.svg
+ web/icons/reset.svg
+ web/icons/rocket.svg
+ web/icons/search.svg
+ web/icons/search-inbox.svg
+ web/icons/show.svg
+ web/icons/sliders.svg
+ web/icons/smart-toy.svg
+ web/icons/smile.svg
+ web/icons/smile-bigger.svg
+ web/icons/smile-smaller.svg
+ web/icons/sort-alphabetical.svg
+ web/icons/sort-arrow-down.svg
+ web/icons/source.svg
+ web/icons/spoiler.svg
+ web/icons/sports.svg
+ web/icons/square-plus.svg
+ web/icons/star.svg
+ web/icons/star-filled.svg
+ web/icons/stop-circle.svg
+ web/icons/strikethrough.svg
+ web/icons/subscriber-check.svg
+ web/icons/subscriber-plus.svg
+ web/icons/sun.svg
+ web/icons/text-fields.svg
+ web/icons/thumbs-up.svg
+ web/icons/time.svg
+ web/icons/todo-list.svg
+ web/icons/tool.svg
+ web/icons/topic.svg
+ web/icons/topic-list.svg
+ web/icons/trash.svg
+ web/icons/triple-users.svg
+ web/icons/type-big.svg
+ web/icons/unarchive.svg
+ web/icons/unmute.svg
+ web/icons/unordered-list.svg
+ web/icons/unpin.svg
+ web/icons/unread.svg
+ web/icons/user.svg
+ web/icons/user-cog.svg
+ web/icons/user-group.svg
+ web/icons/user-group-cog.svg
+ web/icons/user-group-edit.svg
+ web/icons/user-group-plus.svg
+ web/icons/user-group-x.svg
+ web/icons/user-list.svg
+ web/icons/user-plus.svg
+ web/icons/user-x.svg
+ web/icons/users.svg
+ web/icons/video-call.svg
+ web/icons/voice-call.svg
+ web/icons/x-circle.svg
+Copyright: Google LLC (https://fonts.google.com/icons)
+License: Apache-2.0
+Comment: Material Symbols Rounded, moved to a viewBox that starts at zero.
+
+Files: web/icons/send-dm.svg web/icons/send.svg
 Copyright: 2013-2024 Cole Bemis (https://feathericons.com)
 License: Expat
 Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/smart-toy.svg
-Source: https://fonts.google.com/icons?selected=Material+Symbols+Rounded:smart_toy
-Copyright: Google, Inc.
-License: Apache-2.0
-
-Files: web/icons/smile-bigger.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/smile-smaller.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/smile.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/source.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/scroll-text)
-License: ISC License
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/star-filled.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/square-plus.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/star.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/stop-circle.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/sun.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
 
 Files: web/icons/tiktok.svg
 Copyright: 2024 Fonticons, Inc. (Font Awesome Free 6.5.1 - https://fontawesome.com)
 License: CC-BY-4.0
-
-Files: web/icons/time.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/clock)
-License: ISC License
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/time.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/clock)
-License: ISC License
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/todo-list.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/list-checks)
-License: ISC License
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/tool.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/topic-list.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/list-minus)
-License: ISC License
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/trash.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/triple-users.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-
-Files: web/icons/unarchive.svg
-Copyright: 2013-2023 Cole Bemis, Lucide Contributors 2025 (https://lucide.dev/icons/archive-restore)
-License: ISC License
-
-Files: web/icons/unmute.svg
-Copyright: 2013-2023 Cole Bemis (https://lucide.dev/icons/bell-ring)
-License: ISC License
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/user-cog.svg
-Source: https://lucide.dev/icons/user-cog
-Copyright: 2013-2022 Cole Bemis
-License: ISC License
-
-Files: web/icons/user-group-cog.svg
-Source: https://lucide.dev/icons/user-cog
-Copyright: 2013-2022 Cole Bemis
-License: ISC License
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/user-group-edit.svg
-Source: https://lucide.dev/icons/user-pen
-Copyright: 2013-2022 Cole Bemis
-License: ISC License
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/user-group-plus.svg
-Source: https://lucide.dev/icons/user-plus
-Copyright: 2013-2022 Cole Bemis
-License: ISC License
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/user-group-x.svg
-Copyright: 2013-2024 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Custom made out of feather icons by Vlad Koborov
-
-Files: web/icons/user-group.svg
-Source: https://lucide.dev/icons/users
-Copyright: 2013-2022 Cole Bemis
-License: ISC License
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/user-list.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Custom made out of feather icons by Vlad Koborov
-
-Files: web/icons/user-plus.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-
-Files: web/icons/user-x.svg
-Source: https://lucide.dev/icons/user-x
-Copyright: 2013-2022 Cole Bemis
-License: ISC License
-
-Files: web/icons/user.svg
-Source: https://lucide.dev/icons/users
-Copyright: 2013-2022 Cole Bemis
-License: ISC License
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/loader-circle.svg
-Source: https://lucide.dev/icons/loader-circle
-Copyright: 2013-2026 Cole Bemis
-License: ISC License
-
-Files: web/icons/id-card.svg
-Source: https://lucide.dev/icons/id-card
-Copyright: 2013-2026 Cole Bemis
-License: ISC License
-
-Files: web/icons/video-call.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/voice-call.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Vlad Koborov
-
-Files: web/icons/x-circle.svg
-Copyright: 2013-2023 Cole Bemis (https://feathericons.com)
-License: Expat
-Comment: Icon has been modified by Vlad Koborov
 
 Files: web/images/empty-view-illustrations/inbox-done.svg
 Copyright: 2013-2023 Cole Bemis (https://feathericons.com)

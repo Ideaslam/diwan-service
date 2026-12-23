@@ -4,8 +4,7 @@
      * for tooltips here.
      */
     font-family:
-        "Urbanist Variable", "IBM Plex Sans Arabic", "Source Sans 3 VF",
-        sans-serif !important;
+        "Inter Variable", "Readex Pro", "Source Sans 3 VF", sans-serif !important;
     overflow-wrap: anywhere;
     /* Contains stylistic variant of upper-case character "I" in Source Sans 3 */
     font-feature-settings: "ss01" on;

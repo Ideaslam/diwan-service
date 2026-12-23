@@ -48,4 +48,4 @@ API_FEATURE_LEVEL = 533
 #   historical commits sharing the same major version, in which case a
 #   minor version bump suffices.
 
-PROVISION_VERSION = (394, 5)  # bumped 2026-12-23 to add Diwan fonts
+PROVISION_VERSION = (395, 0)  # bumped 2026-12-23 to replace the Diwan fonts
