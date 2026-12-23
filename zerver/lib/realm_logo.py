@@ -25,7 +25,10 @@ def get_realm_logo_url(realm: Realm, night: bool) -> str:
         return get_uploaded_realm_logo_url(realm.id, logo_version, night)
     if settings.DEFAULT_LOGO_URI is not None:
         return settings.DEFAULT_LOGO_URI
-    return staticfiles_storage.url("images/logo/zulip-org-logo.svg") + "?version=0"
+    default_logo = (
+        "images/logo/diwan-logo-on-dark.svg" if night else "images/logo/zulip-org-logo.svg"
+    )
+    return staticfiles_storage.url(default_logo) + "?version=0"
 
 
 def get_realm_logo_data(realm: Realm, night: bool) -> RealmUpdateDictData:

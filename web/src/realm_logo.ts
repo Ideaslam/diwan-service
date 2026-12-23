@@ -90,11 +90,18 @@ export function render(): void {
     }
 
     const $realm_logo = $<HTMLImageElement>("#realm-navbar-wide-logo");
-    if (settings_data.using_dark_theme() && realm.realm_night_logo_source !== "D") {
+    // The default logo has its own dark theme version, but it must not
+    // replace a logo that was uploaded only for the light theme.
+    const has_dark_theme_logo =
+        realm.realm_night_logo_source !== "D" || realm.realm_logo_source === "D";
+    if (settings_data.using_dark_theme() && has_dark_theme_logo) {
         $realm_logo.attr("src", realm.realm_night_logo_url);
     } else {
         $realm_logo.attr("src", realm.realm_logo_url);
     }
+
+    // There is only room for the symbol of the default logo in the rail.
+    $realm_logo.toggleClass("default-realm-logo", realm.realm_logo_source === "D");
 
     $realm_logo.on("load", () => {
         const logo_width = $realm_logo.width();

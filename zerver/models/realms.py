@@ -15,6 +15,7 @@ from django.utils.timezone import now as timezone_now
 from django.utils.translation import gettext_lazy
 from typing_extensions import override
 
+from zerver.lib.branding import apply_product_name_lazy
 from zerver.lib.cache import cache_with_key, flush_realm, get_realm_used_upload_space_cache_key
 from zerver.lib.exceptions import JsonableError
 from zerver.lib.pysa import mark_sanitized
@@ -464,7 +465,7 @@ class Realm(models.Model):
     # Defaults for new users
     default_language = models.CharField(default="en", max_length=MAX_LANGUAGE_ID_LENGTH)
 
-    ZULIP_DISCUSSION_CHANNEL_NAME = gettext_lazy("Zulip")
+    ZULIP_DISCUSSION_CHANNEL_NAME = apply_product_name_lazy(gettext_lazy("Zulip"))
     ZULIP_SANDBOX_CHANNEL_NAME = gettext_lazy("sandbox")
     DEFAULT_NOTIFICATION_STREAM_NAME = gettext_lazy("general")
     STREAM_EVENTS_NOTIFICATION_TOPIC_NAME = gettext_lazy("channel events")
@@ -498,7 +499,7 @@ class Realm(models.Model):
         on_delete=models.SET_NULL,
     )
 
-    ZULIP_UPDATE_ANNOUNCEMENTS_TOPIC_NAME = gettext_lazy("Zulip updates")
+    ZULIP_UPDATE_ANNOUNCEMENTS_TOPIC_NAME = apply_product_name_lazy(gettext_lazy("Zulip updates"))
     zulip_update_announcements_stream = models.ForeignKey(
         "Stream",
         related_name="+",

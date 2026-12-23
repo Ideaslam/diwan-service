@@ -41,6 +41,8 @@ DEFAULT_PAGE_PARAMS: Mapping[str, Any] = {
     # with the user's detected language using get_language wherever
     # possible.
     "request_language": "en",
+    "product_name": settings.PRODUCT_NAME,
+    "product_name_arabic": settings.PRODUCT_NAME_ARABIC,
 }
 
 

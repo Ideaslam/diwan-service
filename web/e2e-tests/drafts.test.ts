@@ -16,12 +16,18 @@ async function get_drafts_count(page: Page): Promise<number> {
     return await page.$$eval("#drafts_table .overlay-message-row", (drafts) => drafts.length);
 }
 
-const drafts_button = ".top_left_drafts";
+const other_views_button = ".left-sidebar-navigation-menu-icon";
+const drafts_button = ".views-popover-menu-drafts a";
 const drafts_overlay = "#draft_overlay";
 
-async function test_empty_drafts(page: Page): Promise<void> {
+async function open_drafts(page: Page): Promise<void> {
+    await page.click(other_views_button);
     await page.waitForSelector(drafts_button, {visible: true});
     await page.click(drafts_button);
+}
+
+async function test_empty_drafts(page: Page): Promise<void> {
+    await open_drafts(page);
 
     await wait_for_drafts_to_appear(page);
     await page.waitForSelector(drafts_overlay, {visible: true});
@@ -87,7 +93,7 @@ async function test_restore_private_message_draft_by_opening_composebox(page: Pa
 }
 
 async function open_compose_markdown_preview(page: Page): Promise<void> {
-    const new_conversation_button = "#new_conversation_button";
+    const new_conversation_button = ".new-conversation-rail-button";
     await page.waitForSelector(new_conversation_button, {visible: true});
     await page.click(new_conversation_button);
 
@@ -98,8 +104,7 @@ async function open_compose_markdown_preview(page: Page): Promise<void> {
 
 async function open_drafts_after_markdown_preview(page: Page): Promise<void> {
     await open_compose_markdown_preview(page);
-    await page.waitForSelector(drafts_button, {visible: true});
-    await page.click(drafts_button);
+    await open_drafts(page);
     await wait_for_drafts_to_appear(page);
 }
 
@@ -170,8 +175,7 @@ async function edit_stream_message_draft(page: Page): Promise<void> {
 }
 
 async function test_edited_draft_message(page: Page): Promise<void> {
-    await page.waitForSelector(drafts_button, {visible: true});
-    await page.click(drafts_button);
+    await open_drafts(page);
 
     await wait_for_drafts_to_appear(page);
     assert.strictEqual(
@@ -224,8 +228,7 @@ async function test_restore_private_message_draft_via_draft_overlay(page: Page):
 
 async function test_delete_draft(page: Page): Promise<void> {
     console.log("Deleting draft");
-    await page.waitForSelector(drafts_button, {visible: true});
-    await page.click(drafts_button);
+    await open_drafts(page);
     await wait_for_drafts_to_appear(page);
     await page.click("#drafts_table .message_row.private-message .delete-overlay-message");
     const drafts_count = await get_drafts_count(page);
@@ -251,8 +254,7 @@ async function test_save_draft_by_reloading(page: Page): Promise<void> {
     await page.click("#compose_close");
 
     console.log("Reloading finished. Opening drafts again now.");
-    await page.waitForSelector(drafts_button, {visible: true});
-    await page.click(drafts_button);
+    await open_drafts(page);
 
     console.log("Checking drafts survived after the reload");
     await wait_for_drafts_to_appear(page);
@@ -282,7 +284,7 @@ async function test_delete_draft_on_clearing_text(page: Page): Promise<void> {
     await common.fill_form(page, "form#send_message_form", {content: ""});
     await page.click("#compose_close");
     await page.waitForSelector("#send_message_form", {hidden: true});
-    await page.click(drafts_button);
+    await open_drafts(page);
     await wait_for_drafts_to_appear(page);
     const drafts_count = await get_drafts_count(page);
     assert.strictEqual(drafts_count, 1, "Draft not deleted.");

@@ -1,29 +1,54 @@
-{{#if stream_settings_link}}
-<a class="message-header-channel-button tippy-zulip-delayed-tooltip" role="button" tabindex="0" aria-haspopup="true" data-stream-id="{{stream.stream_id}}" data-tippy-content="{{t 'Channel actions' }}" data-tippy-placement="bottom">
-    {{> navbar_icon_and_title . }}
-</a>
-<span class="narrow_description rendered_markdown single-line-rendered-markdown">
-    {{#if rendered_narrow_description}}
-    {{rendered_markdown rendered_narrow_description}}
-    {{else}}
-    {{#if is_admin}}
-    <a href="{{stream_settings_link}}">
-        {{t "Add a description"}}
-    </a>
+<div class="chat-header-picture{{#if is_group}} chat-header-picture-group{{/if}}" aria-hidden="true">
+    {{#if has_status}}
+        {{#each avatar_urls}}
+            <img class="chat-header-avatar no-drag" src="{{this}}" alt="" />
+        {{/each}}
+    {{else if zulip_icon}}
+        <i class="chat-header-icon navbar-icon zulip-icon zulip-icon-{{zulip_icon}}"></i>
     {{/if}}
+</div>
+<div class="chat-header-text{{#if topic_display_name}} chat-header-has-topic{{/if}}">
+    {{#if topic_display_name}}
+        <span class="chat-header-topic{{#if is_empty_string_topic}} empty-topic-display{{/if}}" dir="auto">{{topic_display_name}}</span>
     {{/if}}
-</span>
-{{else}}
-<span class="navbar_title">
-    {{> navbar_icon_and_title . }}
-</span>
-{{#if description}}
-    <span class="narrow_description rendered_markdown single-line-rendered-markdown">{{description}}
-        {{#if link}}
-        <a class="help_link_widget" href="{{link}}" target="_blank" rel="noopener noreferrer">
-            <i class="zulip-icon zulip-icon-help" aria-hidden="true"></i>
+    {{#if stream_settings_link}}
+        <a class="message-header-channel-button tippy-zulip-delayed-tooltip" role="button" tabindex="0" aria-haspopup="true" data-stream-id="{{stream.stream_id}}" data-tippy-content="{{t 'Channel actions' }}" data-tippy-placement="bottom">
+            {{> navbar_icon_and_title . }}
         </a>
+        {{#unless topic_display_name}}
+            <span class="narrow_description rendered_markdown single-line-rendered-markdown">
+                {{#if rendered_narrow_description}}
+                    {{rendered_markdown rendered_narrow_description}}
+                {{else if is_admin}}
+                    <a href="{{stream_settings_link}}">
+                        {{t "Add a description"}}
+                    </a>
+                {{/if}}
+            </span>
+        {{/unless}}
+    {{else}}
+        <span class="navbar_title">
+            {{> navbar_icon_and_title . }}
+        </span>
+        {{#if has_status}}
+            <span class="chat-header-status"></span>
+        {{else if description}}
+            <span class="narrow_description rendered_markdown single-line-rendered-markdown">{{description}}
+                {{#if link}}
+                    <a class="help_link_widget" href="{{link}}" target="_blank" rel="noopener noreferrer">
+                        <i class="zulip-icon zulip-icon-help" aria-hidden="true"></i>
+                    </a>
+                {{/if}}
+            </span>
         {{/if}}
-    </span>
-{{/if}}
+    {{/if}}
+</div>
+{{#if has_conversation_links}}
+    <div class="chat-header-links">
+        {{#each conversation_links}}
+            <a class="chat-header-link tippy-zulip-delayed-tooltip" href="{{url}}" data-tippy-content="{{label}}" data-tippy-placement="bottom" aria-label="{{label}}">
+                <i class="zulip-icon zulip-icon-{{icon}}" aria-hidden="true"></i>
+            </a>
+        {{/each}}
+    </div>
 {{/if}}

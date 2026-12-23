@@ -33,6 +33,7 @@ from django.utils.translation import gettext as _
 from django.utils.translation import override as override_language
 
 from confirmation.models import generate_key
+from zerver.lib.branding import get_product_name
 from zerver.lib.logging_util import log_to_file
 from zerver.lib.queue import queue_event_on_commit
 from zerver.models import Realm, RealmAuditLog, ScheduledEmail, UserProfile
@@ -198,7 +199,7 @@ def build_email(
         logger.warning("Missing language for email template '%s'", template_prefix)
 
     if from_name is None:
-        from_name = "Zulip"
+        from_name = get_product_name()
     if from_address is None:
         from_address = FromAddress.NOREPLY
     if from_address == FromAddress.tokenized_no_reply_placeholder:

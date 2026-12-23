@@ -11,6 +11,8 @@ const default_params_schema = z.object({
     page_type: z.literal("default"),
     development_environment: z.boolean(),
     google_analytics_id: z.optional(z.string()),
+    product_name: z.string(),
+    product_name_arabic: z.string(),
     request_language: z.string(),
 });
 // Sync this with zerver.context_processors.login_context.

@@ -14,6 +14,7 @@ from zerver.actions.realm_settings import (
     do_change_realm_plan_type,
     do_deactivate_realm,
 )
+from zerver.lib.branding import apply_product_name
 from zerver.lib.bulk_create import create_users
 from zerver.lib.exceptions import RealmSubdomainUnavailableError
 from zerver.lib.push_notifications import sends_notifications_directly
@@ -347,13 +348,13 @@ def do_create_realm(
         zulip_discussion_channel = ensure_stream(
             realm,
             str(Realm.ZULIP_DISCUSSION_CHANNEL_NAME),
-            stream_description=_("Questions and discussion about using Zulip."),
+            stream_description=apply_product_name(_("Questions and discussion about using Zulip.")),
             acting_user=None,
         )
         zulip_sandbox_channel = ensure_stream(
             realm,
             str(Realm.ZULIP_SANDBOX_CHANNEL_NAME),
-            stream_description=_("Experiment with Zulip here. :test_tube:"),
+            stream_description=apply_product_name(_("Experiment with Zulip here. :test_tube:")),
             acting_user=None,
         )
         new_stream_announcements_stream = ensure_stream(

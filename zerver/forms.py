@@ -19,6 +19,7 @@ from typing_extensions import override
 
 from zerver.actions.user_settings import do_change_password, do_change_user_setting
 from zerver.actions.users import do_send_password_reset_email
+from zerver.lib.branding import apply_product_name
 from zerver.lib.captcha import CaptchaFormMixin
 from zerver.lib.email_validation import (
     email_allowed_for_realm,
@@ -626,5 +627,7 @@ class RealmRedirectForm(forms.Form):
         try:
             get_realm(subdomain)
         except Realm.DoesNotExist:
-            raise ValidationError(_("We couldn't find that Zulip organization."))
+            raise ValidationError(
+                apply_product_name(_("We couldn't find that Zulip organization."))
+            )
         return subdomain

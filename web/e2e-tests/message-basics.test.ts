@@ -280,6 +280,7 @@ async function expect_all_direct_messages(page: Page): Promise<void> {
 
 async function test_narrow_by_clicking_the_left_sidebar(page: Page): Promise<void> {
     console.log("Narrowing with left sidebar");
+    await common.open_channels_tab(page);
 
     await page.click((await get_stream_li(page, "Verona")) + " .stream-name");
     await expect_verona_stream_top_topic(page);
@@ -388,6 +389,7 @@ async function test_stream_search_filters_stream_list(page: Page): Promise<void>
 
 async function test_users_search(page: Page): Promise<void> {
     console.log("Search users using right sidebar");
+    await page.click("#userlist-toggle-button");
     async function assert_in_list(page: Page, name: string): Promise<void> {
         await page.waitForSelector(`#buddy-list-other-users li[data-name="${CSS.escape(name)}"]`, {
             visible: true,

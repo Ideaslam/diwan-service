@@ -1,0 +1,1985 @@
+/* The Diwan layout: a rail of round buttons, a panel with the list of
+   conversations, and a panel with the chat itself, on a soft canvas.
+
+   The page still scrolls as a whole, with the message feed passing below
+   the fixed chat header and compose box. Those two paint the canvas in
+   the gaps around the chat panel, which gives it its rounded corners. */
+
+/* Registered, so that a color is settled on the message row, before the
+   bubble inside it switches to dark colors for its content. */
+@property --diwan-bubble-received {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: hsl(0deg 0% 0%);
+}
+
+@property --diwan-code-background {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: hsl(0deg 0% 100%);
+}
+
+@property --diwan-code-text {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: hsl(0deg 0% 0%);
+}
+
+@property --diwan-bubble-sent {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: hsl(0deg 0% 100%);
+}
+
+:root {
+    --diwan-gap: 1.25em; /* 20px at 16px/1em */
+    --diwan-panel-gap: 0.375em; /* 6px at 16px/1em */
+    --diwan-panel-radius: 1.5em; /* 24px at 16px/1em */
+    --diwan-rail-width: 6em; /* 96px at 16px/1em */
+    --diwan-rail-button-size: 2.625em; /* 42px at 16px/1em */
+    --diwan-search-height: 3em; /* 48px at 16px/1em */
+    --diwan-frame-top: calc(
+        var(--navbar-alerts-wrapper-height) + var(--diwan-gap)
+    );
+    --color-diwan-panel: light-dark(hsl(0deg 0% 100%), hsl(158deg 10% 12%));
+    --color-diwan-feed: light-dark(hsl(156deg 26% 95%), hsl(158deg 12% 9%));
+    --color-diwan-canvas: light-dark(hsl(36deg 60% 96%), hsl(158deg 14% 6%));
+    --color-background-modal: var(--color-diwan-panel);
+    --color-background-modal-bar: var(--color-diwan-panel);
+    --color-border-modal-bar: light-dark(
+        hsl(156deg 20% 90%),
+        hsl(158deg 8% 18%)
+    );
+    --color-diwan-rail-button: light-dark(
+        hsl(0deg 0% 100% / 75%),
+        hsl(158deg 10% 15%)
+    );
+    --color-diwan-rail-icon: light-dark(hsl(156deg 6% 42%), hsl(150deg 8% 72%));
+    --color-diwan-ink: light-dark(hsl(154deg 21% 6%), hsl(150deg 20% 93%));
+    --color-diwan-on-ink: light-dark(hsl(0deg 0% 100%), hsl(154deg 21% 6%));
+    --color-diwan-text-quiet: light-dark(
+        hsl(156deg 5% 38%),
+        hsl(150deg 6% 62%)
+    );
+    --color-diwan-online: light-dark(hsl(125deg 62% 32%), hsl(130deg 55% 58%));
+    --color-diwan-soft-shadow: light-dark(
+        hsl(155deg 30% 20% / 7%),
+        hsl(0deg 0% 0% / 35%)
+    );
+    --gradient-diwan-canvas:
+        radial-gradient(
+            55% 70% at 4% 45%,
+            light-dark(hsl(146deg 38% 88%), hsl(156deg 30% 12%)),
+            transparent
+        ),
+        radial-gradient(
+            45% 60% at 72% 0%,
+            light-dark(hsl(150deg 36% 90%), hsl(156deg 26% 11%)),
+            transparent
+        ),
+        radial-gradient(
+            50% 60% at 100% 100%,
+            light-dark(hsl(140deg 34% 89%), hsl(156deg 28% 10%)),
+            transparent
+        ),
+        linear-gradient(var(--color-diwan-canvas), var(--color-diwan-canvas));
+    --gradient-compose-scroll-backward: linear-gradient(
+        90deg,
+        var(--color-diwan-panel) 50%,
+        transparent
+    );
+    --gradient-compose-scroll-backward-hover: var(
+        --gradient-compose-scroll-backward
+    );
+    --gradient-compose-scroll-backward-active: var(
+        --gradient-compose-scroll-backward
+    );
+    --gradient-compose-scroll-forward: linear-gradient(
+        90deg,
+        transparent,
+        var(--color-diwan-panel) 50%
+    );
+    --gradient-compose-scroll-forward-hover: var(
+        --gradient-compose-scroll-forward
+    );
+    --gradient-compose-scroll-forward-active: var(
+        --gradient-compose-scroll-forward
+    );
+    --header-height: 3.75em; /* 60px at 16px/1em */
+    --header-padding-bottom: 0.625em; /* 10px at 16px/1em */
+
+    @media (width >= $md_min) {
+        --header-height: 6.25em; /* 100px at 16px/1em */
+    }
+
+    @media (width >= $md_min) and (height < $short_navbar_cutoff_height) {
+        --diwan-gap: 0.625em; /* 10px at 16px/1em */
+        --diwan-rail-button-size: 2em; /* 32px at 16px/1em */
+        --diwan-search-height: 2.25em; /* 36px at 16px/1em */
+        --header-height: 4em; /* 64px at 16px/1em */
+    }
+}
+
+body {
+    /* The space beside the chat panel, for the rail and other panels. */
+    --diwan-chat-start: calc(
+        var(--diwan-rail-width) + var(--left-sidebar-width) +
+            var(--diwan-panel-gap)
+    );
+    --diwan-chat-end: calc(
+        var(--diwan-gap) + var(--right-sidebar-width) + var(--diwan-panel-gap)
+    );
+
+    &::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: -1;
+        width: 100vw;
+        height: 100vh;
+        background: var(--gradient-diwan-canvas);
+    }
+
+    &.hide-left-sidebar {
+        --diwan-chat-start: var(--diwan-rail-width);
+    }
+
+    &.hide-right-sidebar {
+        --diwan-chat-end: var(--diwan-gap);
+    }
+}
+
+.column-middle,
+#main_div {
+    background-color: transparent;
+}
+
+.app-main .column-middle {
+    background-color: var(--color-diwan-feed);
+}
+
+#top-of-feed-gutter {
+    background-color: transparent;
+}
+
+/* The chat header */
+
+#navbar-fixed-container {
+    /* Only the pieces inside catch clicks, since this spans the page. */
+    pointer-events: none;
+
+    .banner-wrapper,
+    #top_navbar .header-button,
+    #top_navbar .brand,
+    #top_navbar .spectator_login_buttons,
+    #navbar-middle {
+        pointer-events: auto;
+    }
+}
+
+.header,
+#navbar-middle .column-middle-inner,
+#message_view_header {
+    background-color: transparent;
+    box-shadow: none;
+}
+
+#navbar-middle > .column-middle-inner {
+    height: 100%;
+    box-sizing: border-box;
+}
+
+#navbar-middle {
+    height: var(--header-height);
+    background-color: var(--color-diwan-panel);
+
+    /* The feed below starts with rounded corners. */
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        width: var(--diwan-panel-radius);
+        height: var(--diwan-panel-radius);
+        pointer-events: none;
+    }
+
+    &::before {
+        left: 0;
+        background: radial-gradient(
+            circle at 100% 100%,
+            transparent calc(var(--diwan-panel-radius) - 0.5px),
+            var(--color-diwan-panel) var(--diwan-panel-radius)
+        );
+    }
+
+    &::after {
+        right: 0;
+        background: radial-gradient(
+            circle at 0% 100%,
+            transparent calc(var(--diwan-panel-radius) - 0.5px),
+            var(--color-diwan-panel) var(--diwan-panel-radius)
+        );
+    }
+}
+
+#message_view_header {
+    float: none;
+    height: 100%;
+    box-sizing: border-box;
+    align-items: center;
+    gap: 0.875em; /* 14px at 16px/1em */
+    padding-inline: 0.75em;
+    line-height: 1.25;
+
+    .chat-header-picture {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        width: 3em; /* 48px at 16px/1em */
+        height: 3em;
+        border-radius: 50%;
+        background-color: var(--color-diwan-feed);
+        overflow: hidden;
+    }
+
+    @media (height < $short_navbar_cutoff_height) {
+        .chat-header-picture {
+            width: 2.25em;
+            height: 2.25em;
+        }
+    }
+
+    .chat-header-picture-group {
+        border-radius: 1em;
+
+        .chat-header-avatar {
+            width: 50%;
+        }
+    }
+
+    .chat-header-avatar {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .chat-header-icon {
+        font-size: 1.375em; /* 22px at 16px/1em */
+    }
+
+    .chat-header-text {
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.125em;
+    }
+
+    .message-header-channel-button,
+    .navbar_title,
+    .chat-header-topic {
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .message-header-navbar-title,
+    .chat-header-topic {
+        text-align: left;
+        font-size: 1.25em; /* 20px at 16px/1em */
+        font-weight: 500;
+        line-height: 1.3;
+    }
+
+    /* The picture already shows the icon, except for the channel of a
+       topic, where this line is the second one. */
+    .chat-header-text .navbar-icon {
+        display: none;
+    }
+
+    .chat-header-has-topic {
+        .navbar-icon {
+            display: block;
+            margin: 0 0.25em 0 0;
+            font-size: 0.8125em;
+        }
+
+        .message-header-navbar-title {
+            font-size: 0.875em; /* 14px at 16px/1em */
+            color: var(--color-diwan-text-quiet);
+        }
+
+        .message-header-channel-button:hover .message-header-navbar-title {
+            color: var(--color-diwan-ink);
+            text-decoration: underline;
+        }
+    }
+
+    .narrow_description {
+        flex: none;
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 0 0 0.1em;
+        font-size: 0.875em;
+        color: var(--color-diwan-text-quiet);
+
+        &.view-description-extended {
+            background-color: var(--color-diwan-panel);
+        }
+    }
+
+    .chat-header-status {
+        font-size: 0.8125em; /* 13px at 16px/1em */
+        color: var(--color-diwan-text-quiet);
+
+        &[data-presence]::before {
+            content: "";
+            display: inline-block;
+            width: 0.5em;
+            height: 0.5em;
+            margin-inline-end: 0.375em;
+            border-radius: 50%;
+            vertical-align: 0.0625em;
+            background-color: var(--color-diwan-text-quiet);
+        }
+
+        &[data-presence="user-circle-active"] {
+            color: var(--color-diwan-ink);
+
+            &::before {
+                background-color: var(--color-diwan-online);
+            }
+        }
+
+        &[data-presence="user-circle-idle"]::before {
+            background-color: hsl(38deg 90% 53%);
+        }
+    }
+
+    .chat-header-links {
+        display: flex;
+        flex: 0 0 auto;
+        gap: 0.125em;
+    }
+
+    .chat-header-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.25em; /* 36px at 16px/1em */
+        height: 2.25em;
+        border-radius: 50%;
+        color: var(--color-diwan-rail-icon);
+        text-decoration: none;
+
+        .zulip-icon {
+            font-size: 1.125em; /* 18px at 16px/1em */
+        }
+
+        &:hover,
+        &:focus-visible {
+            color: var(--color-diwan-ink);
+            background-color: var(--color-diwan-feed);
+        }
+    }
+}
+
+.top-navbar-container {
+    height: 100%;
+}
+
+/* The list of conversations */
+
+#left-sidebar-tabs {
+    display: flex;
+    gap: 1.125em; /* 18px at 16px/1em */
+    padding: 1em 1.25em 0.75em;
+}
+
+.left-sidebar-tab {
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: inherit;
+    font-size: 1.25em; /* 20px at 16px/1em */
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--color-diwan-text-quiet);
+    border-radius: 4px;
+
+    &[aria-selected="true"] {
+        color: var(--color-diwan-ink);
+    }
+
+    &:hover {
+        color: var(--color-diwan-ink);
+    }
+}
+
+#left-sidebar:not(.showing-channels-tab) {
+    #left-sidebar-search,
+    #left-sidebar-topic-search-hint,
+    #left-sidebar-empty-list-message,
+    .direct-messages-container,
+    .direct-message-section-bottom-divider-container,
+    #streams_list {
+        display: none;
+    }
+}
+
+#left-sidebar.showing-channels-tab #conversation-list {
+    display: none;
+}
+
+#conversation-list {
+    margin: 0;
+    padding: 0 0 0.75em;
+    list-style: none;
+}
+
+.conversation-list-empty {
+    padding: 2em 1.25em;
+    color: var(--color-diwan-text-quiet);
+}
+
+.conversation-row {
+    display: grid;
+    grid-template:
+        "picture title time" auto
+        "picture preview unread" auto / auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.125em 0.75em;
+    padding: 0.75em 1.25em;
+    color: var(--color-text-default);
+    text-decoration: none;
+
+    &:hover,
+    &:focus {
+        color: var(--color-text-default);
+        text-decoration: none;
+        background-color: color-mix(
+            in srgb,
+            var(--color-diwan-feed) 60%,
+            transparent
+        );
+    }
+
+    &.active-conversation {
+        background-color: var(--color-diwan-feed);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--color-outline-focus);
+        outline-offset: -2px;
+    }
+}
+
+.conversation-picture {
+    grid-area: picture;
+    position: relative;
+    display: block;
+    width: 2.75em; /* 44px at 16px/1em */
+    height: 2.75em;
+}
+
+.conversation-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.conversation-picture-group .conversation-avatar {
+    position: absolute;
+    width: 68%;
+    height: 68%;
+    border: 2px solid var(--color-diwan-panel);
+    box-sizing: border-box;
+
+    &:first-child {
+        top: 0;
+        left: 0;
+    }
+
+    &:nth-child(2) {
+        right: 0;
+        bottom: 0;
+    }
+}
+
+.conversation-presence {
+    position: absolute;
+    right: -0.0625em;
+    bottom: -0.0625em;
+    font-size: 0.75em; /* 12px at 16px/1em */
+    line-height: 1;
+    border-radius: 50%;
+    background-color: var(--color-diwan-panel);
+    padding: 2px;
+
+    &.user-circle-offline,
+    &.user-circle-deactivated {
+        display: none;
+    }
+}
+
+.conversation-channel-badge {
+    position: absolute;
+    right: -0.25em;
+    bottom: -0.25em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.125em; /* 18px at 16px/1em */
+    height: 1.125em;
+    border: 2px solid var(--color-diwan-panel);
+    border-radius: 50%;
+    /* Channel colors are light to medium in both themes. */
+    color: hsl(154deg 21% 6%);
+
+    .zulip-icon {
+        font-size: 0.625em;
+    }
+}
+
+.conversation-title-line {
+    grid-area: title;
+    display: flex;
+    align-items: baseline;
+    gap: 0.375em;
+    min-width: 0;
+    line-height: 1.35;
+    white-space: nowrap;
+}
+
+.conversation-title {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: clip visible;
+    text-overflow: ellipsis;
+    text-align: left;
+    font-weight: 500;
+}
+
+.conversation-channel-name {
+    /* The title is the part to keep when there is little room. */
+    flex: 0 100 auto;
+    min-width: 0;
+    overflow: clip visible;
+    text-overflow: ellipsis;
+    font-size: 0.8125em; /* 13px at 16px/1em */
+    color: var(--color-diwan-text-quiet);
+}
+
+.conversation-time {
+    grid-area: time;
+    justify-self: end;
+    font-size: 0.75em; /* 12px at 16px/1em */
+    color: var(--color-diwan-text-quiet);
+}
+
+.conversation-preview {
+    grid-area: preview;
+    font-size: 0.875em; /* 14px at 16px/1em */
+    line-height: 1.4;
+    color: var(--color-diwan-text-quiet);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    /* Keep the line on the same side for every language. */
+    text-align: left;
+}
+
+.conversation-row:not(.has-unreads) .conversation-preview {
+    grid-column: 2 / 4;
+}
+
+.has-unreads {
+    .conversation-title {
+        font-weight: 600;
+    }
+
+    .conversation-preview {
+        color: var(--color-text-default);
+    }
+}
+
+.conversation-row .conversation-typing {
+    color: var(--color-diwan-online);
+}
+
+.conversation-unread-count {
+    grid-area: unread;
+    justify-self: end;
+    min-width: 1.6em;
+    box-sizing: border-box;
+    padding: 0 0.4em;
+    border-radius: 1em;
+    font-size: 0.75em; /* 12px at 16px/1em */
+    font-weight: 600;
+    line-height: 1.6em;
+    text-align: center;
+    color: var(--color-unread-counter-prominent);
+    background-color: var(--color-background-unread-counter-prominent);
+}
+
+/* The rail and the panels, wherever there is room for them */
+
+.new-conversation-rail-button {
+    display: none;
+}
+
+@container header-container (width >= $cq_md_min) {
+    #navbar-middle {
+        margin-inline: var(--diwan-chat-start) var(--diwan-chat-end);
+        /* The canvas shows above the header and around its corners. It
+           is shifted to line up with the canvas behind the page. */
+        background-color: transparent;
+        background-image: var(--gradient-diwan-canvas);
+        background-position: calc(-1 * var(--diwan-chat-start))
+            calc(-1 * var(--navbar-alerts-wrapper-height));
+        background-size: 100vw 100vh;
+    }
+
+    #navbar-middle > .column-middle-inner {
+        padding-top: var(--diwan-gap);
+    }
+
+    .top-navbar-container {
+        margin: 0;
+        padding-inline: 0.75em 3.5em;
+        box-sizing: border-box;
+        background-color: var(--color-diwan-panel);
+        border-radius: var(--diwan-panel-radius) var(--diwan-panel-radius) 0 0;
+    }
+
+    /* Children of these two columns sit in the rail instead. */
+    #top_navbar .column-left,
+    #top_navbar .column-right {
+        display: contents;
+    }
+
+    #top_navbar .brand {
+        position: fixed;
+        top: var(--diwan-frame-top);
+        left: 0;
+        width: var(--diwan-rail-width);
+        justify-content: center;
+    }
+
+    #top_navbar .nav-logo {
+        max-width: calc(var(--diwan-rail-width) - 1.5em);
+        max-height: 2.75em; /* 44px at 16px/1em */
+        border-radius: 0.75em;
+    }
+
+    #top_navbar .default-realm-logo {
+        width: 2.75em;
+        height: 2.75em;
+        content: url("../../static/images/logo/zulip-icon-square.svg");
+    }
+
+    #top_navbar .column-left .left-sidebar-toggle-button,
+    #top_navbar #help-menu,
+    #top_navbar #gear-menu,
+    #top_navbar #personal-menu {
+        /* Counted from the bottom of the rail. */
+        --rail-position: 0;
+
+        position: fixed;
+        left: calc(
+            (var(--diwan-rail-width) - var(--diwan-rail-button-size)) / 2
+        );
+        bottom: calc(
+            var(--diwan-gap) + var(--rail-position) *
+                (var(--diwan-rail-button-size) + 0.375em)
+        );
+        width: var(--diwan-rail-button-size);
+        height: var(--diwan-rail-button-size);
+        margin: 0;
+    }
+
+    #top_navbar #gear-menu {
+        --rail-position: 1;
+    }
+
+    #top_navbar #help-menu {
+        --rail-position: 2;
+    }
+
+    #top_navbar .column-left .left-sidebar-toggle-button {
+        --rail-position: 3;
+    }
+
+    #top_navbar .navbar-item .header-button,
+    #top_navbar .column-left .left-sidebar-toggle-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        color: var(--color-diwan-rail-icon);
+        background-color: var(--color-diwan-rail-button);
+
+        &:hover,
+        &:focus-visible {
+            color: var(--color-diwan-ink);
+            background-color: var(--color-diwan-panel);
+        }
+    }
+
+    #top_navbar .navbar-item .header-button {
+        width: 100%;
+        height: 100%;
+    }
+
+    #top_navbar .column-right #personal-menu .header-button-avatar,
+    #top_navbar .header-button-avatar-image {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+    }
+
+    #top_navbar #userlist-toggle {
+        position: absolute;
+        top: calc(
+            var(--diwan-gap) +
+                (var(--header-height) - var(--diwan-gap) - 2.25em) / 2
+        );
+        right: calc(var(--diwan-chat-end) + 1em);
+        width: 2.25em;
+        height: 2.25em;
+
+        .header-button {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            color: var(--color-diwan-rail-icon);
+
+            &:hover,
+            &:focus-visible {
+                color: var(--color-diwan-ink);
+                background-color: var(--color-diwan-feed);
+            }
+        }
+    }
+
+    /* Search sits above the list of conversations, and widens over the
+       chat header while in use. */
+    #searchbox {
+        --search-box-height: var(--diwan-search-height);
+        --search-box-width: 100%;
+        --search-left-padding: 2.75em;
+
+        width: auto;
+        height: auto;
+        line-height: normal;
+    }
+
+    #searchbox .navbar-search,
+    #searchbox .navbar-search:not(.expanded) {
+        position: fixed;
+        top: var(--diwan-frame-top);
+        left: var(--diwan-rail-width);
+        right: auto;
+        width: var(--left-sidebar-width);
+        margin: 0;
+        border-radius: calc(var(--diwan-search-height) / 2);
+        background-color: var(--color-diwan-panel);
+        box-shadow: none;
+    }
+
+    #searchbox #searchbox_form:not(.expanded) {
+        height: var(--diwan-search-height);
+        margin: 0;
+    }
+
+    #searchbox .navbar-search.expanded {
+        z-index: 5;
+        width: min(
+            calc(var(--left-sidebar-width) + 26em),
+            calc(100vw - var(--diwan-rail-width) - var(--diwan-gap))
+        );
+        box-shadow: 0 0.5em 2em var(--color-search-shadow-wide);
+    }
+
+    .hide-left-sidebar #searchbox .navbar-search:not(.expanded) {
+        /* Without the list, search moves into the chat header. */
+        left: auto;
+        right: calc(var(--diwan-gap) + 4em);
+        top: calc(var(--diwan-frame-top) + 0.9em);
+        width: 11em;
+        background-color: var(--color-diwan-feed);
+    }
+
+    .hide-left-sidebar .chat-header-links {
+        margin-right: 11.5em;
+    }
+
+    #searchbox .search_icon {
+        padding-inline-start: 0.875em;
+        opacity: 0.8;
+    }
+
+    #top_navbar .spectator_login_buttons .login_button {
+        padding-inline: 1em;
+        border-radius: 2em;
+        color: var(--color-diwan-on-ink);
+        background-color: var(--color-diwan-ink);
+    }
+
+    #top_navbar .spectator_login_buttons {
+        position: absolute;
+        right: calc(var(--diwan-chat-end) + 1em);
+        top: calc(var(--diwan-gap) + 1.25em);
+        margin: 0;
+    }
+}
+
+@container app (width >= $cq_md_min) {
+    .app-main .column-middle,
+    #compose-content {
+        margin-inline: var(--diwan-chat-start) var(--diwan-chat-end);
+    }
+
+    /* The rail is part of the left sidebar, but stays when that closes. */
+    .hide-left-sidebar .app-main .column-left {
+        display: block;
+
+        #left-sidebar > :not(#left-sidebar-navigation-area) {
+            display: none;
+        }
+
+        .left-sidebar {
+            width: 0;
+        }
+    }
+
+    .app-main .column-left .left-sidebar {
+        top: calc(
+            var(--diwan-frame-top) + var(--diwan-search-height) +
+                var(--diwan-panel-gap)
+        );
+        bottom: var(--diwan-gap);
+        left: var(--diwan-rail-width);
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        width: var(--left-sidebar-width);
+        padding: 0;
+        border-radius: var(--diwan-panel-radius);
+        background-color: var(--color-diwan-panel);
+    }
+
+    #left-sidebar #left_sidebar_scroll_container {
+        flex: 1 1 0;
+        min-height: 0;
+        /* stylelint-disable-next-line declaration-no-important -- The
+           height set inline is for the drawer on narrow screens. */
+        max-height: none !important;
+    }
+
+    #left-sidebar.showing-channels-tab {
+        --color-background: var(--color-diwan-panel);
+
+        #left-sidebar-search,
+        #left_sidebar_scroll_container {
+            margin-left: 0.5em;
+        }
+    }
+
+    /* The rail keeps all of its views while the panel is open. */
+    #left-sidebar.zoom-in #left-sidebar-navigation-area {
+        .top_left_row:not(
+            .top_left_my_reactions,
+            .top_left_drafts,
+            .top_left_scheduled_messages,
+            .top_left_reminders
+        ) {
+            display: flex;
+        }
+    }
+
+    /* The views, as the middle part of the rail. */
+    #left-sidebar #left-sidebar-navigation-area {
+        position: fixed;
+        top: calc(var(--diwan-frame-top) + 3.75em);
+        bottom: calc(
+            var(--diwan-gap) + 4 * (var(--diwan-rail-button-size) + 0.375em)
+        );
+        left: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.375em;
+        width: var(--diwan-rail-width);
+        margin: 0;
+        padding: 0;
+
+        #views-label-container {
+            order: 3;
+            display: block;
+            margin: 0;
+            background: none;
+            box-shadow: none;
+
+            > :not(.left-sidebar-navigation-menu-icon) {
+                display: none;
+            }
+        }
+
+        .new-conversation-rail-button {
+            order: 2;
+        }
+
+        #left-sidebar-navigation-list {
+            order: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.375em;
+            margin: 0;
+        }
+
+        /* These are listed in the menu at the end. */
+        .top_left_my_reactions,
+        .top_left_drafts,
+        .top_left_scheduled_messages,
+        .top_left_reminders {
+            display: none;
+        }
+    }
+
+    #left-sidebar-navigation-area .top_left_row,
+    #left-sidebar-navigation-area .new-conversation-rail-button,
+    #left-sidebar-navigation-area
+        #views-label-container
+        .left-sidebar-navigation-menu-icon {
+        position: relative;
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        width: var(--diwan-rail-button-size);
+        height: var(--diwan-rail-button-size);
+        margin: 0;
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+        font-size: inherit;
+        color: var(--color-diwan-rail-icon);
+        background-color: var(--color-diwan-rail-button);
+        box-shadow: none;
+
+        &:is(:hover, :focus-within):not(.top-left-active-filter) {
+            color: var(--color-diwan-ink);
+            background-color: var(--color-diwan-panel);
+        }
+
+        > .zulip-icon {
+            font-size: 1.125em; /* 18px at 16px/1em */
+        }
+    }
+
+    #left-sidebar-navigation-area .top_left_row {
+        .left-sidebar-navigation-label-container {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 0;
+            border-radius: 50%;
+        }
+
+        .left-sidebar-navigation-label,
+        .masked_unread_count {
+            display: none;
+        }
+
+        .filter-icon {
+            display: flex;
+            width: auto;
+            height: auto;
+            margin: 0;
+            padding: 0;
+        }
+
+        .filter-icon i {
+            font-size: 1.125em; /* 18px at 16px/1em */
+            color: inherit;
+        }
+
+        &.top-left-active-filter .filter-icon i {
+            color: var(--color-diwan-on-ink);
+            opacity: 1;
+        }
+
+        .unread_count:not(.hide, :empty) {
+            position: absolute;
+            top: -0.25em;
+            right: -0.375em;
+            margin: 0;
+            padding: 0 0.4em;
+            border-radius: 1em;
+            font-weight: 600;
+            color: var(--color-unread-counter-prominent);
+            background-color: var(--color-background-unread-counter-prominent);
+            box-shadow: none;
+        }
+
+        /* The number of starred messages is not something to act on. */
+        &.top_left_starred_messages .unread_count {
+            display: none;
+        }
+
+        .sidebar-menu-icon {
+            position: absolute;
+            right: -1.125em;
+            margin: 0;
+            opacity: 0;
+        }
+
+        &:hover .sidebar-menu-icon,
+        .sidebar-menu-icon:focus,
+        .sidebar-menu-icon[aria-expanded="true"] {
+            opacity: 1;
+        }
+
+        &.top-left-active-filter {
+            color: var(--color-diwan-on-ink);
+            background-color: var(--color-diwan-ink);
+        }
+    }
+
+    /* The list of users, as a third panel. */
+    .app-main .column-right .right-sidebar {
+        top: var(--diwan-frame-top);
+        right: var(--diwan-gap);
+        bottom: var(--diwan-gap);
+        height: auto;
+        padding: 1em 0 0 0.75em;
+        border: none;
+        border-radius: var(--diwan-panel-radius);
+        background-color: var(--color-diwan-panel);
+        overflow: hidden;
+
+        &,
+        .right-sidebar-items,
+        #user-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .right-sidebar-items,
+        #user-list,
+        #buddy_list_wrapper {
+            flex: 1 1 0;
+            min-height: 0;
+        }
+
+        #userlist-header {
+            background-color: transparent;
+        }
+
+        #buddy_list_wrapper {
+            /* stylelint-disable-next-line declaration-no-important -- The
+               height set inline is for the drawer on narrow screens. */
+            max-height: none !important;
+        }
+    }
+
+    .app-main .column-right.expanded .right-sidebar {
+        box-shadow: 0 0.5em 2em var(--color-search-shadow-wide);
+    }
+
+    #compose #compose-content {
+        padding-bottom: var(--diwan-gap);
+        background-color: transparent;
+        background-image: var(--gradient-diwan-canvas);
+        background-position: calc(-1 * var(--diwan-chat-start)) 100%;
+        background-size: 100vw 100vh;
+    }
+
+    #compose #compose-content::before {
+        bottom: var(--diwan-gap);
+        border-radius: 0 0 var(--diwan-panel-radius) var(--diwan-panel-radius);
+    }
+
+    /* These two actions are the "+" button in the rail. */
+    #legacy-closed-compose-box #new_conversation_button,
+    #legacy-closed-compose-box .new_direct_message_button_container {
+        display: none;
+    }
+}
+
+@container header-container (width < $cq_xl_min) {
+    .header {
+        --diwan-chat-end: var(--diwan-gap);
+    }
+}
+
+@container app (width < $cq_xl_min) {
+    .app-main,
+    #compose {
+        --diwan-chat-end: var(--diwan-gap);
+    }
+}
+
+/* Actions show up beside the label, which then stays centered. */
+@container app (width >= $cq_md_min) {
+    .focused-message-list:not(.is-conversation-view) .message_header {
+        .recipient_bar_controls:not(.topic-edit-mode) {
+            position: absolute;
+            inset-inline-start: calc(100% + 0.375em);
+            height: 100%;
+            padding-inline: 0.375em;
+            border-radius: 1em;
+            background-color: var(--color-diwan-panel);
+            box-shadow: 0 0.125em 0.75em var(--color-diwan-soft-shadow);
+        }
+    }
+}
+
+/* Narrow screens: one panel at a time, with the list as a drawer. */
+@container app (width < $cq_md_min) {
+    .app-main .column-middle,
+    #compose-content {
+        margin-inline: 0;
+    }
+
+    .app-main .column-left.expanded .left-sidebar,
+    .app-main .column-right.expanded .right-sidebar {
+        padding-top: calc(var(--navbar-fixed-height) + 0.5em);
+
+        --color-background: var(--color-diwan-panel);
+
+        background-color: var(--color-diwan-panel);
+    }
+}
+
+@container header-container (width < $cq_md_min) {
+    #navbar-middle {
+        margin-right: calc(4 * 2.75em);
+    }
+
+    #navbar-middle::after {
+        /* Reach the corner of the page, past the buttons. */
+        right: calc(-4 * 2.75em);
+    }
+
+    .header {
+        background-color: var(--color-diwan-panel);
+    }
+
+    #navbar-fixed-container {
+        pointer-events: auto;
+    }
+
+    #message_view_header {
+        padding-inline: 0;
+        gap: 0.5em;
+
+        .chat-header-picture {
+            width: 2.25em;
+            height: 2.25em;
+        }
+
+        .chat-header-links {
+            display: none;
+        }
+
+        .message-header-navbar-title,
+        .chat-header-topic {
+            font-size: 1.0625em;
+        }
+    }
+
+    #top_navbar .column-right .header-button {
+        width: 2.75em;
+    }
+
+    #searchbox .navbar-search:not(.expanded) {
+        top: 0.75em;
+    }
+}
+
+/* Messages, as bubbles */
+
+.message-feed {
+    --diwan-bubble-max-width: 36em;
+    --diwan-bubble-received: light-dark(hsl(154deg 21% 6%), hsl(158deg 9% 19%));
+    --diwan-bubble-sent: light-dark(hsl(0deg 0% 100%), hsl(155deg 38% 21%));
+    --diwan-code-background: light-dark(
+        hsl(156deg 26% 95%),
+        hsl(158deg 10% 13%)
+    );
+    --diwan-code-text: light-dark(hsl(154deg 21% 6%), hsl(150deg 20% 93%));
+
+    .message_row,
+    .message_row.private-message,
+    .message_row.direct_mention,
+    .message_row.group_mention {
+        border: none;
+        background-color: transparent;
+    }
+
+    .recipient_row {
+        margin-bottom: 1.5em;
+    }
+
+    .recipient_row .message_row:last-of-type {
+        border: none;
+    }
+
+    .messagebox {
+        padding: 0 1.25em 0 1em;
+    }
+
+    .messagebox-content {
+        padding-left: 0;
+    }
+
+    /* The selected message is marked on the bubble. */
+    .selected_message .messagebox-content {
+        outline: none;
+    }
+
+    .selected_message .message_content {
+        box-shadow: 0 0 0 2px var(--color-selected-message-outline);
+    }
+
+    .direct_mention .message_content,
+    .group_mention .message_content {
+        box-shadow: inset 0 0 0 2px hsl(38deg 90% 53%);
+    }
+
+    .message_content pre {
+        border-radius: 0.75em;
+        color: var(--diwan-code-text);
+        background-color: var(--diwan-code-background);
+    }
+
+    .message_content .codehilite {
+        border-radius: 0.75em;
+    }
+
+    .message_content .message_inline_image,
+    .message_content .message-thumbnail-gallery img {
+        border-radius: 0.75em;
+    }
+
+    .unread_marker {
+        margin-left: 0.25em;
+    }
+
+    .unread-marker-fill {
+        width: 3px;
+        background: var(--color-unread-marker);
+    }
+
+    .content_edit_mode {
+        margin-block: 0.5em;
+        padding: 0.75em;
+        border-radius: 1.25em;
+        background-color: var(--color-diwan-panel);
+    }
+
+    /* Bars that name the conversation, as small floating labels. */
+    .message_header,
+    .message_header.message_header_stream,
+    .message_header.sticky_header {
+        background-color: transparent;
+        box-shadow: none;
+        display: flex;
+        justify-content: center;
+        padding-bottom: 0.375em;
+        overflow: visible;
+        /* Messages beside the label stay clickable. */
+        pointer-events: none;
+    }
+
+    .message_header .message-header-contents {
+        pointer-events: auto;
+        position: relative;
+        max-width: min(100%, 44em);
+        margin-inline: 1em;
+        height: 2em;
+        border: none;
+        border-radius: 1em;
+        box-shadow: 0 0.125em 0.75em var(--color-diwan-soft-shadow);
+    }
+
+    .message_header .recipient_row_date_unchanged {
+        display: none;
+    }
+
+    .message_header_private_message .stream_label {
+        padding-inline-end: 0.75em;
+    }
+
+    .message_header_private_message .message-header-contents {
+        grid-template-columns: minmax(0, auto) 0 0 0 auto auto;
+        background-color: var(--color-diwan-panel);
+    }
+
+    .recipient_row_date {
+        font-size: 0.75em;
+        font-weight: 500;
+        letter-spacing: 0;
+        text-transform: none;
+        color: var(--color-diwan-text-quiet);
+    }
+
+    .message_feed_divider .date-divider-content {
+        justify-content: center;
+        font-size: 0.75em;
+        font-weight: 500;
+        letter-spacing: 0;
+        text-transform: none;
+        color: var(--color-diwan-text-quiet);
+
+        &::before,
+        &::after {
+            display: none;
+        }
+    }
+
+    .message_feed_divider:not(:has(.stream-status)) {
+        grid-template: "right_divider_content" auto / 1fr;
+
+        &::before {
+            display: none;
+        }
+    }
+}
+
+body:not(.fluid_layout_width) .message-feed .recipient_row {
+    /* Keep both sides of a conversation within reach on wide screens. */
+    max-width: 64em;
+    margin-inline: auto;
+}
+
+.message-feed .messagebox-content:not(.content_edit_mode, .is-me-message) {
+    grid-template:
+        none / 2.75em fit-content(var(--diwan-bubble-max-width))
+        auto minmax(0, 1fr);
+    grid-template-areas:
+        ".      sender    sender   sender"
+        "edited message   controls beside"
+        ".      more      .        ."
+        ".      reactions reactions reactions"
+        ".      reminders reminders reminders"
+        ".      time      time     time";
+    align-items: start;
+
+    .message_sender {
+        display: none;
+    }
+
+    .message_content {
+        /* Everything inside a dark bubble uses its dark theme colors. */
+        color-scheme: dark;
+        min-width: 1.25em;
+        margin: 0.125em 0;
+        padding: 0.625em 1em;
+        border-radius: 1.25em;
+        background-color: var(--diwan-bubble-received);
+    }
+
+    .message_content > :last-child,
+    .message_content > .codehilite:last-child pre {
+        margin-bottom: 0;
+    }
+
+    .message_content.collapsed {
+        padding-block: 0;
+    }
+
+    .data-container::after {
+        background: linear-gradient(
+            0deg,
+            var(--diwan-bubble-received),
+            transparent 100%
+        );
+    }
+
+    .message_controls {
+        align-self: center;
+        padding-inline: 0.375em;
+        font-size: 0.9375em;
+    }
+
+    .message-time {
+        grid-area: time;
+        justify-self: start;
+        padding: 0.125em 1em 0.5em;
+        font-size: 0.75em; /* 12px at 16px/1em */
+        line-height: 1.4;
+        color: var(--color-diwan-text-quiet);
+        opacity: 1;
+        text-align: start;
+    }
+
+    .message_reactions {
+        padding: 0.25em 0.75em 0;
+    }
+
+    .message-reminders {
+        padding-inline: 1em;
+    }
+}
+
+.message-feed
+    .messagebox-includes-sender
+    .messagebox-content:not(.content_edit_mode, .is-me-message) {
+    padding-top: 0.75em;
+
+    .message-avatar {
+        /* The picture overlaps the corner of the first bubble. */
+        grid-row: 1 / 3;
+        grid-column: 1;
+        align-self: start;
+        z-index: 1;
+        margin-top: 0.875em;
+        margin-inline-end: -0.5em;
+    }
+
+    .inline_profile_picture {
+        margin-top: 0;
+        width: 2.5em; /* 40px at 16px/1em */
+        height: 2.5em;
+        box-sizing: border-box;
+        border: 2px solid var(--color-diwan-feed);
+        border-radius: 50%;
+    }
+
+    .message_sender {
+        display: flex;
+        padding-inline: 1em;
+        line-height: 1.5;
+        font-size: 0.875em;
+
+        .sender_name {
+            font-weight: 500;
+            color: var(--color-diwan-text-quiet);
+        }
+    }
+}
+
+/* The chat header names the other person. */
+.message-feed
+    .is-one-on-one-conversation
+    .messagebox-content:not(.content_edit_mode, .is-me-message) {
+    .message_sender {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .message-avatar {
+        margin-top: -0.375em;
+    }
+}
+
+/* A run of messages by one person shows the time once, at its end; the
+   others show it next to the bubble. */
+.message-feed
+    .message_row:has(+ .message_row:not(.messagebox-includes-sender)) {
+    .messagebox-content:not(.content_edit_mode, .is-me-message) .message-time {
+        grid-area: beside;
+        align-self: center;
+        padding: 0 0.25em;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+    }
+
+    &:hover .message-time,
+    .message-time:focus-visible {
+        opacity: 1;
+    }
+}
+
+/* Your own messages sit on the other side, in light bubbles. */
+.message-feed
+    .sent-by-me
+    .messagebox-content:not(.content_edit_mode, .is-me-message) {
+    grid-template-columns:
+        minmax(0, 1fr) auto fit-content(var(--diwan-bubble-max-width))
+        0;
+    grid-template-areas:
+        "sender sender   sender    ."
+        "beside controls message   edited"
+        ".      .        more      ."
+        "reactions reactions reactions ."
+        "reminders reminders reminders ."
+        "time   time     time      .";
+
+    .message-avatar {
+        display: none;
+    }
+
+    /* The side shows that these are your messages; the name is still
+       there for screen readers and for copying. */
+    .message_sender .sender_name {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .message_sender {
+        justify-content: flex-end;
+    }
+
+    .message_content {
+        color-scheme: inherit;
+        background-color: var(--diwan-bubble-sent);
+    }
+
+    .data-container::after {
+        background: linear-gradient(
+            0deg,
+            var(--diwan-bubble-sent),
+            transparent 100%
+        );
+    }
+
+    .message-time {
+        justify-self: end;
+    }
+
+    .message_reactions {
+        justify-content: flex-end;
+    }
+
+    .message_edit_notice {
+        /* Inside the row of the bubble there is no room on this side. */
+        grid-area: beside;
+        justify-self: end;
+    }
+
+    .slow-send-spinner {
+        grid-area: beside;
+        justify-self: end;
+    }
+}
+
+/* The chat header names the conversation in view, so its label only
+   keeps the date and the actions. */
+.message-feed .conversation-named-in-header {
+    .stream_label,
+    .stream_topic_separator,
+    .recipient_bar_controls:not(.topic-edit-mode) ~ .stream_topic,
+    .stream_topic:has(~ .recipient_bar_controls:not(.topic-edit-mode)) {
+        display: none;
+    }
+
+    .message_header .message-header-contents {
+        width: fit-content;
+        /* stylelint-disable-next-line declaration-no-important -- The
+           channel's color is set inline, for the bars of other views. */
+        background: var(--color-diwan-panel) !important;
+        padding-inline: 0.25em;
+    }
+}
+
+/* The compose box */
+
+#compose-content {
+    position: relative;
+    isolation: isolate;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: var(--color-diwan-feed);
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-color: var(--color-diwan-feed);
+    }
+}
+
+#closed-compose-controls {
+    padding: 0.5em 1.25em 1.25em;
+}
+
+#legacy-closed-compose-box {
+    align-items: center;
+    column-gap: 0;
+    padding: 0.25em;
+    border-radius: 2em;
+    background-color: var(--color-diwan-panel);
+
+    .reply_button_container,
+    .reply_button_container:hover,
+    .reply_button_container:focus {
+        border: none;
+        background: none;
+    }
+
+    .reply_button_container #left_bar_compose_reply_button_big {
+        height: 2.75em; /* 44px at 16px/1em */
+        padding-inline: 1.125em;
+        color: var(--color-diwan-text-quiet);
+    }
+
+    .compose-open-button {
+        flex: 0 0 auto;
+    }
+}
+
+.compose-open-button,
+#compose-send-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 2.75em; /* 44px at 16px/1em */
+    height: 2.75em;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    color: var(--color-diwan-on-ink);
+    background-color: var(--color-diwan-ink);
+
+    &:hover {
+        background-color: color-mix(
+            in srgb,
+            var(--color-diwan-ink) 85%,
+            var(--color-diwan-on-ink)
+        );
+    }
+
+    &:disabled {
+        opacity: 0.4;
+    }
+
+    .zulip-icon {
+        font-size: 1.25em; /* 20px at 16px/1em */
+    }
+}
+
+#compose .message_comp {
+    margin: 0.5em 1.25em 1.25em;
+    padding: 0.75em;
+    position: relative;
+    border-radius: var(--diwan-panel-radius);
+    background-color: var(--color-diwan-panel);
+
+    #message-content-container {
+        border-color: transparent;
+    }
+
+    #compose-textarea,
+    #preview_message_area {
+        background-color: transparent;
+    }
+
+    #message-formatting-controls-container {
+        background-color: transparent;
+    }
+
+    #message-send-controls-container {
+        align-items: flex-end;
+    }
+
+    .message-send-controls {
+        align-items: center;
+    }
+
+    #compose-send-button {
+        flex: 0 0 auto;
+        margin-top: 0;
+    }
+
+    #compose-drafts-button {
+        margin-inline-end: 1.5em;
+        color: var(--color-diwan-text-quiet);
+    }
+
+    .pill,
+    .pill-container .pill {
+        border-radius: 1em;
+        overflow: hidden;
+    }
+
+    #compose_close {
+        top: 0.375em;
+        right: 0.5em;
+    }
+}
+
+@media (width < $sm_min) {
+    #closed-compose-controls {
+        padding: 0.375em 0.625em 0.625em;
+    }
+
+    #compose {
+        --compose-send-controls-width: 2.75em;
+    }
+
+    #legacy-closed-compose-box #left_bar_compose_mobile_button_big {
+        display: grid;
+        place-items: center;
+        width: 2.25em;
+        height: 2.25em;
+        margin-inline: 0.25em;
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+        color: var(--color-diwan-ink);
+        background-color: var(--color-diwan-feed);
+    }
+
+    #compose .message_comp {
+        margin: 0.375em 0.5em 0.5em;
+    }
+
+    .message-feed .messagebox {
+        padding-inline: 0.5em;
+    }
+}
+
+/* Inbox and recent conversations, as cards on the chat panel */
+
+#inbox-view,
+#recent_view {
+    --color-background: var(--color-diwan-feed);
+    --color-background-inbox: var(--color-diwan-feed);
+    --width-inbox-search: 60em;
+
+    .input-element,
+    .dropdown-widget-button {
+        border-radius: 1.5em;
+    }
+}
+
+#inbox-view {
+    --color-border-inbox-folder-component: transparent;
+
+    .inbox-folder-components {
+        border-radius: 1.25em;
+    }
+
+    /* The topics of one channel are directly in the list. */
+    #inbox-list:has(> .inbox-row:not(.hidden_by_filters)) {
+        padding-block: 0.5em;
+        border-radius: 1.25em;
+        background-color: var(--color-diwan-panel);
+    }
+}
+
+#recent_view {
+    --color-border-recent-view-table: transparent;
+    --color-background-recent-view-table-thead-th: var(--color-diwan-panel);
+    --color-background-recent-view-row: var(--color-diwan-panel);
+
+    padding-inline: 1.25em;
+
+    .table_fix_head {
+        border-radius: 1.25em 1.25em 0 0;
+    }
+
+    .recent_view_container #recent_view_table .table_fix_head {
+        margin-top: 0.375em;
+    }
+
+    #recent-view-table-headers th {
+        padding-block: 0.5em 0.3em;
+        font-weight: 500;
+        letter-spacing: 0;
+        text-transform: none;
+        color: var(--color-diwan-text-quiet);
+    }
+
+    .recent-view-header-wrapper {
+        font-size: 0.8125em; /* 13px at 16px/1em */
+    }
+
+    #recent-view-content-table {
+        overflow: hidden;
+        border-radius: 0 0 1.25em 1.25em;
+        background-color: var(--color-diwan-panel);
+    }
+}
+
+/* All topics of a channel, or all direct messages, in place of the list */
+
+/* It is only hidden with `visibility`, so it must not take up space. */
+#left-sidebar-modal {
+    position: absolute;
+}
+
+#left-sidebar.zoom-in {
+    #left-sidebar-tabs {
+        visibility: hidden;
+    }
+
+    #left-sidebar-modal {
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        width: auto;
+        overflow: hidden;
+        border-radius: var(--diwan-panel-radius);
+        background-color: var(--color-diwan-panel);
+    }
+
+    .left-sidebar-modal-close-area {
+        flex: 0 0 auto;
+        height: auto;
+        margin: 0;
+        padding: 1em 1.25em 0.5em 1em;
+        font-weight: 500;
+        letter-spacing: 0;
+    }
+
+    .left-sidebar-modal-back {
+        gap: 0.375em;
+    }
+
+    #left-sidebar-modal-content {
+        flex: 1 1 0;
+        min-height: 0;
+        padding: 0 0 0 0.5em;
+        border-radius: 0;
+        background-color: transparent;
+    }
+
+    /* The drawer continues behind the header. */
+    @media (width < $md_min) {
+        #left-sidebar-modal {
+            top: var(--navbar-fixed-height);
+            border-radius: 0;
+        }
+    }
+}
+
+/* Menus, dialogs and small controls */
+
+.message_content .widget-content {
+    .poll-question,
+    .poll-option,
+    .todo-task-list-title,
+    .add-task,
+    .add-desc {
+        padding-inline: 0.75em;
+        border-radius: 1em;
+    }
+}
+
+.unread_count:not(.hide, :empty) {
+    box-sizing: border-box;
+    min-width: 1.6em;
+    padding-inline: 0.4em;
+    border-radius: 1em;
+    text-align: center;
+}
+
+#left-sidebar-search .input-element,
+#left-sidebar-modal .input-element,
+#userlist-header .input-element {
+    border-radius: 1.5em;
+}
+
+.tippy-box:is(
+    [data-theme~="popover-menu"],
+    [data-theme~="light-border"],
+    [data-theme~="dropdown-widget"]
+),
+.popover-menu,
+.typeahead.dropdown-menu {
+    border-radius: 1em;
+    overflow: hidden;
+}
+
+.modal__container,
+.overlay-content,
+#settings_page,
+#subscription_overlay .overlay-container,
+#groups_overlay .overlay-container {
+    border-radius: var(--diwan-panel-radius);
+    overflow: hidden;
+}
+
+.action-button,
+.modal__button,
+.message_edit_save,
+.message_edit_cancel,
+.message_edit_close {
+    border-radius: 2em;
+}
+
+/* Settings, with the same rounded rows as the rest of the app */
+
+#settings_page {
+    .sidebar .sidebar-list {
+        padding: 0.5em;
+    }
+
+    .sidebar .sidebar-item {
+        margin-bottom: 0.125em;
+        border: none;
+        border-radius: 1em;
+
+        &:hover {
+            background-color: color-mix(
+                in srgb,
+                var(--color-diwan-feed) 60%,
+                transparent
+            );
+        }
+
+        &.active {
+            font-weight: 500;
+            background-color: var(--color-diwan-feed);
+        }
+
+        .sidebar-item-icon {
+            font-size: 1.2em;
+            color: var(--color-diwan-rail-icon);
+        }
+
+        &.active .sidebar-item-icon {
+            color: var(--color-diwan-ink);
+        }
+
+        &:focus-visible {
+            border-radius: 1em;
+        }
+    }
+}
+
+.tab-switcher .ind-tab {
+    &.first {
+        border-radius: 1em 0 0 1em;
+    }
+
+    &.last {
+        border-radius: 0 1em 1em 0;
+    }
+}
+
+.settings_select,
+.settings_text_input,
+.dropdown-widget-button,
+.modal_select,
+.modal_text_input {
+    border-radius: 0.75em;
+}

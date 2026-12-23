@@ -15,7 +15,9 @@
 body {
     margin: 0;
     background-color: hsl(0deg 0% 98%);
-    font-family: "Source Sans 3 VF", sans-serif;
+    font-family:
+        "Urbanist Variable", "IBM Plex Sans Arabic", "Source Sans 3 VF",
+        sans-serif;
     line-height: 150%;
     height: 100%;
     font-weight: 300;
@@ -86,7 +88,7 @@ html {
     }
 
     .logo {
-        .brand-logo path {
+        .brand-logo path:not(.brand-logo-accent) {
             fill: hsl(223deg 6% 35%);
         }
 
@@ -1033,7 +1035,9 @@ input#terminal:checked ~ #tab-terminal {
     padding: 20px 10px 50px;
     height: 100%;
     background-color: hsl(163deg 42% 85%);
-    font-family: "Source Sans 3 VF", sans-serif;
+    font-family:
+        "Urbanist Variable", "IBM Plex Sans Arabic", "Source Sans 3 VF",
+        sans-serif;
 }
 
 .error_page img {

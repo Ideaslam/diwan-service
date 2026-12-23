@@ -29,6 +29,7 @@ from typing_extensions import TypedDict, override
 
 from zerver.actions.video_calls import do_set_video_call_provider_token
 from zerver.decorator import zulip_login_required
+from zerver.lib.branding import apply_product_name
 from zerver.lib.cache import (
     cache_with_key,
     flush_zoom_server_access_token_cache,
@@ -807,7 +808,9 @@ def make_constructor_groups_video_call(
 
     check_realm_video_chat_provider(user_profile.realm, "constructor_groups")
     service = ConstructorGroupsService()
-    room_name = _("{full_name}'s Zulip room").format(full_name=user_profile.full_name)
+    room_name = apply_product_name(_("{full_name}'s Zulip room")).format(
+        full_name=user_profile.full_name
+    )
 
     room_data = service.get_or_create_default_room(
         creator_email=user_profile.delivery_email,

@@ -1,0 +1,29 @@
+{{#each conversations}}
+    <li class="conversation-list-item">
+        <a class="conversation-row auto-hide-left-sidebar-overlay{{#if is_active}} active-conversation{{/if}}{{#if has_unreads}} has-unreads{{/if}}" href="{{url}}" data-conversation-key="{{key}}" draggable="false"{{#if is_active}} aria-current="page"{{/if}}>
+            <span class="conversation-picture{{#if is_group}} conversation-picture-group{{/if}}">
+                {{#each avatar_urls}}
+                    <img class="conversation-avatar no-drag" src="{{this}}" alt="" loading="lazy" />
+                {{/each}}
+                {{#if user_circle_class}}
+                    <span class="conversation-presence zulip-icon zulip-icon-{{user_circle_class}} {{user_circle_class}}" aria-hidden="true"></span>
+                {{else if channel_name}}
+                    <span class="conversation-channel-badge" style="background-color: {{channel_color}};" aria-hidden="true"><i class="zulip-icon zulip-icon-hashtag"></i></span>
+                {{/if}}
+            </span>
+            <span class="conversation-title-line">
+                <span class="conversation-title{{#if is_empty_topic}} empty-topic-display{{/if}}" dir="auto">{{title}}</span>
+                {{#if channel_name}}
+                    <span class="conversation-channel-name" dir="auto">#{{channel_name}}</span>
+                {{/if}}
+            </span>
+            <span class="conversation-time">{{time}}</span>
+            <span class="conversation-preview{{#if is_typing}} conversation-typing{{/if}}" dir="auto">{{preview}}</span>
+            {{#if has_unreads}}
+                <span class="conversation-unread-count" aria-label="{{t '{unread_count} unread messages' }}">{{unread_count}}</span>
+            {{/if}}
+        </a>
+    </li>
+{{else}}
+    <li class="conversation-list-empty">{{t "Your conversations will appear here." }}</li>
+{{/each}}

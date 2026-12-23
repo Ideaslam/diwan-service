@@ -375,9 +375,6 @@
     /* Left sidebar modal */
     /* Close area height chosen by playing around with different heights and this one felt best. */
     --left-sidebar-modal-close-area-height: 1.9em;
-    --left-sidebar-modal-close-area-padding-top: calc(
-        1.9em + var(--header-padding-bottom)
-    );
 
     /* We base sidebar row heights on their line heights.
        Prominent rows include things like headers (e.g., VIEWS)
@@ -939,8 +936,8 @@
         hsl(240deg 25% 35%)
     );
     --color-background-navigation-item-hover: light-dark(
-        hsl(240deg 100% 50% / 7%),
-        hsl(240deg 100% 75% / 20%)
+        hsl(155deg 60% 27% / 10%),
+        hsl(155deg 45% 60% / 20%)
     );
     --color-background-sidebar-action-heading-hover: var(
         --color-background-navigation-item-hover
@@ -967,8 +964,8 @@
         hsl(240deg 19% 24%)
     );
     --color-left-sidebar-outer-box-shadow-hover: light-dark(
-        hsl(240deg 100% 50% / 7%),
-        hsl(240deg 100% 75% / 20%)
+        hsl(155deg 60% 27% / 10%),
+        hsl(155deg 45% 60% / 20%)
     );
     --color-unread-marker: hsl(217deg 64% 59%);
     --color-masked-unread-marker: light-dark(
@@ -998,8 +995,8 @@
         hsl(240deg 100% 90%)
     );
     --background-color-modal-selectable-icon-hover: light-dark(
-        hsl(240deg 100% 50% / 7%),
-        hsl(240deg 100% 75% / 20%)
+        hsl(155deg 60% 27% / 10%),
+        hsl(155deg 45% 60% / 20%)
     );
     --background-color-readonly-modal-input: light-dark(
         hsl(240deg 7% 93%),
@@ -1218,7 +1215,9 @@
         hsl(0deg 0% 0%),
         hsl(0deg 0% 100%)
     );
-    --color-background-animated-button-hover: hsl(240deg 96% 68%);
+    --color-diwan-button: hsl(155deg 60% 27%);
+    --color-diwan-button-hover: hsl(155deg 62% 22%);
+    --color-background-animated-button-hover: var(--color-diwan-button);
     --color-text-danger: light-dark(hsl(359deg 93% 39%), hsl(7deg 100% 74%));
     --color-invalid-input-border: light-dark(
         hsl(3deg 57% 33%),

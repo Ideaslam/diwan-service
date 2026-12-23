@@ -28,6 +28,7 @@ from zerver.actions.users import (
     send_update_events_for_anonymous_group_settings,
 )
 from zerver.lib.avatar import generate_and_upload_jdenticon_avatar
+from zerver.lib.branding import apply_product_name
 from zerver.lib.create_user import create_user
 from zerver.lib.default_streams import get_slim_realm_default_streams
 from zerver.lib.email_notifications import enqueue_welcome_emails, send_account_registered_email
@@ -322,7 +323,7 @@ def process_new_human_user(
             internal_send_private_message(
                 get_system_bot(settings.NOTIFICATION_BOT, prereg_user.referred_by.realm_id),
                 prereg_user.referred_by,
-                _("{user} accepted your invitation to join Zulip!").format(
+                apply_product_name(_("{user} accepted your invitation to join Zulip!")).format(
                     user=silent_mention_syntax_for_user(user_profile)
                 ),
             )

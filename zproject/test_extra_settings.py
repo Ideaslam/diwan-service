@@ -23,6 +23,10 @@ PUPPETEER_TESTS = "PUPPETEER_TESTS" in os.environ
 
 FAKE_EMAIL_DOMAIN = "zulip.testserver"
 
+# Upstream tests assert on strings containing the upstream product name.
+PRODUCT_NAME = "Zulip"
+PRODUCT_NAME_ARABIC = "Zulip"
+
 # Clear out the REALM_HOSTS set in dev_settings.py
 REALM_HOSTS: dict[str, str] = {}
 

@@ -1,0 +1,74 @@
+/* Look of the Diwan brand on login, registration and error pages, applied
+   over the other portico styles. */
+:root {
+    --color-link: hsl(155deg 59% 28%);
+    --color-link-hover: hsl(155deg 59% 20%);
+    --color-link-portico-auth: hsl(155deg 59% 28%);
+    --color-link-portico-auth-hover: hsl(155deg 59% 20%);
+    --color-link-underline: hsl(155deg 59% 28% / 30%);
+    --color-link-underline-hover: hsl(155deg 59% 20%);
+    --color-action-button: hsl(154deg 21% 6%);
+    --color-action-button-hover: hsl(154deg 14% 20%);
+    --color-action-button-active: hsl(154deg 14% 14%);
+    --color-action-button-subtle-hover: hsl(150deg 22% 95%);
+    --color-action-button-subtle-active: hsl(150deg 20% 91%);
+    --color-background-modal-confirm-button: hsl(154deg 21% 6%);
+    --color-background-modal-confirm-button-hover: hsl(154deg 14% 20%);
+    --color-background-modal-confirm-button-active: hsl(154deg 14% 14%);
+}
+
+.portico-container:not(.help) {
+    min-height: 100vh;
+    background:
+        url("../../../static/images/najdi-pattern.svg") repeat-x left bottom /
+            168px 72px,
+        linear-gradient(
+            135deg,
+            hsl(145deg 37% 90%),
+            hsl(148deg 33% 95%) 45%,
+            hsl(32deg 68% 95%)
+        );
+    background-attachment: fixed;
+
+    .portico-header {
+        background-color: transparent;
+        box-shadow: none;
+    }
+
+    .white-box {
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 12px 40px hsl(154deg 21% 6% / 7%);
+    }
+}
+
+.new-style {
+    .get-started {
+        color: hsl(154deg 21% 6%);
+        font-weight: 500;
+    }
+
+    & button {
+        border-radius: 24px;
+        font-weight: 500;
+
+        &:active,
+        &.anonymous-access-button:active {
+            clip-path: inset(0 round 24px);
+        }
+
+        &:focus-visible {
+            outline-color: hsl(150deg 40% 60%);
+        }
+    }
+
+    .input-box input[type="text"],
+    .input-box input[type="email"],
+    .input-box input[type="password"],
+    .input-box input[type="number"],
+    .input-box input[type="url"],
+    .input-box textarea,
+    .input-box select {
+        border-radius: 12px;
+    }
+}

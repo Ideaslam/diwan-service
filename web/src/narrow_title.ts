@@ -3,7 +3,7 @@ import assert from "minimalistic-assert";
 import {electron_bridge} from "./electron_bridge.ts";
 import * as favicon from "./favicon.ts";
 import type {Filter} from "./filter.ts";
-import {$t} from "./i18n.ts";
+import {$t, product_name} from "./i18n.ts";
 import * as inbox_util from "./inbox_util.ts";
 import * as people from "./people.ts";
 import * as recent_view_util from "./recent_view_util.ts";
@@ -75,7 +75,7 @@ export function redraw_title(): void {
         " - " +
         realm.realm_name +
         " - " +
-        "Zulip";
+        product_name;
 
     document.title = new_title;
 }

@@ -12,12 +12,48 @@ import _ from "lodash";
 
 import {page_params} from "./base_page_params.ts";
 
+// Sync this with zerver.lib.branding.
+const UPSTREAM_PRODUCT_NAME = "Zulip";
+const upstream_product_name_regex = /\bZulip\b|زوليب/g;
+const arabic_letter_regex = /[\u{620}-\u{64A}]/u;
+
+const {product_name: latin_product_name, product_name_arabic: arabic_product_name} = page_params;
+
+// The product name to show on its own in the user's language.
+export const product_name =
+    page_params.request_language === "ar" ? arabic_product_name : latin_product_name;
+
+// Source strings and translation catalogs keep the upstream name, so we
+// substitute the product name in messages before any variables are
+// formatted into them. This never rewrites names chosen by users.
+function apply_product_name(message: string): string {
+    // Decide by script rather than by language, since strings that have
+    // not been translated yet are displayed in English.
+    const name = arabic_letter_regex.test(message) ? arabic_product_name : latin_product_name;
+    return message.replaceAll(upstream_product_name_regex, () => name);
+}
+
+function get_translation_data(): Record<string, string> {
+    if (!("translation_data" in page_params)) {
+        return {};
+    }
+    if (latin_product_name === UPSTREAM_PRODUCT_NAME) {
+        return page_params.translation_data;
+    }
+    return Object.fromEntries(
+        Object.entries(page_params.translation_data).map(([id, message]) => [
+            id,
+            apply_product_name(message),
+        ]),
+    );
+}
+
 const cache = createIntlCache();
 export const intl = createIntl(
     {
         locale: page_params.request_language,
         defaultLocale: "en",
-        messages: "translation_data" in page_params ? page_params.translation_data : {},
+        messages: get_translation_data(),
         /* istanbul ignore next */
         onError(error) {
             // Ignore complaints about untranslated strings that were
@@ -30,12 +66,29 @@ export const intl = createIntl(
     cache,
 );
 
+export function format_message(
+    descriptor: MessageDescriptor,
+    values?: Record<string, PrimitiveType | FormatXMLElementFn<string, string>>,
+    opts?: IntlMessageFormatOptions,
+): string {
+    if (
+        latin_product_name !== UPSTREAM_PRODUCT_NAME &&
+        typeof descriptor.defaultMessage === "string"
+    ) {
+        descriptor = {
+            ...descriptor,
+            defaultMessage: apply_product_name(descriptor.defaultMessage),
+        };
+    }
+    return intl.formatMessage(descriptor, values, opts);
+}
+
 export function $t(
     descriptor: MessageDescriptor,
     values?: Record<string, PrimitiveType | FormatXMLElementFn<string, string>>,
     opts?: IntlMessageFormatOptions,
 ): string {
-    return intl.formatMessage(descriptor, values, opts);
+    return format_message(descriptor, values, opts);
 }
 
 export const default_html_elements = Object.fromEntries(
@@ -49,7 +102,7 @@ export function $t_html(
     descriptor: MessageDescriptor,
     values?: Record<string, PrimitiveType | FormatXMLElementFn<string, string>>,
 ): string {
-    return intl.formatMessage(descriptor, {
+    return format_message(descriptor, {
         ...default_html_elements,
         ...Object.fromEntries(
             Object.entries(values ?? {}).map(([key, value]) => [

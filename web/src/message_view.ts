@@ -423,6 +423,7 @@ export function try_rendering_locally_for_same_narrow(
     }
 
     message_lists.current.data.filter = filter;
+    message_lists.update_conversation_classes();
     if (
         filter.should_hide_channel_name_in_recipient_row() !==
         current_filter.should_hide_channel_name_in_recipient_row()

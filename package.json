@@ -8,6 +8,8 @@
     "@babel/preset-typescript": "^8.0.1",
     "@date-fns/tz": "^1.4.1",
     "@fontsource-variable/open-sans": "^5.0.9",
+    "@fontsource-variable/urbanist": "^5.3.1",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
     "@formatjs/intl": "^6.1.2",
     "@gfx/zopfli": "^1.0.15",
     "@koa/bodyparser": "^6.0.0",

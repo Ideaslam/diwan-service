@@ -62,6 +62,26 @@ export function update_current_message_list(msg_list: MessageList | undefined): 
     } else {
         $(".focused-message-list").removeClass("is-conversation-view");
     }
+
+    update_conversation_classes();
+}
+
+export function update_conversation_classes(): void {
+    const filter = current?.data.filter;
+    // In `near` views, the search bar covers the chat header, so the
+    // recipient bars need to name the conversation.
+    $(".focused-message-list").toggleClass(
+        "conversation-named-in-header",
+        filter !== undefined &&
+            filter.is_conversation_view() &&
+            !filter.is_conversation_view_with_near(),
+    );
+
+    const dm_term = filter?.terms_with_operator("dm")[0];
+    $(".focused-message-list").toggleClass(
+        "is-one-on-one-conversation",
+        dm_term !== undefined && dm_term.operand.length === 1,
+    );
 }
 
 export function all_rendered_message_lists(): MessageList[] {

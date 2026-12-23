@@ -10,6 +10,7 @@ import render_drafts_list from "../templates/drafts_list.hbs";
 import * as browser_history from "./browser_history.ts";
 import * as channel from "./channel.ts";
 import * as compose_actions from "./compose_actions.ts";
+import * as compose_ui from "./compose_ui.ts";
 import {show_copied_confirmation} from "./copied_tooltip.ts";
 import type {FormattedDraft, LocalStorageDraft} from "./drafts.ts";
 import * as drafts from "./drafts.ts";
@@ -117,6 +118,7 @@ function restore_draft(draft_id: string): void {
     }
 
     overlays.close_overlay("drafts");
+    compose_ui.exit_preview_mode($("#compose"));
     compose_actions.start({
         ...compose_args,
         message_type: compose_args.type,

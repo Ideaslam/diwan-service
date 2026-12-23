@@ -388,6 +388,12 @@ export function is_message_view_header_channel_button(
     );
 }
 
+// The icon inside the button is hidden in views where the header shows
+// a larger icon next to it.
+function get_visible_navbar_icon(reference: HTMLElement): HTMLElement | undefined {
+    return [...$(reference).find(".navbar-icon")].find((icon) => icon.getClientRects().length > 0);
+}
+
 export function get_message_view_header_tippy_options(
     reference: tippy.ReferenceElement & HTMLElement,
 ): Partial<tippy.Props> {
@@ -400,9 +406,10 @@ export function get_message_view_header_tippy_options(
         // navbar, not the whole button, which includes the channel name.
         getReferenceClientRect() {
             const reference_rect = reference.getBoundingClientRect();
-            const navbar_icon_rect = util
-                .the($(reference).find(".navbar-icon"))
-                .getBoundingClientRect();
+            const navbar_icon_rect = get_visible_navbar_icon(reference)?.getBoundingClientRect();
+            if (navbar_icon_rect === undefined) {
+                return reference_rect;
+            }
             return new DOMRect(
                 navbar_icon_rect.left,
                 reference_rect.top,
@@ -414,6 +421,9 @@ export function get_message_view_header_tippy_options(
         // measure their positions, since the popover's padding scales
         // with the font size, but the spacing in the navbar doesn't.
         offset({reference: navbar_icon_rect}) {
+            if (get_visible_navbar_icon(reference) === undefined) {
+                return NAVBAR_POPOVER_OFFSET;
+            }
             const popper = reference._tippy!.popper;
             const popover_icon = [...$(popper).find(".popover-menu-icon")].find(
                 (icon) => icon.getClientRects().length,

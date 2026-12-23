@@ -3,6 +3,7 @@ from collections.abc import Mapping, Sequence
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext as _
 
+from zerver.lib.branding import apply_product_name
 from zerver.lib.exceptions import JsonableError
 from zerver.lib.users import has_inaccessible_users
 from zerver.models import DirectMessageGroup, Recipient, UserProfile
@@ -78,7 +79,9 @@ def validate_recipient_user_profiles(
             and not allow_deactivated
         ) or user_profile.realm.deactivated:
             raise ValidationError(
-                _("'{email}' is no longer using Zulip.").format(email=user_profile.email)
+                apply_product_name(_("'{email}' is no longer using Zulip.")).format(
+                    email=user_profile.email
+                )
             )
         recipient_profiles_map[user_profile.id] = user_profile
         if not is_cross_realm_bot_email(user_profile.email):

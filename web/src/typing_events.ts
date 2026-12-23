@@ -4,6 +4,7 @@ import assert from "minimalistic-assert";
 import render_editing_notifications from "../templates/editing_notifications.hbs";
 import render_typing_notifications from "../templates/typing_notifications.hbs";
 
+import * as conversation_list from "./conversation_list.ts";
 import * as message_lists from "./message_lists.ts";
 import * as narrow_state from "./narrow_state.ts";
 import * as people from "./people.ts";
@@ -60,6 +61,7 @@ function get_users_typing_for_narrow(): number[] {
 }
 
 export function render_notifications_for_narrow(): void {
+    conversation_list.schedule_update();
     const user_ids = get_users_typing_for_narrow();
     const users_typing = user_ids
         .map((user_id) => people.get_user_by_id_assert_valid(user_id))

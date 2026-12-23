@@ -9,6 +9,8 @@ exports.reset = () => {
             delete exports.page_params[field];
         }
     }
+    exports.page_params.product_name = "Zulip";
+    exports.page_params.product_name_arabic = "Zulip";
     exports.page_params.request_language = "en";
     exports.page_params.translation_data = new Proxy(
         {},

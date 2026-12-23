@@ -40,6 +40,7 @@ import * as compose_tooltips from "./compose_tooltips.ts";
 import * as compose_validate from "./compose_validate.ts";
 import * as composebox_typeahead from "./composebox_typeahead.ts";
 import * as condense from "./condense.ts";
+import * as conversation_list from "./conversation_list.ts";
 import * as copy_messages from "./copy_messages.ts";
 import * as desktop_integration from "./desktop_integration.ts";
 import * as desktop_notifications from "./desktop_notifications.ts";
@@ -658,6 +659,7 @@ export async function initialize_everything(state_data) {
     overlays.initialize();
     invite.initialize();
     message_view_header.initialize();
+    conversation_list.initialize({on_update: message_view_header.update_status});
     server_events_state.initialize({
         ...state_data.server_events_state,
         assert_get_events_running: server_events.assert_get_events_running,

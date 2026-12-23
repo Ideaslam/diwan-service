@@ -7,20 +7,11 @@
         src: url({{{favicon_font_url_html}}}) format('truetype');
         }
     </style>
-    <linearGradient id="a" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#50adff" />
-        <stop offset="1" stop-color="#7877fc" />
-    </linearGradient>
-    <path d="M688.52 150.67c0 33.91-15.23 64.04-38.44 82.31L424.79 434.17c-4.18 3.59-9.62-2.19-6.61-7.03l82.64-165.46c2.31-4.63-.69-10.33-5.44-10.33H174.86c-49.64 0-90.26-45.31-90.26-100.68 0-55.37 40.62-100.68 90.26-100.68h423.39c49.65 0 90.27 45.31 90.27 100.68zM174.86 723.13h423.39c49.64 0 90.26-45.31 90.26-100.68 0-55.37-40.62-100.68-90.26-100.68H277.73c-4.75 0-7.76-5.7-5.44-10.33l82.64-165.46c3.01-4.83-2.42-10.62-6.61-7.03L123.04 540.14c-23.21 18.27-38.44 48.4-38.44 82.31 0 55.37 40.62 100.68 90.26 100.68z" fill="url(#a)" transform="translate(8 8) scale(0.023769201057729446) translate(-386.56 -386.56)" />
-    <text x="15" y="15" text-anchor="end"
-      font-family="'Source Sans 3'" font-weight="bold" letter-spacing="-0.5"
-      fill="white" stroke="white" stroke-width="2" stroke-linejoin="round" opacity=".5"
-      {{#if count_long}}font-size="9" textLength="14" lengthAdjust="spacingAndGlyphs"{{else}}font-size="11"{{/if}}>
-        {{count}}
-    </text>
-    <text x="15" y="15" text-anchor="end"
-      font-family="'Source Sans 3'" font-weight="bold" letter-spacing="-0.5"
-      {{#if count_long}}font-size="9" textLength="14" lengthAdjust="spacingAndGlyphs"{{else}}font-size="11"{{/if}}>
+    <g transform="scale(0.03125)"><rect width="512" height="512" rx="112.64" fill="#0D1411"/><path fill="#FFFFFF" d="M141.41 61.44H370.59C412.78 61.44 446.98 95.64 446.98 137.83V309.71C446.98 351.9 412.78 386.1 370.59 386.1H191.5L114.92 448.93Q112.94 450.56 110.38 450.56Q103.22 450.56 103.22 443.4V375.88C80.38 362.68 65.02 337.99 65.02 309.71V137.83C65.02 95.64 99.22 61.44 141.41 61.44ZM324.31 234.58Q323.33 232.84 321.58 231.85Q318.46 230.1 316.02 230.78Q313.58 231.46 311.83 234.58L268.86 310.98Q267.94 312.61 267.94 314.49Q267.94 321.65 275.1 321.65H361.04Q362.91 321.65 364.55 320.73Q370.79 317.22 367.28 310.98ZM200.17 234.58Q199.19 232.84 197.44 231.85Q194.32 230.1 191.88 230.78Q189.45 231.46 187.69 234.58L144.72 310.98Q143.8 312.61 143.8 314.49Q143.8 321.65 150.96 321.65H236.9Q238.78 321.65 240.41 320.73Q243.53 318.97 244.22 316.54Q244.9 314.1 243.14 310.98Z"/><path fill="#1F7A54" d="M262.24 115.22 305.21 191.61Q306.97 194.74 306.29 197.17Q305.6 199.61 302.48 201.37Q300.85 202.29 298.97 202.29H213.03Q205.87 202.29 205.87 195.13Q205.87 193.25 206.79 191.61L249.76 115.22Q251.51 112.1 253.95 111.42Q256.39 110.74 259.51 112.49Q261.26 113.47 262.24 115.22Z"/></g>
+    <rect x="{{#if count_long}}0{{else}}5{{/if}}" y="6" width="{{#if count_long}}16{{else}}11{{/if}}" height="10" rx="3" fill="#f2a31b" />
+    <text x="{{#if count_long}}8{{else}}10.5{{/if}}" y="14.4" text-anchor="middle"
+      font-family="'Source Sans 3'" font-weight="bold" letter-spacing="-0.5" fill="#0d1411"
+      {{#if count_long}}font-size="9" textLength="14" lengthAdjust="spacingAndGlyphs"{{else}}font-size="10"{{/if}}>
         {{count}}
     </text>
     {{#if have_pm}}

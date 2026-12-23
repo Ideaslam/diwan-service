@@ -166,6 +166,11 @@ SENTRY_FRONTEND_DSN: str | None = get_config("sentry", "frontend_project_dsn", N
 SENTRY_FRONTEND_SAMPLE_RATE: float = 1.0
 SENTRY_FRONTEND_TRACE_RATE: float = 0.1
 
+# The product name shown to users in place of the upstream name, and the
+# form of it used within Arabic text.
+PRODUCT_NAME = "Diwan"
+PRODUCT_NAME_ARABIC = "ديوان"
+
 # File uploads and avatars
 # TODO: Rename MAX_FILE_UPLOAD_SIZE to have unit in name.
 DEFAULT_AVATAR_URI: str | None = None

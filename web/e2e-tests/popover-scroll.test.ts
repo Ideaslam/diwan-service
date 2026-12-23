@@ -55,6 +55,8 @@ async function test_left_sidebar_view_menu(page: Page): Promise<void> {
 
 async function test_message_edit_typeahead(page: Page): Promise<void> {
     await page.click("#left-sidebar-navigation-list .top_left_all_messages");
+    // Scroll back down, so that the compose box doesn't cover the last message.
+    await page.keyboard.press("End");
     const message = (await page.$$(".message-list .message_row")).at(-1);
     assert.ok(message !== undefined);
     await message.hover();

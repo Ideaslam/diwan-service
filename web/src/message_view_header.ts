@@ -5,6 +5,7 @@ import type * as tippy from "tippy.js";
 import render_message_view_header from "../templates/message_view_header.hbs";
 import render_user_names_with_loading_state from "../templates/user_names_with_loading_state.hbs";
 
+import * as buddy_data from "./buddy_data.ts";
 import {Filter} from "./filter.ts";
 import * as hash_util from "./hash_util.ts";
 import {$t} from "./i18n.ts";
@@ -19,6 +20,13 @@ import * as search from "./search.ts";
 import {current_user} from "./state_data.ts";
 import * as stream_data from "./stream_data.ts";
 import type {StreamSubscription} from "./sub_store.ts";
+import * as util from "./util.ts";
+
+type ConversationLink = {
+    url: string;
+    label: string;
+    icon: string;
+};
 
 type MessageViewHeaderContext = {
     title?: string | undefined;
@@ -29,6 +37,13 @@ type MessageViewHeaderContext = {
     is_admin?: boolean;
     stream?: StreamSubscription;
     stream_settings_link?: string;
+    avatar_urls?: string[];
+    is_group?: boolean;
+    has_status?: boolean;
+    topic_display_name?: string;
+    is_empty_string_topic?: boolean;
+    has_conversation_links?: boolean;
+    conversation_links?: ConversationLink[];
 } & (
     | {
           zulip_icon: string;
@@ -54,6 +69,114 @@ function get_dm_title_html(filter: Filter): string {
         ),
         use_long_list_style: true,
     });
+}
+
+// Links to the images, files and starred messages of the conversation
+// in view.
+function get_conversation_links(filter: Filter): ConversationLink[] {
+    if (!filter.is_conversation_view()) {
+        return [];
+    }
+    const terms = filter
+        .terms()
+        .filter((term) => ["channel", "topic", "dm"].includes(term.operator));
+    const links = [
+        {
+            url: hash_util.search_terms_to_hash([...terms, {operator: "has", operand: "image"}]),
+            label: $t({defaultMessage: "Images in this conversation"}),
+            icon: "mobile-image",
+        },
+        {
+            url: hash_util.search_terms_to_hash([
+                ...terms,
+                {operator: "has", operand: "attachment"},
+            ]),
+            label: $t({defaultMessage: "Files in this conversation"}),
+            icon: "attachment",
+        },
+    ];
+    if (page_params.is_spectator) {
+        return links;
+    }
+    return [
+        {
+            url: hash_util.search_terms_to_hash([...terms, {operator: "is", operand: "starred"}]),
+            label: $t({defaultMessage: "Starred messages in this conversation"}),
+            icon: "star",
+        },
+        ...links,
+    ];
+}
+
+function get_dm_recipient_ids(filter: Filter): number[] {
+    return filter.terms_with_operator("dm")[0]?.operand ?? [];
+}
+
+function get_picture_context(
+    filter: Filter,
+): Pick<MessageViewHeaderContext, "avatar_urls" | "is_group" | "has_status"> {
+    const user_ids = get_dm_recipient_ids(filter);
+    if (user_ids.length === 0 || !people.is_valid_user_ids(user_ids)) {
+        return {};
+    }
+    return {
+        avatar_urls: user_ids
+            .slice(0, 2)
+            .map((user_id) => people.small_avatar_url_for_user_id(user_id)),
+        is_group: user_ids.length > 1,
+        has_status: true,
+    };
+}
+
+function get_topic_context(
+    filter: Filter,
+): Pick<MessageViewHeaderContext, "topic_display_name" | "is_empty_string_topic"> {
+    const topic = filter.terms_with_operator("topic")[0]?.operand;
+    if (topic === undefined) {
+        return {};
+    }
+    return {
+        topic_display_name: util.get_final_topic_display_name(topic),
+        is_empty_string_topic: topic === "",
+    };
+}
+
+export function update_status(): void {
+    const $status = $("#message_view_header .chat-header-status");
+    const filter = narrow_state.filter();
+    if ($status.length === 0 || filter === undefined) {
+        return;
+    }
+    const user_ids = get_dm_recipient_ids(filter);
+    if (user_ids.length !== 1) {
+        $status.text(
+            $t(
+                {defaultMessage: "{count, plural, one {# person} other {# people}}"},
+                {count: user_ids.length + 1},
+            ),
+        );
+        return;
+    }
+    const user_id = user_ids[0]!;
+    const person = people.maybe_get_user_by_id(user_id, true);
+    if (person === undefined) {
+        return;
+    }
+    if (person.is_bot) {
+        $status.text($t({defaultMessage: "Bot"}));
+        return;
+    }
+    const is_deactivated = !people.is_active_user_or_system_bot(user_id);
+    const circle_class = buddy_data.get_user_circle_class(user_id, is_deactivated);
+    $status
+        .text(
+            is_deactivated
+                ? $t({defaultMessage: "This user has been deactivated"})
+                : buddy_data.user_last_seen_time_status(user_id, () => {
+                      // The status stays empty until the data is known.
+                  }),
+        )
+        .attr("data-presence", circle_class);
 }
 
 function get_message_view_header_context(filter: Filter | undefined): MessageViewHeaderContext {
@@ -111,11 +234,18 @@ function get_message_view_header_context(filter: Filter | undefined): MessageVie
     const description = filter.get_description()?.description;
     const link = filter.get_description()?.link;
     assert(title !== undefined);
-    const context = filter.add_icon_data({
-        title,
-        description,
-        link,
-    });
+    const conversation_links = get_conversation_links(filter);
+    const context = {
+        ...filter.add_icon_data({
+            title,
+            description,
+            link,
+        }),
+        ...get_picture_context(filter),
+        ...get_topic_context(filter),
+        has_conversation_links: conversation_links.length > 0,
+        conversation_links,
+    };
 
     if (dm_narrow_has_loading_full_name(filter)) {
         return {
@@ -179,6 +309,7 @@ function append_and_display_title_area(context: MessageViewHeaderContext): void 
         // Update syntax like stream names, emojis, mentions, timestamps.
         rendered_markdown.update_elements($content);
     }
+    update_status();
 }
 
 function build_message_view_header(filter: Filter | undefined): void {

@@ -2522,100 +2522,10 @@ li.topic-list-item {
     }
 }
 
-/* Show the DM header when zoomed into topics, visible behind
-   the back button area */
-#left-sidebar.zoom-in-topics #direct-messages-section-header {
-    visibility: visible;
-}
-
 #left-sidebar-modal {
     /* Hidden instead of display: none so that we scroll to the
        correct height more easily as it becomes visible again */
     visibility: hidden;
-}
-
-/* The two modals have different top paddings */
-#left-sidebar.zoom-in-conversations #left-sidebar-modal,
-#left-sidebar.direct-messages-hidden-by-filters #left-sidebar-modal,
-.spectator-view #left-sidebar-modal {
-    .left-sidebar-modal-close-area {
-        padding-top: var(--left-sidebar-modal-close-area-padding-top);
-    }
-
-    #left-sidebar-modal-content {
-        height: calc(
-            100dvh - var(--navbar-fixed-height) -
-                var(--left-sidebar-modal-close-area-padding-top) -
-                var(--left-sidebar-modal-close-area-height)
-        );
-        box-shadow:
-            0 -0.2em 0.75em 0 var(--color-left-sidebar-inner-box-shadow),
-            0 -2.5em 1em 0 var(--color-left-sidebar-middle-box-shadow),
-            0 -4em 1em 0 var(--color-left-sidebar-outer-box-shadow);
-    }
-
-    .left-sidebar-modal-close-area:focus-visible + #left-sidebar-modal-content {
-        box-shadow:
-            0 -0.2em 0.75em 0 var(--color-left-sidebar-inner-box-shadow),
-            0 -2.5em 1em 0 var(--color-left-sidebar-middle-box-shadow-hover),
-            0 -4em 1em 0 var(--color-left-sidebar-outer-box-shadow-hover);
-    }
-
-    /* Don't show hover style on touch screens */
-    @media (hover: hover) and (pointer: fine) {
-        .left-sidebar-modal-close-area:hover + #left-sidebar-modal-content {
-            box-shadow:
-                0 -0.2em 0.75em 0 var(--color-left-sidebar-inner-box-shadow),
-                0 -2.5em 1em 0 var(--color-left-sidebar-middle-box-shadow-hover),
-                0 -4em 1em 0 var(--color-left-sidebar-outer-box-shadow-hover);
-        }
-    }
-}
-
-/* The topic menu leaves space to see the DM section (if it's visible) by
-   padding the sidebar row height to the close section's upper padding. */
-body:not(.spectator-view)
-    #left-sidebar:not(.direct-messages-hidden-by-filters).zoom-in-topics
-    #left-sidebar-modal {
-    .left-sidebar-modal-close-area {
-        /* Avoid annoying flash of gray in the close area
-           on iOS/iPadOS */
-        -webkit-tap-highlight-color: transparent;
-        padding-top: calc(
-            var(--left-sidebar-modal-close-area-padding-top) +
-                var(--line-height-sidebar-row-prominent)
-        );
-    }
-
-    #left-sidebar-modal-content {
-        height: calc(
-            100dvh - var(--navbar-fixed-height) -
-                var(--left-sidebar-modal-close-area-padding-top) -
-                var(--left-sidebar-modal-close-area-height) -
-                var(--line-height-sidebar-row-prominent)
-        );
-        box-shadow:
-            0 -0.2em 0.75em 0 var(--color-left-sidebar-inner-box-shadow),
-            0 -2.5em 1em 0 var(--color-left-sidebar-middle-box-shadow),
-            0 -5.5em 1em 0 var(--color-left-sidebar-outer-box-shadow);
-    }
-
-    .left-sidebar-modal-close-area:focus-visible + #left-sidebar-modal-content {
-        box-shadow:
-            0 -0.2em 0.75em 0 var(--color-left-sidebar-inner-box-shadow),
-            0 -2.5em 1em 0 var(--color-left-sidebar-middle-box-shadow-hover),
-            0 -5.5em 1em 0 var(--color-left-sidebar-outer-box-shadow-hover);
-    }
-
-    /* Don't show hover style on touch screens */
-    @media (hover: hover) and (pointer: fine) {
-        .left-sidebar-modal-close-area:hover + #left-sidebar-modal-content {
-            box-shadow:
-                0 -0.2em 0.75em 0 var(--color-left-sidebar-inner-box-shadow),
-                0 -2.5em 1em 0 var(--color-left-sidebar-middle-box-shadow-hover),
-                0 -5.5em 1em 0 var(--color-left-sidebar-outer-box-shadow-hover);
-        }
-    }
 }
 
 @container app (width <= $cq_ml_min) {

@@ -4,7 +4,7 @@ import {z} from "zod/mini";
 
 import * as blueslip from "./blueslip.ts";
 import * as common from "./common.ts";
-import {default_html_elements, intl} from "./i18n.ts";
+import {default_html_elements, format_message} from "./i18n.ts";
 import {postprocess_content} from "./postprocess_content.ts";
 import {user_settings} from "./user_settings.ts";
 
@@ -179,7 +179,7 @@ Handlebars.registerHelper("t", function (this: Context, message: string) {
         .map((s) => s.trim())
         .join(" ");
     const descriptor = {id: message, defaultMessage: message};
-    return intl.formatMessage(
+    return format_message(
         descriptor,
         Object.fromEntries(
             Object.entries(this).flatMap(([key, value]) =>
@@ -218,7 +218,7 @@ Handlebars.registerHelper("tr", function (this: Context, options: Handlebars.Hel
         options.fn.partials !== null
             ? options.fn.partials
             : {};
-    const result = intl.formatMessage(descriptor, {
+    const result = format_message(descriptor, {
         ...default_html_elements,
         ...Object.fromEntries(
             Object.entries(partials).map(([name, value]) => [

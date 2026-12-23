@@ -2270,6 +2270,7 @@ class RealmIconTest(UploadSerializeMixin, ZulipTestCase):
 
 class RealmLogoTest(UploadSerializeMixin, ZulipTestCase):
     night = False
+    default_logo = "zulip-org-logo.svg"
 
     def test_multiple_upload_failure(self) -> None:
         """
@@ -2329,7 +2330,7 @@ class RealmLogoTest(UploadSerializeMixin, ZulipTestCase):
         is_night_str = str(self.night).lower()
         self.assertEqual(
             redirect_url,
-            f"http://testserver/static/images/logo/zulip-org-logo.svg?version=0&night={is_night_str}",
+            f"http://testserver/static/images/logo/{self.default_logo}?version=0&night={is_night_str}",
         )
 
     def test_get_settings_logo(self) -> None:
@@ -2377,7 +2378,7 @@ class RealmLogoTest(UploadSerializeMixin, ZulipTestCase):
         redirect_url = response["Location"]
         self.assertEqual(
             redirect_url,
-            f"http://testserver/static/images/logo/zulip-org-logo.svg?version=0&night={is_night_str}",
+            f"http://testserver/static/images/logo/{self.default_logo}?version=0&night={is_night_str}",
         )
 
     def test_valid_logos(self) -> None:
@@ -2481,6 +2482,7 @@ class RealmLogoTest(UploadSerializeMixin, ZulipTestCase):
 class RealmNightLogoTest(RealmLogoTest):
     # Run the same tests as for RealmLogoTest, just with dark theme enabled
     night = True
+    default_logo = "diwan-logo-on-dark.svg"
 
 
 class EmojiTest(UploadSerializeMixin, ZulipTestCase):

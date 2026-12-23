@@ -10,6 +10,7 @@ import * as blueslip from "./blueslip.ts";
 import {buddy_list} from "./buddy_list.ts";
 import * as channel from "./channel.ts";
 import * as compose_ui from "./compose_ui.ts";
+import * as conversation_list from "./conversation_list.ts";
 import {$t} from "./i18n.ts";
 import * as keydown_util from "./keydown_util.ts";
 import * as left_sidebar_navigation_area from "./left_sidebar_navigation_area.ts";
@@ -74,10 +75,9 @@ export function restore_sidebar_toggle_status(): void {
         $("body").addClass("hide-left-sidebar");
     }
 
-    if (!page_params.is_spectator && ls.get("right-sidebar")) {
-        // The right sidebar is never shown in the spectator mode;
-        // avoid processing local storage state for hiding the right
-        // sidebar.
+    if (page_params.is_spectator || ls.get("right-sidebar") !== false) {
+        // The list of users stays closed until the user opens it, and
+        // is never shown in the spectator mode.
         $("body").addClass("hide-right-sidebar");
     }
 }
@@ -968,6 +968,8 @@ export function initiate_search(): void {
     const $filter = $(".left-sidebar-search-input").expectOne();
 
     show_left_sidebar();
+    // The filter is part of the tab that lists channels.
+    conversation_list.show_tab("channels");
     $filter.trigger("focus");
 
     left_sidebar_cursor.reset();

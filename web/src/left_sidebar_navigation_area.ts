@@ -1,6 +1,7 @@
 import {$} from "jquery";
 import _ from "lodash";
 
+import * as conversation_list from "./conversation_list.ts";
 import * as drafts from "./drafts.ts";
 import type {Filter} from "./filter.ts";
 import {localstorage} from "./localstorage.ts";
@@ -95,6 +96,9 @@ export function rewire_update_dom_with_unread_counts(
 }
 
 export let select_top_left_corner_item = function (narrow_to_activate: string): void {
+    // Every change of view passes through here, so this also moves the
+    // highlight in the list of conversations.
+    conversation_list.schedule_update();
     $(".top-left-active-filter").removeClass("top-left-active-filter");
     if (narrow_to_activate !== "") {
         $(narrow_to_activate).addClass("top-left-active-filter");

@@ -15,6 +15,7 @@ from zerver.actions.message_send import (
     internal_send_private_message,
 )
 from zerver.actions.reactions import do_add_reaction
+from zerver.lib.branding import apply_product_name
 from zerver.lib.demo_organizations import get_scheduled_deletion_global_time
 from zerver.lib.emoji import get_emoji_data
 from zerver.lib.markdown.fenced_code import wrap_in_quote_block
@@ -167,7 +168,7 @@ Hello, and welcome to Zulip!👋 {inform_about_tracked_onboarding_messages_text}
         internal_prep_private_message(
             get_system_bot(settings.WELCOME_BOT, user.realm_id),
             user,
-            remove_single_newlines(content),
+            apply_product_name(remove_single_newlines(content)),
             # Note: Welcome bot doesn't trigger email/push notifications,
             # as this is intended to be seen contextually in the application.
             disable_external_notifications=True,
@@ -308,7 +309,7 @@ def send_welcome_bot_response(send_request: SendMessageRequest) -> None:
     internal_send_private_message(
         welcome_bot,
         send_request.message.sender,
-        remove_single_newlines(content),
+        apply_product_name(remove_single_newlines(content)),
         # Note: Welcome bot doesn't trigger email/push notifications,
         # as this is intended to be seen contextually in the application.
         disable_external_notifications=True,
@@ -386,7 +387,7 @@ For example, this message is in the “{topic_name}” topic in the
 and above.
 """).format(
         zulip_discussion_channel_name=channel_name_map[OnboardingMessageTypeEnum.welcome_to_zulip],
-        topic_name=_("welcome to Zulip!"),
+        topic_name=apply_product_name(_("welcome to Zulip!")),
     )
 
     content2_of_welcome_to_zulip_topic_name = _("""
@@ -438,7 +439,7 @@ Link to a conversation: #**{zulip_discussion_channel_name}>{topic_name}**
 """)
     ).format(
         zulip_discussion_channel_name=channel_name_map[OnboardingMessageTypeEnum.welcome_to_zulip],
-        topic_name=_("welcome to Zulip!"),
+        topic_name=apply_product_name(_("welcome to Zulip!")),
     )
 
     content1_of_greetings_topic_name = _("""
@@ -529,7 +530,7 @@ This **greetings** topic is a great place to say “hi” :wave: to your teammat
         welcome_messages += [
             {
                 "channel_name": welcome_to_zulip_channel_name,
-                "topic_name": _("welcome to Zulip!"),
+                "topic_name": apply_product_name(_("welcome to Zulip!")),
                 "content": content,
             }
             for content in [
@@ -547,7 +548,7 @@ This **greetings** topic is a great place to say “hi” :wave: to your teammat
             welcome_bot,
             message["channel_name"],
             message["topic_name"],
-            remove_single_newlines(message["content"]),
+            apply_product_name(remove_single_newlines(message["content"])),
         )
         for message in welcome_messages
     ]
